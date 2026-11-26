@@ -633,6 +633,150 @@ const TR = {
   "unchanged, as it must be.": "tidak berubah, sebagaimana mestinya.",
   "THESE DO NOT MATCH. Do not trust this result.": "TIDAK COCOK. Jangan percayai hasil ini.",
   "How to use": "Cara pakai",
+  "SBU funding": "Pendanaan SBU",
+  "SBU funded": "SBU didanai",
+  "funded by the RKAP": "didanai oleh RKAP",
+  "funds the RKAP": "mendanai RKAP",
+  "Funds the RKAP": "Mendanai RKAP",
+  "Funded by the RKAP": "Didanai oleh RKAP",
+  "Not in the RKAP": "Tidak masuk RKAP",
+  "the SBUs fund part of the NCT": "SBU mendanai sebagian NCT",
+  "NCT needed": "NCT yang dibutuhkan",
+  "from projects": "dari proyek",
+  "after the SBU funding": "setelah pendanaan SBU",
+  "SBU funding in": "Dana masuk dari SBU",
+  "SBU funding mechanism": "Mekanisme pendanaan SBU",
+  "Mechanism": "Mekanisme",
+  "mechanism": "mekanisme",
+  "The SBUs bring more than the NCT needed - the projects have nothing left to cover.": "SBU membawa lebih dari NCT yang dibutuhkan - proyek tidak perlu menutup apa pun lagi.",
+  "Start from the SBU forecast": "Mulai dari proyeksi SBU",
+  "Fill each SBU with its own forecast for the year (net cash per month, from the SBU model) - nothing is saved until you press Save": "Isi tiap SBU dengan proyeksinya sendiri untuk tahun itu (kas bersih per bulan, dari model SBU) - belum tersimpan sampai Simpan ditekan",
+  "Choose how each SBU takes part in": "Pilih bagaimana tiap SBU ikut dalam",
+  "its contribution pays part of the NCT, so the projects need to bring less": "kontribusinya membayar sebagian NCT, sehingga proyek cukup membawa lebih sedikit",
+  "its money need is added to what the company must spend": "kebutuhan dananya ditambahkan ke belanja perusahaan",
+  "or leave it out.": "atau tidak diikutkan.",
+  "No SBU in the scope - add them in the SBU section.": "Tidak ada SBU dalam cakupan - tambahkan di bagian SBU.",
+  "filled from their forecast": "diisi dari proyeksinya",
+  "Edit picture": "Ubah gambar",
+  "Standard: at least": "Standar: minimal",
+  "up to": "hingga",
+  "the picture is kept at full resolution. The painted scenes are 1200 × 800 and look softer at this size.": "gambar disimpan dalam resolusi penuh. Lukisan berukuran 1200 × 800 dan tampak kurang tajam pada ukuran ini.",
+  "The RKAP picture must be at least": "Gambar RKAP minimal",
+  "this one is": "gambar ini",
+  "Opening": "Pembuka",
+  "SEE RKAP": "LIHAT RKAP",
+  "INPUT RKAP": "INPUT RKAP",
+  "Change the opening picture": "Ganti gambar pembuka",
+  "The picture shown when RKAP opens. Upload one of your own, or pick a painted scene.": "Gambar yang tampil saat RKAP dibuka. Unggah gambar sendiri, atau pilih lukisan.",
+  "Your own picture": "Gambar sendiri",
+  "Painted scene": "Lukisan",
+  "Painted scenes": "Lukisan",
+  "Upload a picture": "Unggah gambar",
+  "Back to the default": "Kembali ke bawaan",
+  "RKAP opening picture": "Gambar pembuka RKAP",
+  "Opening picture": "Gambar pembuka",
+  "the picture shown when RKAP opens": "gambar yang tampil saat RKAP dibuka",
+  "Add division": "Tambah divisi",
+  "Division name": "Nama divisi",
+  "Delete this division": "Hapus divisi ini",
+  "At most 12 divisions": "Paling banyak 12 divisi",
+  "What the gross is made of": "Susunan nilai kotor",
+  "Cuts": "Potongan",
+  "annual target setting for the year after": "penetapan target tahunan untuk tahun setelah",
+  "under The Oracle": "di bawah The Oracle",
+  "Input": "Input",
+  "Phase 1": "Fase 1",
+  "Phase 2": "Fase 2",
+  "Investment program": "Nilai investasi program",
+  "Structured sharing scheme": "Skema Pembagian Terstruktur",
+  "the corporate reserve - fail-safe": "cadangan korporat - pengaman",
+  "Expected profit": "Nilai Keuntungan yang diharapkan",
+  "Phase 1 + 2 + BNS": "Fase 1 + 2 + BNS",
+  "COGS in projects": "Nilai COGS dalam proyek",
+  "of net": "dari nilai bersih",
+  "from": "dari",
+  "actuals": "realisasi",
+  "Cuts (tax, negotiation, etc.)": "Potongan (pajak, negosiasi, dll)",
+  "of gross": "dari nilai kotor",
+  "Net project value": "Nilai bersih proyek",
+  "govt sectors": "sektor pemerintah",
+  "Gross project value": "Nilai proyek",
+  "project / contract / pagu": "proyek / kontrak / pagu",
+  "net + cuts": "bersih + potongan",
+  "ANNUAL TARGET SETTING": "PENETAPAN TARGET TAHUNAN",
+  "YEAR": "TAHUN",
+  "Worked backwards from what the company must spend: the offices (Phase 1) and the investment program (Phase 2) are 80%, the BNS reserve 20% - together the profit the projects must bring (NCT). Add the projects' cost and the cuts to get the gross project value each division has to win.": "Dihitung mundur dari yang harus dibelanjakan perusahaan: kantor (Fase 1) dan program investasi (Fase 2) adalah 80%, cadangan BNS 20% - bersama menjadi laba yang harus dibawa proyek (NCT). Tambahkan biaya proyek dan potongan untuk mendapat nilai proyek kotor yang harus dimenangkan tiap divisi.",
+  "Nothing is planned for": "Belum ada rencana untuk",
+  "yet. Fill the office costs and the investment program on the Input tab - they are saved into the": "Isi biaya kantor dan program investasi di tab Input - tersimpan ke",
+  "Budget Center and Investment Center.": "Budget Center dan Investment Center.",
+  "Required NCT": "NCT yang dibutuhkan",
+  "profit the projects must bring": "laba yang harus dibawa proyek",
+  "Planned NCT": "NCT terencana",
+  "project budget(s)": "anggaran proyek",
+  "Gap to cover": "Selisih yang harus ditutup",
+  "covered": "tertutup",
+  "Gross to win": "Nilai kotor yang harus dimenangkan",
+  "all divisions": "semua divisi",
+  "Phase 1 · Officio": "Fase 1 · Officio",
+  "per office": "per kantor",
+  "offices budgeted": "kantor dianggarkan",
+  "6000 accounts, from the": "akun 6000, dari",
+  "account": "akun",
+  "Phase 1 total": "Total fase 1",
+  "Depreciation (65xx) is shown but not counted: it is not money that leaves.": "Penyusutan (65xx) ditampilkan tetapi tidak dihitung: bukan uang yang keluar.",
+  "not counted": "tidak dihitung",
+  "Phase 2 · Investment program": "Fase 2 · Program investasi",
+  "the chain in the Investment Center": "rantai di Investment Center",
+  "investment → linked project → committed → spent so far → planned": "investasi → proyek terkait → komitmen → terpakai → rencana",
+  "Investment": "Investasi",
+  "Linked project": "Proyek terkait",
+  "Spent so far": "Terpakai",
+  "Planned": "Rencana",
+  "no linked project": "tanpa proyek terkait",
+  "No investment in the scope.": "Tidak ada investasi dalam cakupan.",
+  "Phase 2 total": "Total fase 2",
+  "Targets per division vs the": "Target per divisi vs proyek",
+  "Target gross": "Target kotor",
+  "Target NCT": "Target NCT",
+  "Gap": "Selisih",
+  "covered by the": "tertutup oleh proyek",
+  "every other sector + unassigned": "sektor lain + belum ditentukan",
+  "No": "Belum ada",
+  "project budget in this division yet - budget the projects in the Budget Center for": "anggaran proyek di divisi ini - anggarkan proyeknya di Budget Center untuk",
+  "Money needed per month": "Kebutuhan dana per bulan",
+  "RKAP settings": "Pengaturan RKAP",
+  "decided in the BOD meeting": "diputuskan dalam rapat BOD",
+  "COGS, % of net": "COGS, % dari bersih",
+  "Cuts, % of gross": "Potongan, % dari kotor",
+  "Phase 1 / Phase 2 target (%)": "Target fase 1 / fase 2 (%)",
+  "Count depreciation (65xx) in Phase 1": "Hitung penyusutan (65xx) di fase 1",
+  "Divisions": "Divisi",
+  "shares add up to 100%; a project goes to the division of its sector, unassigned to the last one": "porsi berjumlah 100%; proyek masuk ke divisi sektornya, yang belum ditentukan ke divisi terakhir",
+  "Save settings": "Simpan pengaturan",
+  "Start from": "Mulai dari",
+  "Fill the grid with this year's budget - nothing is saved until you press Save": "Isi tabel dengan anggaran tahun ini - belum tersimpan sampai menekan Simpan",
+  "Save into": "Simpan ke",
+  "Saved straight into the": "Tersimpan langsung ke",
+  "(company level, no project). A changed month lands in week 1 of that month; an unchanged month keeps its weeks.": "(tingkat perusahaan, tanpa proyek). Bulan yang diubah masuk ke minggu 1; bulan yang tidak berubah tetap.",
+  "schedule for": "jadwal untuk",
+  "(what The Oracle reads). A changed month lands in week 1, keeping its certainty.": "(yang dibaca The Oracle). Bulan yang diubah masuk ke minggu 1, kepastiannya tetap.",
+  "depreciation": "penyusutan",
+  "This office has no 6000 cost account.": "Kantor ini tidak punya akun biaya 6000.",
+  "No investment in the scope - add them in the Investment Center.": "Tidak ada investasi dalam cakupan - tambahkan di Investment Center.",
+  "line(s) filled from": "baris diisi dari",
+  "check them, then Save": "periksa, lalu Simpan",
+  "month(s) changed": "bulan diubah",
+  "Composition": "Komposisi",
+  "Choose projects": "Pilih proyek",
+  "Show everything": "Tampilkan semua",
+  "hand-picked": "dipilih manual",
+  "every figure below is this composition only": "semua angka di bawah hanya komposisi ini",
+  "Every project in the scope": "Semua proyek dalam cakupan",
+  "pick sectors (several allowed) or projects to see a composition only": "pilih sektor (boleh beberapa) atau proyek untuk melihat komposisinya saja",
+  "Tick the projects that make up the composition. Sectors chosen on the bar narrow this list.": "Centang proyek yang membentuk komposisi. Sektor yang dipilih di bar mempersempit daftar ini.",
+  "Pick at least one project": "Pilih minimal satu proyek",
+  "no contract value yet: set it in Project Details → Edit project": "nilai kontrak belum ada: atur di Project Details → Edit project",
+  "Synced with Project Details: the same projects, sectors and contract values (set on the project; blank shows —), and the same revenue and cost per project as its own screen. COGS is every cost account tagged to the project — the 5000 and 6000 families alike. Gross profit is realized revenue less that cost.": "Sinkron dengan Project Details: proyek, sektor dan nilai kontrak yang sama (diatur di proyek; kosong tampil —), serta pendapatan dan biaya per proyek yang sama dengan layarnya sendiri. COGS adalah seluruh akun biaya yang ditandai ke proyek — keluarga 5000 maupun 6000. Laba kotor adalah pendapatan terealisasi dikurangi biaya tersebut.",
   "more queued behind them": "lagi mengantre",
   "with no open invoice": "tanpa invoice terbuka",
   "Live sheet": "Sheet live",
@@ -1877,7 +2021,7 @@ const NAV_ITEMS = [
   ["dashboard", "▦", "CEO Dashboard"], ["projecthv", "◉", "Project HV"],
   ["projects", "△", "Project Details"], ["money", "◈", "Money Tracker"],
   ["product", "◇", "SBU"], ["investments", "✦", "Investment Center"],
-  ["oracle", "☾", "The Oracle"],
+  ["oracle", "☾", "The Oracle"], ["rkap", "⚑", "RKAP"],
   // Devil in Detail
   ["bank", "⇄", "Account Parsing"], ["journals", "☰", "Journal Entries"], ["expenses", "◔", "Jakarta Cost Office"],
   ["receivables", "◰", "Receivables"], ["payables", "◱", "Payables"],
@@ -2069,7 +2213,7 @@ function renderCompanyChoice() {
 const routes = {
   dashboard: pageDashboard, projecthv: pageProjectHV, journals: pageJournals, expenses: pageExpenses,
   bank: pageBank, receivables: pageReceivables, payables: pagePayables, budgets: pageBudgets,
-  investments: pageInvestments, oracle: pageOracle, product: pageProduct,
+  investments: pageInvestments, oracle: pageOracle, rkap: pageRkap, product: pageProduct,
   projects: pageProjects, money: pageMoneyTracker, remuneration: pageRemuneration,
   reports: pageReports, accountant: pageAccountant, settings: pageSettings,
 };
@@ -3195,6 +3339,68 @@ function phSectorGroups(rows, types) {
 const phSecRow = (g, span, extra) => `<tr class="ph-sec" style="--sc:${esc(g.color || "#9aa6b1")}"><td colspan="${span}">${sectorChip(g.name, g.color)}
   <span class="muted">${g.list.length} ${t(g.list.length === 1 ? "project" : "projects")}</span>${extra || ""}</td></tr>`;
 
+// (v1.12b) Project HV composition - every figure on the page can be made of a
+// chosen set: some sectors (e.g. only Infrastructure, or Event & Creative +
+// Media & Advertising) and/or hand-picked projects. Kept per browser.
+function phPickGet() {
+  try { const p = JSON.parse(localStorage.getItem("erp.phPick") || "{}"); return { sectors: p.sectors || [], projects: p.projects || null }; }
+  catch (e) { return { sectors: [], projects: null }; }
+}
+function phPickSet(p) { try { localStorage.setItem("erp.phPick", JSON.stringify(p)); } catch (e) { /* private window */ } }
+const phSecKey = r => r.type_id ? String(r.type_id) : "none";
+function phPickBar(allRows, types, pick, shown, rerender) {
+  const groups = phSectorGroups(allRows, types);
+  const on = k => pick.sectors.includes(k);
+  const filtered = pick.sectors.length || pick.projects;
+  const names = groups.filter(g => on(g.key)).map(g => g.name);
+  return `<div class="card ph-pick">
+    <div class="ph-pick-row"><b>${t("Composition")}</b>
+      <button type="button" class="ph-chip ${!pick.sectors.length ? "on" : ""}" data-k="">${t("All sectors")} <span>${allRows.length}</span></button>
+      ${groups.map(g => `<button type="button" class="ph-chip ${on(g.key) ? "on" : ""}" data-k="${g.key}" style="--sc:${esc(g.color)}"><i></i>${esc(g.name)} <span>${g.list.length}</span></button>`).join("")}
+      <button type="button" class="btn btn-sm" id="phPickPrj">&#9776; ${t("Choose projects")}${pick.projects ? ` (${pick.projects.length})` : ""}</button>
+      ${filtered ? `<button type="button" class="btn btn-sm btn-ghost" id="phPickAll">${t("Show everything")}</button>` : ""}</div>
+    <div class="ph-pick-sum">${filtered
+      ? `${t("Showing")} <b>${shown.length}</b> ${t("of")} ${allRows.length} ${t("projects")}${names.length ? ` · ${names.map(esc).join(" + ")}` : ""}${pick.projects ? ` · ${t("hand-picked")}` : ""} — ${t("every figure below is this composition only")}`
+      : `${t("Every project in the scope")} (${allRows.length}) — ${t("pick sectors (several allowed) or projects to see a composition only")}`}</div>
+  </div>`;
+}
+function phPickWire(allRows, types, pick, rerender) {
+  $$(".ph-pick .ph-chip").forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (!k) pick.sectors = [];
+    else pick.sectors = pick.sectors.includes(k) ? pick.sectors.filter(x => x !== k) : pick.sectors.concat([k]);
+    phPickSet(pick); rerender();
+  });
+  if ($("#phPickAll")) $("#phPickAll").onclick = () => { phPickSet({ sectors: [], projects: null }); rerender(); };
+  $("#phPickPrj").onclick = () => {
+    const inSec = allRows.filter(r => !pick.sectors.length || pick.sectors.includes(phSecKey(r)));
+    const chosen = new Set(pick.projects || inSec.map(r => r.project_id));
+    openModal(`<p class="muted" style="margin-top:0">${t("Tick the projects that make up the composition. Sectors chosen on the bar narrow this list.")}</p>
+      <div class="filters"><button class="btn btn-sm" id="ppAll">${t("All")}</button><button class="btn btn-sm" id="ppNone">${t("None")}</button></div>
+      <div class="pp-list">${phSectorGroups(inSec, types).map(g => `<div class="pp-sec" style="--sc:${esc(g.color)}">
+        <label class="pp-sec-h"><input type="checkbox" class="pp-g" data-k="${g.key}"> ${sectorChip(g.name, g.color)} <span class="muted">${g.list.length}</span></label>
+        ${g.list.map(r => `<label class="pp-it"><input type="checkbox" class="pp-p" data-k="${g.key}" value="${r.project_id}" ${chosen.has(r.project_id) ? "checked" : ""}>
+          <b>${esc(r.code)}</b> ${esc(r.name)} <span class="muted">${esc(r.company || "")}</span></label>`).join("")}</div>`).join("")}</div>
+      <div class="form-actions"><button class="btn btn-primary" id="ppApply">${t("Apply")}</button></div>`, { title: t("Choose projects") });
+    const syncG = () => $$("#modalRoot .pp-g").forEach(g => {
+      const its = $$(`#modalRoot .pp-p[data-k="${g.dataset.k}"]`);
+      g.checked = its.every(i => i.checked); g.indeterminate = !g.checked && its.some(i => i.checked);
+    });
+    $$("#modalRoot .pp-g").forEach(g => g.onchange = () => { $$(`#modalRoot .pp-p[data-k="${g.dataset.k}"]`).forEach(i => i.checked = g.checked); syncG(); });
+    $$("#modalRoot .pp-p").forEach(i => i.onchange = syncG);
+    $("#ppAll").onclick = () => { $$("#modalRoot .pp-p").forEach(i => i.checked = true); syncG(); };
+    $("#ppNone").onclick = () => { $$("#modalRoot .pp-p").forEach(i => i.checked = false); syncG(); };
+    syncG();
+    $("#ppApply").onclick = () => {
+      const ids = $$("#modalRoot .pp-p").filter(i => i.checked).map(i => parseInt(i.value, 10));
+      if (!ids.length) { toast(t("Pick at least one project"), true); return; }
+      // every project of the chosen sectors ticked = no hand-picking needed
+      pick.projects = ids.length === inSec.length ? null : ids;
+      phPickSet(pick); closeModal(); rerender();
+    };
+  };
+}
+
 async function pageProjectHV(el) {
   const [perf, all, types] = await Promise.all([
     api(`/api/projects/performance?${scopeQS()}`),
@@ -3212,6 +3418,13 @@ async function pageProjectHV(el) {
     perfBy[p.id] || {}));
   rows.forEach(r => r.health = projectHealth(r, factor));
   rows.sort((a, b) => b.profit - a.profit);
+  // the composition: only the chosen sectors / projects count from here on
+  const allRows = rows.slice();
+  const pick = phPickGet();
+  pick.projects = pick.projects && pick.projects.filter(id => allRows.some(r => r.project_id === id));
+  if (pick.projects && !pick.projects.length) pick.projects = null;
+  rows.splice(0, rows.length, ...allRows.filter(r => (!pick.sectors.length || pick.sectors.includes(phSecKey(r)))
+    && (!pick.projects || pick.projects.includes(r.project_id))));
   const active = rows.filter(r => r.revenue || r.expense);
   const good = rows.filter(r => r.health.label === "Good").length;
   const totalGain = rows.reduce((a, r) => a + r.profit, 0);
@@ -3229,6 +3442,7 @@ async function pageProjectHV(el) {
       <div class="page-actions">
         <a class="btn" href="/api/export/project-performance?${scopeQS()}">&#x2913; Export Excel</a>
       </div></div>
+    ${phPickBar(allRows, types, pick, rows)}
     <div class="grid kpis">
       <div class="kpi"><div class="kpi-label">Projects</div><div class="kpi-value">${rows.length}</div>
         <div class="kpi-sub">${active.length} active this year</div></div>
@@ -3289,6 +3503,7 @@ async function pageProjectHV(el) {
       <div id="cmpBody"></div>
     </div>`;
 
+  phPickWire(allRows, types, pick, () => pageProjectHV(el));
   const bullets = items => `<ul style="margin:10px 0 0;padding-left:20px;line-height:1.9">${items.map(t => `<li>${t}</li>`).join("")}</ul>`;
   const pct = (a, b) => b ? Math.round(100 * a / b) : null;
 
@@ -8407,6 +8622,402 @@ async function pfSettings(body, pid, reload) {
   };
 }
 
+/* ------------------------------------------------------------------ (v1.12c) RKAP */
+// Rencana Kerja dan Anggaran Perusahaan for year N+1 (the year open + 1).
+// Input: the offices' 6000 budgets and the investment program, month by month -
+// saved straight into the N+1 Budget Center and Investment Center schedule.
+// RKAP: Phase 1 + Phase 2 = 80%, BNS 20% -> NCT -> + COGS = net (SP2D) ->
+// + cuts = gross (KOTOR) -> targets per division, against the N+1 projects.
+const RK_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// colours in the consulting style: deep navy, blues and teals, orange as the accent
+const RK_PAL = ["#0b3c5d", "#1f6fb2", "#00a3ad", "#f28c28", "#5bc0de", "#ffb547", "#6c7a89", "#2e8b57", "#8e5bd8", "#d64550", "#3d9970", "#b7950b"];
+const rkCol = i => RK_PAL[i % RK_PAL.length];
+// opened from the menu it starts on the opening picture; inside it (keep) it stays on its tab
+async function pageRkap(el, keep) {
+  const PY = state.year + 1;
+  if (keep !== true || !state.rkTab) state.rkTab = "open";
+  const tab = state.rkTab;
+  el.innerHTML = `
+    <div class="page-head" ${tab === "open" ? 'style="display:none"' : ""}><h2>RKAP ${PY}</h2>
+      <div class="page-actions"><div class="seg-group" id="rkTabs">
+        <button class="seg" data-t="open" title="${t("Opening")}">&#8962;</button>
+        <button class="seg ${tab === "rkap" ? "active" : ""}" data-t="rkap">RKAP</button>
+        <button class="seg ${tab === "input" ? "active" : ""}" data-t="input">${t("Input")}</button></div></div></div>
+    <div id="rkBody"><div class="card"><div class="empty">Loading…</div></div></div>`;
+  const reload = () => pageRkap(el, true);
+  const go = v => { state.rkTab = v; reload(); };
+  $$("#rkTabs .seg").forEach(b => b.onclick = () => go(b.dataset.t));
+  const body = $("#rkBody");
+  if (tab === "open") return rkOpening(body, PY, go);
+  if (tab === "input") return rkInput(body, PY, reload);
+  let R;
+  try { R = await api(`/api/rkap?${scopeQS()}`); } catch (e) { body.innerHTML = `<div class="card"><p class="neg">${esc(e.message)}</p></div>`; return; }
+  $("#scopeBadge").textContent = R.scope;
+  rkOverview(body, R, reload);
+}
+
+// the opening: a picture (editable in the settings) with the two ways in
+function rkOpening(body, PY, go) {
+  body.innerHTML = `<div class="card or-opening rk-opening"><div class="or-scene"><div class="or-frame">
+      <img src="/api/rkap/picture?v=${encodeURIComponent(state.rkPicV || "0")}" alt="RKAP ${PY}"
+        onerror="this.onerror=null;this.src='/static/assets/art/sbu-observatory.webp'">
+      <div class="or-title rk-o-title"><h2>RKAP ${PY}</h2></div>
+      <div class="or-bottom rk-o-btns">
+        <button class="or-consult-btn rk-o-see" id="rkSee">&#9873; ${t("SEE RKAP")}</button>
+        <button class="or-consult-btn rk-o-inp" id="rkInp">&#9998; ${t("INPUT RKAP")}</button>
+      </div></div></div></div>`;
+  $("#rkSee").onclick = () => go("rkap");
+  $("#rkInp").onclick = () => go("input");
+}
+
+// The RKAP picture standard: at least 2K (2560 x 1440). Kept at full size; only a
+// picture bigger than 4K is brought down to 3840 wide (never below the minimum).
+async function rkPicBlob(file, min) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error(t("That file is not a picture the browser can read"))); i.src = url; });
+    const w = img.naturalWidth, h = img.naturalHeight;
+    if (w < min[0] || h < min[1]) throw new Error(`${t("The RKAP picture must be at least")} ${min[0]} × ${min[1]} (2K) — ${t("this one is")} ${w} × ${h}`);
+    const k = Math.max(Math.min(1, 3840 / w), min[0] / w, min[1] / h);
+    if (k >= 1 && file.size <= 10 * 1024 * 1024 && /^image\/(png|jpeg|webp|gif)$/.test(file.type)) return file;   // sent as it is
+    const c = document.createElement("canvas");
+    c.width = Math.round(w * Math.min(1, k)); c.height = Math.round(h * Math.min(1, k));
+    const g = c.getContext("2d");
+    g.imageSmoothingQuality = "high";
+    g.drawImage(img, 0, 0, c.width, c.height);
+    let blob = await new Promise(r => c.toBlob(r, "image/webp", 0.92));
+    if (!blob || blob.type !== "image/webp" || blob.size > 10 * 1024 * 1024) blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.9));
+    return blob;
+  } finally { URL.revokeObjectURL(url); }
+}
+
+// the opening picture: upload one of its own, or pick a painted scene
+async function rkPictureModal(done) {
+  let o;
+  try { o = await api("/api/rkap/picture/options"); } catch (e) { toast(e.message, true); return; }
+  const root = openModal(`
+    <p class="muted" style="margin-top:0">${t("The picture shown when RKAP opens. Upload one of your own, or pick a painted scene.")}</p>
+    <div class="warn watch" style="margin-bottom:10px"><span class="warn-ic">›</span><span>${t("Standard: at least")} <b>${o.min[0]} × ${o.min[1]}</b> (2K, 16:9) · ${t("up to")} 10 MB ·
+      ${t("the picture is kept at full resolution. The painted scenes are 1200 × 800 and look softer at this size.")}</span></div>
+    <div class="rk-pic-cur"><img src="/api/rkap/picture?v=${encodeURIComponent(state.rkPicV || "0")}" alt="">
+      <span>${o.uploaded ? `<b>${t("Your own picture")}</b>` : `<b>${t("Painted scene")}</b> · ${esc(o.art)}`}</span></div>
+    <div class="form-actions" style="justify-content:flex-start;margin:10px 0">
+      <label class="btn">&#8679; ${t("Upload a picture")}<input type="file" id="rkPicFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label>
+      <button class="btn btn-ghost" id="rkPicReset">${t("Back to the default")}</button></div>
+    <b>${t("Painted scenes")}</b>
+    <div class="rk-pic-grid">${o.arts.map(a => `<button class="rk-pic ${!o.uploaded && a === o.art ? "active" : ""}" data-a="${esc(a)}" title="${esc(a)}">
+      <img src="/static/assets/art/${esc(a)}.webp" alt=""></button>`).join("")}</div>`,
+    { title: t("RKAP opening picture"), wide: true });
+  const fin = () => { state.rkPicV = String(Date.now()); closeModal(); toast(t("Saved")); done && done(); };
+  const pick = async art => {
+    try { await api("/api/rkap/picture", { method: "PUT", json: { art } }); fin(); } catch (e) { toast(e.message, true); }
+  };
+  $$(".rk-pic", root).forEach(b => b.onclick = () => pick(b.dataset.a));
+  $("#rkPicReset", root).onclick = () => pick(o.default);
+  $("#rkPicFile", root).onchange = async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const blob = await rkPicBlob(file, o.min);
+      const fd = new FormData();
+      fd.append("file", blob, ({ "image/jpeg": "picture.jpg", "image/png": "picture.png", "image/gif": "picture.gif" })[blob.type] || "picture.webp");
+      await api("/api/rkap/picture", { method: "POST", body: fd });
+      fin();
+    } catch (err) { toast(err.message, true); }
+  };
+}
+
+function rkBox(cls, title, amount, sub, extra) {
+  return `<div class="rk-box ${cls}"><span class="rk-t">${title}</span>${amount != null ? `<b title="${fmtRp(amount)}">${fmtShortRp(amount)}</b>` : ""}
+    ${sub ? `<small>${sub}</small>` : ""}${extra || ""}</div>`;
+}
+
+function rkOverview(body, R, reload) {
+  const C = R.chain, S = R.settings, PY = R.year;
+  const empty = !C.base;
+  const pt = S.phase_target || [50, 50];
+  const flow = `<div class="rk-flow">
+    <div class="rk-col rk-in">
+      <div class="rk-pair">
+        <div class="rk-group">
+          ${rkBox("ph1", `${t("Phase 1")}<br>Officio ${PY}`, C.phase1, `${C.phase1_pct}% <span class="muted">· ${t("target")} ${pt[0]}%</span>`)}
+          ${rkBox("ph2", `${t("Phase 2")}<br>${t("Investment program")}`, C.phase2, `${C.phase2_pct}% <span class="muted">· ${t("target")} ${pt[1]}%</span>`)}
+          ${C.sbu_funded ? rkBox("ph3", `${t("SBU funded")}<br><span class="muted">${t("funded by the RKAP")}</span>`, C.sbu_funded, `${C.sbu_funded_pct}%`) : ""}
+        </div>
+        <div class="rk-pct">${C.base_pct}%<small>${fmtShortRp(C.base)}</small></div>
+      </div>
+      <div class="rk-pair">
+        ${rkBox("bns", `${t("Structured sharing scheme")} (BNS)`, C.bns, t("the corporate reserve - fail-safe"))}
+        <div class="rk-pct">${C.bns_pct}%<small>${fmtShortRp(C.bns)}</small></div>
+      </div>
+    </div>
+    <div class="rk-arrow">&#10140;</div>
+    <div class="rk-col rk-mid">
+      <div class="rk-stack">
+        ${C.sbu_used ? rkBox("sbuin", `${t("SBU funding")}<br><span class="muted">${t("the SBUs fund part of the NCT")}</span>`, -C.sbu_used,
+          `${t("NCT needed")} ${fmtShortRp(C.nct_total)} − SBU ${fmtShortRp(C.sbu_used)}`) : ""}
+        ${rkBox("nct", `${t("Expected profit")} (NCT)${C.sbu_used ? ` · ${t("from projects")}` : ""}`, C.nct, C.sbu_used ? t("after the SBU funding") : t("Phase 1 + 2 + BNS"))}
+        ${rkBox("cogs", `${t("COGS in projects")}<br><span class="muted">(SDM, OPS, CR)</span>`, C.cogs, `${C.cogs_pct}% ${t("of net")}${S.cogs_pct == null && C.cogs_auto != null ? ` · ${t("from")} ${R.base_year} ${t("actuals")}` : ""}`)}
+      </div>
+      ${rkBox("cuts", `${t("Cuts (tax, negotiation, etc.)")}`, C.cuts, `${C.cuts_pct}% ${t("of gross")}`)}
+    </div>
+    <div class="rk-col rk-net">${rkBox("net", `${t("Net project value")}<br>(SP2D) <span class="muted">${t("govt sectors")}</span>`, C.net, "NCT + COGS")}</div>
+    <div class="rk-col rk-gross">${rkBox("gross", `${t("Gross project value")}<br><b class="rk-kotor">KOTOR</b><br><span class="muted">(${t("project / contract / pagu")})</span>`, C.gross, t("net + cuts"))}</div>
+    <div class="rk-arrow">&#10140;</div>
+    <div class="rk-col rk-divs">${R.divisions.map((d, i) => `<div class="rk-div" style="border-color:${rkCol(i)}">
+        <span class="rk-div-h" style="background:${rkCol(i)}">TARGET</span><b>${esc(d.name)}</b>
+        <span class="rk-div-v" title="${fmtRp(d.target_gross)}">${fmtShortRp(d.target_gross)}</span>
+        <small>${d.share}% · NCT ${fmtShortRp(d.target_nct)}</small></div>`).join("")}</div>
+  </div>`;
+  const officeRow = o => `<tbody class="rk-off" data-c="${o.company_id}">
+      <tr class="rk-off-h"><td><span class="iv-chev">&#9662;</span> <b>${esc(o.code)}</b> <span class="muted">${esc(o.name)}</span></td>
+        ${o.months.map(v => `<td class="num">${v ? fmtShort(v) : "—"}</td>`).join("")}<td class="num"><b>${fmt(o.total)}</b></td></tr>
+      ${o.accounts.map(a => `<tr class="rk-acc ${a.depreciation && !S.include_depreciation ? "rk-out" : ""}"><td>${esc(a.code)} ${esc(a.name)}${a.depreciation && !S.include_depreciation ? ` <span class="muted">(${t("not counted")})</span>` : ""}</td>
+        ${a.months.map(v => `<td class="num">${v ? fmtShort(v) : ""}</td>`).join("")}<td class="num">${fmt(a.total)}</td></tr>`).join("")}</tbody>`;
+  const invRow = i => `<tr><td><b>${esc(i.name)}</b><br><span class="muted">${esc(i.company_code)} · ${esc(t(INV_CATEGORIES[i.category] || i.category))}</span></td>
+      <td>${i.project_code ? `&#8627; <b>${esc(i.project_code)}</b> ${esc(i.project_name || "")}` : `<span class="muted">${t("no linked project")}</span>`}</td>
+      <td class="num">${fmt(i.committed_amount)}</td><td class="num muted">${fmt(i.spent)}</td>
+      <td class="num"><b>${fmt(i.total)}</b></td>
+      <td><span class="rk-spark">${(() => { const mx = Math.max(1, ...i.months); return i.months.map((v, k) => `<i title="${RK_MON[k]} ${fmtRp(v)}" style="height:${Math.round(100 * v / mx)}%"></i>`).join(""); })()}</span></td></tr>`;
+  const divCard = (d, i) => {
+    const cov = d.coverage_pct == null ? 0 : Math.max(0, Math.min(100, d.coverage_pct));
+    return `<div class="card rk-dcard" style="border-top:4px solid ${rkCol(i)}"><div class="rk-dhead"><b>${esc(d.name)}</b><span class="muted">${d.share}% · ${d.sector_names.length ? d.sector_names.map(esc).join(", ") : t("every other sector + unassigned")}</span></div>
+      <div class="rk-dnums"><span><small>${t("Target gross")}</small><b>${fmtShortRp(d.target_gross)}</b></span>
+        <span><small>${t("Target NCT")}</small><b>${fmtShortRp(d.target_nct)}</b></span>
+        <span><small>${t("Planned NCT")} ${PY}</small><b class="${d.planned_nct >= d.target_nct && d.target_nct ? "pos" : ""}">${fmtShortRp(d.planned_nct)}</b></span>
+        <span><small>${t("Gap")}</small><b class="${d.gap > 0 ? "neg" : "pos"}">${fmtShortRp(d.gap)}</b></span></div>
+      <div class="rk-cov"><i style="width:${cov}%;background:${rkCol(i)}"></i><em>${d.coverage_pct == null ? "—" : d.coverage_pct + "%"} ${t("covered by the")} ${PY} ${t("projects")}</em></div>
+      ${d.projects.length ? `<table class="tbl rk-ptbl"><thead><tr><th>${t("Project")} ${PY}</th><th class="num">${t("Revenue")}</th><th class="num">${t("Cost")}</th><th class="num">NCT</th></tr></thead>
+        <tbody>${d.projects.map(p => `<tr><td><b>${esc(p.code)}</b> ${esc(p.name)} <span class="muted">${esc(p.company)}</span></td><td class="num">${fmtShort(p.revenue)}</td>
+          <td class="num">${fmtShort(p.expense)}</td><td class="num ${p.nct < 0 ? "neg" : ""}">${fmtShort(p.nct)}</td></tr>`).join("")}</tbody></table>`
+        : `<p class="muted" style="font-size:12px">${t("No")} ${PY} ${t("project budget in this division yet - budget the projects in the Budget Center for")} ${PY}.</p>`}</div>`;
+  };
+  // what the projects' gross pays for: the spending the SBUs did not already fund
+  const share = C.nct_total ? C.nct / C.nct_total : 1;
+  const parts = [[t("Phase 1"), C.phase1 * share, RK_PAL[1]], [t("Phase 2"), C.phase2 * share, RK_PAL[2]],
+    [t("SBU funded"), (C.sbu_funded || 0) * share, RK_PAL[8]], ["BNS", C.bns * share, RK_PAL[3]],
+    ["COGS", C.cogs, RK_PAL[6]], [t("Cuts"), C.cuts, RK_PAL[5]]].filter(p => p[1] > 0.5 || p[0] === t("Phase 1"));
+  const comp = C.gross > 0 ? `<div class="card mt"><h3>${t("What the gross is made of")} <span class="muted" style="font-weight:500;font-size:13px">· KOTOR ${fmtShortRp(C.gross)}</span></h3>
+      <div class="rk-comp">${parts.filter(p => p[1] > 0).map(p => `<i style="flex:${p[1]};background:${p[2]}" title="${esc(p[0])} ${fmtRp(p[1])}"><span>${Math.round(100 * p[1] / C.gross)}%</span></i>`).join("")}</div>
+      <div class="rk-legend">${parts.map(p => `<span><i style="background:${p[2]}"></i>${esc(p[0])} <b>${fmtShortRp(p[1])}</b></span>`).join("")}</div>
+      <div class="rk-comp rk-comp-div">${R.divisions.map((d, i) => `<i style="flex:${d.share || 0.0001};background:${rkCol(i)}" title="${esc(d.name)} ${fmtRp(d.target_gross)}"><span>${esc(d.name)} · ${d.share}%</span></i>`).join("")}</div></div>` : "";
+  body.innerHTML = `
+    ${empty ? `<div class="card"><div class="warn watch"><span class="warn-ic">›</span><span>${t("Nothing is planned for")} ${PY} ${t("yet. Fill the office costs and the investment program on the Input tab - they are saved into the")} ${PY} ${t("Budget Center and Investment Center.")}</span></div></div>` : ""}
+    <div class="card ${empty ? "mt " : ""}rk-flow-card">${flow}</div>
+    <div class="grid kpis mt">
+      <div class="kpi"><div class="kpi-label">${t("Required NCT")} ${PY}</div><div class="kpi-value" style="font-size:18px">${fmtShortRp(C.nct)}</div><div class="kpi-sub">${t("profit the projects must bring")}</div></div>
+      <div class="kpi"><div class="kpi-label">${t("Planned NCT")} ${PY}</div><div class="kpi-value" style="font-size:18px">${fmtShortRp(R.planned.nct)}</div><div class="kpi-sub">${R.projects.length} ${t("project budget(s)")}</div></div>
+      <div class="kpi ${R.planned.gap > 0 ? "red" : "green"}"><div class="kpi-label">${t("Gap to cover")}</div><div class="kpi-value" style="font-size:18px">${fmtShortRp(R.planned.gap)}</div><div class="kpi-sub">${R.planned.coverage_pct == null ? "—" : R.planned.coverage_pct + "% " + t("covered")}</div></div>
+      <div class="kpi hl"><div class="kpi-label">${t("Gross to win")} (KOTOR)</div><div class="kpi-value" style="font-size:18px">${fmtShortRp(C.gross)}</div><div class="kpi-sub">${t("all divisions")}</div></div>
+    </div>
+    <div class="card mt"><div class="lv-head"><h3 style="margin:0">${t("Phase 1 · Officio")} ${PY} — ${t("per office")}</h3>
+        <span class="muted">${R.offices.filter(o => o.total).length} ${t("of")} ${R.offices.length} ${t("offices budgeted")} · ${t("6000 accounts, from the")} ${PY} ${t("Budget Center")}</span></div>
+      <div class="rk-scroll"><table class="tbl rk-mtbl"><thead><tr><th>${t("Office")} / ${t("account")}</th>${RK_MON.map(m => `<th class="num">${m}</th>`).join("")}<th class="num">${t("Total")}</th></tr></thead>
+        ${R.offices.map(officeRow).join("")}
+        <tbody><tr class="total"><td>${t("Phase 1 total")}</td>${RK_MON.map((_, k) => `<td class="num">${fmtShort(R.offices.reduce((a, o) => a + o.months[k], 0))}</td>`).join("")}<td class="num">${fmt(C.phase1)}</td></tr></tbody></table></div>
+      ${S.include_depreciation ? "" : `<p class="muted" style="font-size:12px;margin:6px 0 0">${t("Depreciation (65xx) is shown but not counted: it is not money that leaves.")}</p>`}</div>
+    <div class="card mt"><div class="lv-head"><h3 style="margin:0">${t("Phase 2 · Investment program")} ${PY} — ${t("the chain in the Investment Center")}</h3>
+        <span class="muted">${t("investment → linked project → committed → spent so far → planned")} ${PY}</span></div>
+      <table class="tbl"><thead><tr><th>${t("Investment")}</th><th>${t("Linked project")}</th><th class="num">${t("Committed")}</th><th class="num">${t("Spent so far")}</th>
+        <th class="num">${t("Planned")} ${PY}</th><th>${t("By month")}</th></tr></thead>
+        <tbody>${R.investments.map(invRow).join("") || `<tr><td colspan="6" class="empty">${t("No investment in the scope.")}</td></tr>`}
+        <tr class="total"><td colspan="4">${t("Phase 2 total")}</td><td class="num">${fmt(C.phase2)}</td><td></td></tr></tbody></table></div>
+    ${rkSbuCard(R)}
+    <h3 class="mt">${t("Targets per division vs the")} ${PY} ${t("projects")}</h3>
+    <div class="rk-dgrid">${R.divisions.map(divCard).join("")}</div>
+    ${comp}
+    <div class="card mt"><h3>${t("Money needed per month")} ${PY} <span class="muted" style="font-weight:500;font-size:13px">· Phase 1 + Phase 2</span></h3>
+      ${chartBars(RK_MON, [{ name: `${t("Phase 1")} · Officio`, color: RK_PAL[1], values: C.months_p1 || C.months_need },
+        { name: `${t("Phase 2")} · ${t("Investment program")}`, color: RK_PAL[2], values: C.months_p2 || RK_MON.map(() => 0) },
+        ...((C.months_p3 || []).some(v => v) ? [{ name: t("SBU funded"), color: RK_PAL[8], values: C.months_p3 }] : []),
+        ...((C.months_sbu_in || []).some(v => v) ? [{ name: t("SBU funding in"), color: RK_PAL[7], values: C.months_sbu_in }] : []),
+        { name: t("Total"), color: RK_PAL[3], type: "line", values: C.months_need }])}</div>
+    ${canWrite() ? rkSettingsCard(R) : ""}`;
+  $$("#rkBody tr.rk-off-h").forEach(tr => tr.onclick = () => tr.closest("tbody").classList.toggle("open"));
+  if (canWrite()) rkSettingsWire(R, reload);
+}
+
+const RK_SBU_MODE = { fund: ["Funds the RKAP", "pos"], funded: ["Funded by the RKAP", "neg"], off: ["Not in the RKAP", "muted"] };
+function rkSbuCard(R) {
+  const C = R.chain, PY = R.year, list = R.sbus || [];
+  if (!list.length) return "";
+  const spark = m => { const mx = Math.max(1, ...m); return `<span class="rk-spark">${m.map((v, k) => `<i title="${RK_MON[k]} ${fmtRp(v)}" style="height:${Math.round(100 * v / mx)}%"></i>`).join("")}</span>`; };
+  return `<div class="card mt"><div class="lv-head"><h3 style="margin:0">${t("SBU funding mechanism")} ${PY}</h3>
+      <span class="muted">${t("funds the RKAP")}: <b class="pos">${fmtShortRp(C.sbu_contrib)}</b> · ${t("funded by the RKAP")}: <b class="neg">${fmtShortRp(C.sbu_funded)}</b></span></div>
+    <table class="tbl"><thead><tr><th>SBU</th><th>${t("Mechanism")}</th><th class="num">${t("Planned")} ${PY}</th><th>${t("By month")}</th></tr></thead>
+      <tbody>${list.map(x => `<tr class="${x.mode === "off" ? "rk-out" : ""}"><td><b>${esc(x.name)}</b> <span class="muted">${esc(x.company_code)}</span></td>
+        <td><span class="rk-mode rk-mode-${x.mode}">${t(RK_SBU_MODE[x.mode][0])}</span></td>
+        <td class="num"><b>${x.mode === "off" ? "—" : fmt(x.total)}</b></td><td>${x.mode === "off" ? "" : spark(x.months)}</td></tr>`).join("")}</tbody></table>
+    ${C.sbu_contrib > C.nct_total && C.nct_total ? `<p class="muted" style="font-size:12px;margin:6px 0 0">${t("The SBUs bring more than the NCT needed - the projects have nothing left to cover.")}</p>` : ""}</div>`;
+}
+
+function rkSettingsCard(R) {
+  const S = R.settings;
+  const secs = R.sectors;
+  return `<div class="card mt rk-set"><h3>${t("RKAP settings")} ${R.year} <span class="muted" style="font-weight:500;font-size:13px">· ${t("decided in the BOD meeting")}</span></h3>
+    <div class="form-grid">
+      <label>BNS (%) <input id="rkBns" type="number" step="0.5" value="${S.bns_pct}"></label>
+      <label>${t("COGS, % of net")} <input id="rkCogs" type="number" step="0.5" value="${S.cogs_pct == null ? "" : S.cogs_pct}" placeholder="${R.chain.cogs_auto != null ? R.chain.cogs_auto + " (" + R.base_year + " " + t("actuals") + ")" : "50"}"></label>
+      <label>${t("Cuts, % of gross")} <input id="rkCuts" type="number" step="0.5" value="${S.cuts_pct}"></label>
+      <label>${t("Phase 1 / Phase 2 target (%)")} <span style="display:flex;gap:6px"><input id="rkP1" type="number" value="${S.phase_target[0]}"><input id="rkP2" type="number" value="${S.phase_target[1]}"></span></label>
+      <label class="full" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rkDep" ${S.include_depreciation ? "checked" : ""} style="width:auto"> ${t("Count depreciation (65xx) in Phase 1")}</label>
+    </div>
+    <b>${t("Divisions")}</b> <span class="muted" style="font-size:12px">${t("shares add up to 100%; a project goes to the division of its sector, unassigned to the last one")}</span>
+    <div id="rkDivs">${S.divisions.map(d => rkDivRow(d, secs)).join("")}</div>
+    <div class="rk-dfoot"><button class="btn btn-sm" id="rkDivAdd">+ ${t("Add division")}</button>
+      <span class="muted" id="rkDivSum"></span></div>
+    <div class="rk-picset"><b>${t("Opening picture")}</b> <span class="muted" style="font-size:12px">${t("the picture shown when RKAP opens")}</span>
+      <div style="margin-top:6px"><button class="btn btn-sm" id="rkPicSet">&#9998; ${t("Edit picture")}</button></div></div>
+    <div class="form-actions"><button class="btn btn-primary" id="rkSave">${t("Save settings")}</button></div></div>`;
+}
+function rkDivRow(d, secs) {
+  return `<div class="rk-drow" data-k="${esc(d.key)}"><span class="rk-dot"></span>
+      <input class="rk-dn" value="${esc(d.name)}" placeholder="${t("Division name")}"><input class="rk-ds" type="number" step="0.5" value="${d.share}"><span class="muted">%</span>
+      <span class="rk-dsec">${secs.map(s => `<label><input type="checkbox" value="${s.id}" ${(d.sectors || []).includes(s.id) ? "checked" : ""}> ${esc(s.name)}</label>`).join("")}</span>
+      <button class="btn btn-ghost btn-sm rk-ddel" title="${t("Delete this division")}">&#10005;</button></div>`;
+}
+function rkSettingsWire(R, reload) {
+  const box = $("#rkDivs");
+  const sync = () => {
+    const rows = $$(".rk-drow", box);
+    rows.forEach((r, i) => { $(".rk-dot", r).style.background = rkCol(i); $(".rk-ddel", r).disabled = rows.length < 2; });
+    const sum = rows.reduce((a, r) => a + (parseFloat($(".rk-ds", r).value) || 0), 0);
+    const el = $("#rkDivSum");
+    el.textContent = `${t("Total")} ${Math.round(sum * 100) / 100}%`;
+    el.className = Math.abs(sum - 100) > 0.05 ? "neg" : "pos";
+  };
+  box.addEventListener("input", sync);
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".rk-ddel");
+    if (!b || $$(".rk-drow", box).length < 2) return;
+    b.closest(".rk-drow").remove();
+    sync();
+  });
+  $("#rkDivAdd").onclick = () => {
+    if ($$(".rk-drow", box).length >= 12) { toast(t("At most 12 divisions"), true); return; }
+    box.insertAdjacentHTML("beforeend", rkDivRow({ key: "d" + Date.now().toString(36), name: "", share: 0, sectors: [] }, R.sectors));
+    sync();
+    $$(".rk-dn", box).pop().focus();
+  };
+  $("#rkPicSet").onclick = () => rkPictureModal(reload);
+  sync();
+  $("#rkSave").onclick = async () => {
+    const num = id => $(id).value === "" ? null : parseFloat($(id).value);
+    const payload = { plan_year: R.year, bns_pct: num("#rkBns"), cogs_pct: num("#rkCogs"), cuts_pct: num("#rkCuts"),
+      phase_target: [num("#rkP1") || 0, num("#rkP2") || 0], include_depreciation: $("#rkDep").checked,
+      divisions: $$("#rkDivs .rk-drow").map(r => ({ key: r.dataset.k, name: $(".rk-dn", r).value, share: parseFloat($(".rk-ds", r).value) || 0,
+        sectors: $$(".rk-dsec input", r).filter(c => c.checked).map(c => parseInt(c.value, 10)) })) };
+    try { await api(`/api/rkap/settings?plan_year=${R.year}`, { method: "PUT", json: payload }); toast(t("Saved")); reload(); }
+    catch (e) { toast(e.message, true); }
+  };
+}
+
+// ---- Input: the offices' 6000 budgets and the investment program, per month ----
+async function rkInput(body, PY, reload) {
+  if (!state.rkIn) state.rkIn = "office";
+  const cos = (state.me.companies || []).filter(c => state.companyId === "all" || String(c.id) === String(state.companyId));
+  if (!state.rkCo || !cos.some(c => String(c.id) === String(state.rkCo))) state.rkCo = cos.length ? cos[0].id : null;
+  body.innerHTML = `<div class="card">
+    <div class="lv-head"><div class="seg-group" id="rkIn">
+        <button class="seg ${state.rkIn === "office" ? "active" : ""}" data-v="office">${t("Office cost")} (6000)</button>
+        <button class="seg ${state.rkIn === "inv" ? "active" : ""}" data-v="inv">${t("Investment program")}</button>
+        <button class="seg ${state.rkIn === "sbu" ? "active" : ""}" data-v="sbu">${t("SBU funding")}</button></div>
+      ${state.rkIn === "office" ? `<label class="muted">${t("Office")} <select id="rkCo">${cos.map(c => `<option value="${c.id}" ${String(c.id) === String(state.rkCo) ? "selected" : ""}>${esc(c.code)} — ${esc(c.name)}</option>`).join("")}</select></label>` : ""}
+      <span class="lv-acts">${state.rkIn === "sbu"
+        ? `<button class="btn" id="rkPrev" title="${t("Fill each SBU with its own forecast for the year (net cash per month, from the SBU model) - nothing is saved until you press Save")}">&#8634; ${t("Start from the SBU forecast")}</button>`
+        : `<button class="btn" id="rkPrev" title="${t("Fill the grid with this year's budget - nothing is saved until you press Save")}">&#8634; ${t("Start from")} ${PY - 1} ${t("budget")}</button>`}
+        ${canWrite() ? `<button class="btn btn-primary" id="rkSaveIn">${t("Save into")} ${PY}</button>` : ""}</span></div>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">${state.rkIn === "office"
+      ? `${t("Saved straight into the")} <b>${PY} ${t("Budget Center")}</b> ${t("(company level, no project). A changed month lands in week 1 of that month; an unchanged month keeps its weeks.")}`
+      : state.rkIn === "sbu"
+      ? `${t("Choose how each SBU takes part in")} ${PY}: <b class="pos">${t("Funds the RKAP")}</b> — ${t("its contribution pays part of the NCT, so the projects need to bring less")}; <b style="color:#8e5bd8">${t("Funded by the RKAP")}</b> — ${t("its money need is added to what the company must spend")}; ${t("or leave it out.")}`
+      : `${t("Saved straight into the")} <b>${t("Investment Center")}</b> ${t("schedule for")} ${PY} ${t("(what The Oracle reads). A changed month lands in week 1, keeping its certainty.")}`}</p>
+    <div id="rkGrid" class="mt"><div class="empty">Loading…</div></div></div>`;
+  $$("#rkIn .seg").forEach(b => b.onclick = () => { state.rkIn = b.dataset.v; rkInput(body, PY, reload); });
+  if ($("#rkCo")) $("#rkCo").onchange = e => { state.rkCo = e.target.value; rkInput(body, PY, reload); };
+  const office = state.rkIn === "office", sbu = state.rkIn === "sbu";
+  const url = y => office ? `/api/rkap/input/office?company_id=${state.rkCo}&plan_year=${y}`
+    : sbu ? `/api/rkap/input/sbu?${scopeQS()}&plan_year=${y}` : `/api/rkap/input/investments?${scopeQS()}&plan_year=${y}`;
+  let d;
+  try { d = await api(url(PY)); } catch (e) { $("#rkGrid").innerHTML = `<p class="neg">${esc(e.message)}</p>`; return; }
+  const rows = d.rows;
+  const modeSel = r => `<select class="rk-msel rk-mode-${r.mode}" ${canWrite() ? "" : "disabled"}>${Object.keys(RK_SBU_MODE).map(m =>
+    `<option value="${m}" ${r.mode === m ? "selected" : ""}>${t(RK_SBU_MODE[m][0])}</option>`).join("")}</select>`;
+  const label = r => sbu ? `<b>${esc(r.name)}</b> <span class="muted">${esc(r.company_code)}</span>${modeSel(r)}`
+    : office ? `<b>${esc(r.code)}</b> ${esc(r.name)}${r.depreciation ? ` <span class="muted">(${t("depreciation")})</span>` : ""}`
+                            : `<b>${esc(r.name)}</b><br><span class="muted">${esc(r.company_code)}${r.project_code ? " · " + esc(r.project_code) : ""} · ${t("committed")} ${fmtShort(r.committed_amount)}</span>`;
+  const idOf = r => office ? r.account_id : r.id;
+  const draw = () => {
+    $("#rkGrid").innerHTML = `<div class="rk-scroll"><table class="tbl rk-grid"><thead><tr><th>${office ? t("Account") : sbu ? "SBU / " + t("mechanism") : t("Investment")}</th>
+      ${RK_MON.map(m => `<th class="num">${m}</th>`).join("")}<th class="num">${t("Total")}</th></tr></thead>
+      <tbody>${rows.map((r, i) => `<tr data-i="${i}"><td class="rk-lbl">${label(r)}</td>
+        ${r.months.map((v, k) => `<td><input class="rk-c" data-k="${k}" inputmode="numeric" value="${v ? fmt(v) : ""}" ${canWrite() ? "" : "disabled"}></td>`).join("")}
+        <td class="num rk-rt"><b>${fmt(r.months.reduce((a, b) => a + b, 0))}</b></td></tr>`).join("")
+        || `<tr><td colspan="14" class="empty">${office ? t("This office has no 6000 cost account.") : sbu ? t("No SBU in the scope - add them in the SBU section.") : t("No investment in the scope - add them in the Investment Center.")}</td></tr>`}
+      <tr class="total"><td>${t("Total")}</td>${RK_MON.map((_, k) => `<td class="num rk-ct" data-k="${k}"></td>`).join("")}<td class="num rk-gt"></td></tr></tbody></table></div>`;
+    const tot = () => {
+      RK_MON.forEach((_, k) => { $(`#rkGrid .rk-ct[data-k="${k}"]`).textContent = fmtShort(rows.reduce((a, r) => a + (r.months[k] || 0), 0)); });
+      $("#rkGrid .rk-gt").innerHTML = `<b>${fmt(rows.reduce((a, r) => a + r.months.reduce((x, y) => x + y, 0), 0))}</b>`;
+    };
+    $$("#rkGrid input.rk-c").forEach(inp => inp.oninput = () => {
+      const tr = inp.closest("tr"), r = rows[+tr.dataset.i];
+      r.months[+inp.dataset.k] = parseInt((inp.value || "0").replace(/[^\d-]/g, ""), 10) || 0;
+      $(".rk-rt", tr).innerHTML = `<b>${fmt(r.months.reduce((a, b) => a + b, 0))}</b>`;
+      tot();
+    });
+    $$("#rkGrid select.rk-msel").forEach(sel => sel.onchange = () => {
+      rows[+sel.closest("tr").dataset.i].mode = sel.value;
+      sel.className = `rk-msel rk-mode-${sel.value}`;
+    });
+    // paste a row of 12 figures from Excel into one cell
+    $$("#rkGrid input.rk-c").forEach(inp => inp.onpaste = e => {
+      const txt = (e.clipboardData || window.clipboardData).getData("text");
+      const parts = txt.split(/\t|\r?\n/).filter(x => x.trim() !== "");
+      if (parts.length < 2) return;
+      e.preventDefault();
+      const tr = inp.closest("tr"), r = rows[+tr.dataset.i];
+      parts.forEach((p, j) => { const k = +inp.dataset.k + j; if (k < 12) r.months[k] = parseInt(p.replace(/[^\d-]/g, ""), 10) || 0; });
+      draw();
+    });
+    tot();
+  };
+  draw();
+  $("#rkPrev").onclick = async () => {
+    if (sbu) {   // each SBU's own forecast: a surplus funds the RKAP, a burn is funded by it
+      let n = 0;
+      rows.forEach(r => {
+        if (!r.forecast || !r.forecast.some(v => v)) return;
+        const net = r.forecast.reduce((a, b) => a + b, 0);
+        if (r.mode === "off") r.mode = net >= 0 ? "fund" : "funded";
+        r.months = r.forecast.map(v => Math.round(r.mode === "fund" ? Math.max(0, v) : Math.max(0, -v)));
+        n++;
+      });
+      draw(); toast(`${n} SBU ${t("filled from their forecast")} — ${t("check them, then Save")}`);
+      return;
+    }
+    try {
+      const prev = await api(url(PY - 1));
+      const by = Object.fromEntries(prev.rows.map(r => [idOf(r), r.months]));
+      let n = 0;
+      rows.forEach(r => { const m = by[idOf(r)]; if (m && m.some(v => v)) { r.months = m.slice(); n++; } });
+      draw(); toast(`${n} ${t("line(s) filled from")} ${PY - 1} — ${t("check them, then Save")}`);
+    } catch (e) { toast(e.message, true); }
+  };
+  if ($("#rkSaveIn")) $("#rkSaveIn").onclick = async () => {
+    try {
+      if (sbu) {
+        const res = await api(`/api/rkap/input/sbu?plan_year=${PY}`, { method: "PUT", json: { rows: rows.map(r => ({ product_id: r.id, mode: r.mode, months: r.months })) } });
+        toast(`${t("Saved into")} ${PY} · ${res.saved} SBU`);
+        return;
+      }
+      const res = office
+        ? await api(`/api/rkap/input/office?plan_year=${PY}`, { method: "PUT", json: { company_id: parseInt(state.rkCo, 10), rows: rows.map(r => ({ account_id: r.account_id, months: r.months })) } })
+        : await api(`/api/rkap/input/investments?plan_year=${PY}`, { method: "PUT", json: { rows: rows.map(r => ({ investment_id: r.id, months: r.months })) } });
+      toast(`${t("Saved into")} ${PY} · ${res.months_changed} ${t("month(s) changed")}`);
+    } catch (e) { toast(e.message, true); }
+  };
+}
+
 /* ------------------------------------------------------------------ money tracker */
 // pipeline state -> pill class for the stage history table
 const MT_STATE_PILL = { completed: "posted", current: "active", pending: "inactive", skipped: "draft" };
@@ -10222,8 +10833,11 @@ async function settingsDisplay(body) {
 // (5000 and 6000 alike), which is the same figure the project screen shows:
 // counting only the 5000 family reported no cost at all on a real ledger.
 function phContractTable(rows, types) {
-  const val = r => (r.contract_value || 0) || (r.budget_revenue || 0);
-  const list = rows.filter(r => val(r) || r.revenue || r.expense).sort((x, y) => val(y) - val(x));
+  // (v1.12b) synced with Project Details: the same projects (every one in the
+  // scope, figures or not), the same sectors, and the contract value exactly as
+  // set on the project - no stand-in from the revenue budget
+  const val = r => r.contract_value || 0;
+  const list = rows.slice().sort((x, y) => (val(y) - val(x)) || ((y.revenue || 0) - (x.revenue || 0)) || String(x.code).localeCompare(String(y.code)));
   const totals = {};
   list.forEach(r => Object.values(r.cost_by || {}).forEach(a => {
     totals[a.code] = { code: a.code, name: a.name, amount: (totals[a.code] || { amount: 0 }).amount + a.amount };
@@ -10249,10 +10863,10 @@ function phContractTable(rows, types) {
   };
   let i = 0;
   const groups = phSectorGroups(list, types);
-  const body = groups.map(g => phSecRow(g, span) + g.list.map(r => {
+  const body = groups.map(g => phSecRow(g, span, (() => { const d = g.list.filter(r => r.status === "completed").length; return d ? ` <span class="muted">· ${d} ${t("done")}</span>` : ""; })()) + g.list.map(r => {
     const contract = val(r), gp = round2((r.revenue || 0) - (r.expense || 0)), n = nct(r.revenue, gp);
     return `<tr><td class="muted">${++i}</td>
-      <td><b>${esc(r.code)}</b> ${esc(r.name)}${r.contract_value ? "" : contract ? ` <span class="muted" title="${t("no contract value set — showing the revenue budget")}">*</span>` : ""}</td>
+      <td><b>${esc(r.code)}</b> ${esc(r.name)}${r.status === "completed" ? ` <span class="pill posted" style="font-size:9.5px">${t("DONE")}</span>` : ""}</td>
       <td>${esc(r.company || "")}</td>
       ${cell(contract, "contract")}${cell(r.revenue)}
       ${cols.map(c => cell(cogsOf(r, c.code), "cogs")).join("")}
@@ -10263,7 +10877,7 @@ function phContractTable(rows, types) {
   }).join("") + (groups.length > 1 ? sumLine(g.list, `${t("Subtotal")} ${esc(g.name)}`, "ph-sub") : "")).join("");
   return `<div class="card"><h3>${t("Contract value · COGS · Gross profit")}
       <span class="muted" style="font-weight:500;font-size:13px">· ${t("per project, by sector")} · IDR ${state.year}</span></h3>
-    <p class="muted" style="margin-top:-6px">${t("Contract value is what the project was sold for (set it on the project; blank falls back to its revenue budget). COGS is every cost account tagged to the project — the 5000 and 6000 families alike — so it matches the project's own expense figure. Gross profit is realized revenue less that cost.")} ${t("NCT = gross profit over realized revenue.")}</p>
+    <p class="muted" style="margin-top:-6px">${t("Synced with Project Details: the same projects, sectors and contract values (set on the project; blank shows —), and the same revenue and cost per project as its own screen. COGS is every cost account tagged to the project — the 5000 and 6000 families alike. Gross profit is realized revenue less that cost.")} ${t("NCT = gross profit over realized revenue.")}</p>
     <div class="ph-gp-scroll ph-fit"><table class="tbl">
       <thead><tr><th style="width:26px">#</th><th>${t("Project")}</th><th>Co.</th>
         <th class="num contract">${t("Contract value")}</th><th class="num">${t("Revenue realized")}</th>
@@ -10273,5 +10887,5 @@ function phContractTable(rows, types) {
         <th class="num" title="${t("NCT = gross profit over realized revenue.")}">NCT</th></tr></thead>
       <tbody>${body || `<tr><td colspan="${span}" class="empty">${t("No contract value, revenue or COGS on any project yet.")}</td></tr>`}
       ${list.length ? sumLine(list, t("TOTAL"), "total") : ""}</tbody></table></div>
-    ${list.some(r => !r.contract_value && val(r)) ? `<p class="muted" style="font-size:12px">* ${t("no contract value set on the project — its revenue budget is shown instead")}</p>` : ""}</div>`;
+    ${list.some(r => !r.contract_value) ? `<p class="muted" style="font-size:12px">— ${t("no contract value yet: set it in Project Details → Edit project")}</p>` : ""}</div>`;
 }

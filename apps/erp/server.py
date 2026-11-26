@@ -27,6 +27,7 @@ import sbu_report
 import sbu_cash
 import sbu_live
 import money_link
+import rkap
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
@@ -3659,6 +3660,221 @@ def list_money_tracker():
     })
 
 
+# --------------------------------------------------------------------------
+# (v1.12c) RKAP - the plan for year N+1 (rkap.py)
+# --------------------------------------------------------------------------
+
+def _rkap_year():
+    """The plan year: ?plan_year=, else the year open in the app + 1."""
+    py = request.args.get("plan_year", type=int)
+    if py is None and request.is_json and request.method != "GET":
+        py = (request.get_json(silent=True) or {}).get("plan_year")
+    return int(py) if py else year_param() + 1
+
+
+@app.get("/api/rkap")
+@login_required
+def rkap_plan():
+    ids, label = scope_from_request()
+    out = rkap.plan(db(), ids, _rkap_year())
+    out["scope"] = label
+    return jsonify(out)
+
+
+@app.put("/api/rkap/settings")
+@role_required("admin", "finance")
+def rkap_settings_save():
+    d = request.get_json(force=True) or {}
+    s = rkap.save_settings(db(), _rkap_year(), d)
+    db().commit()
+    return jsonify({"ok": True, "settings": s})
+
+
+# The opening picture of RKAP: a picture of its own (entity_images kind 'rkap'),
+# else one of the painted scenes chosen in the settings, else the Observatory.
+RKAP_ART_DEFAULT = "sbu-observatory"
+# an uploaded opening picture must be at least 2K (2560 x 1440); it is kept at full size
+RKAP_PIC_MIN = (2560, 1440)
+RKAP_PIC_MAX_BYTES = 10 * 1024 * 1024
+
+
+def _image_size(data):
+    """(width, height) read from the file's own header - PNG, GIF, JPEG, WebP; else None."""
+    try:
+        if data.startswith(b"\x89PNG\r\n\x1a\n"):
+            return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+        if data[:6] in (b"GIF87a", b"GIF89a"):
+            return int.from_bytes(data[6:8], "little"), int.from_bytes(data[8:10], "little")
+        if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+            chunk = data[12:16]
+            if chunk == b"VP8 ":
+                return int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF
+            if chunk == b"VP8L":
+                b = int.from_bytes(data[21:25], "little")
+                return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+            if chunk == b"VP8X":
+                return int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1
+            return None
+        if data[:3] == b"\xff\xd8\xff":
+            i = 2
+            while i + 9 < len(data):
+                if data[i] != 0xFF:
+                    i += 1
+                    continue
+                m = data[i + 1]
+                if m in (0xD8, 0x01) or 0xD0 <= m <= 0xD7 or m == 0xFF:
+                    i += 1 if m == 0xFF else 2
+                    continue
+                seg = int.from_bytes(data[i + 2:i + 4], "big")
+                if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                    return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+                i += 2 + seg
+    except (IndexError, ValueError):
+        return None
+    return None
+
+
+def _rkap_arts():
+    d = os.path.join(STATIC_DIR, "assets", "art")
+    return sorted(n[:-5] for n in os.listdir(d) if n.endswith(".webp")) if os.path.isdir(d) else []
+
+
+def _rkap_picture_state():
+    row = db().execute("SELECT value FROM app_settings WHERE key='rkap_picture'").fetchone()
+    try:
+        art = json.loads(row[0]).get("art") if row else None
+    except ValueError:
+        art = None
+    if art not in _rkap_arts():
+        art = RKAP_ART_DEFAULT
+    up = db().execute("SELECT updated_at FROM entity_images WHERE kind='rkap' AND entity_id=1").fetchone()
+    return art, (up[0] if up else None)
+
+
+@app.get("/api/rkap/picture")
+@login_required
+def rkap_picture():
+    art, up = _rkap_picture_state()
+    if up:
+        row = db().execute("SELECT mime, data FROM entity_images WHERE kind='rkap' AND entity_id=1").fetchone()
+        resp = send_file(io.BytesIO(row["data"]), mimetype=row["mime"], max_age=0)
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        return resp
+    return redirect("/static/assets/art/%s.webp" % art)
+
+
+@app.get("/api/rkap/picture/options")
+@login_required
+def rkap_picture_options():
+    art, up = _rkap_picture_state()
+    return jsonify({"art": art, "uploaded": up, "arts": _rkap_arts(), "default": RKAP_ART_DEFAULT,
+                    "min": list(RKAP_PIC_MIN), "max_bytes": RKAP_PIC_MAX_BYTES})
+
+
+@app.post("/api/rkap/picture")
+@role_required("admin", "finance")
+def rkap_picture_upload():
+    f = request.files.get("file")
+    if f is None:
+        raise ValueError("No picture uploaded")
+    data = f.read(RKAP_PIC_MAX_BYTES + 1)
+    if len(data) > RKAP_PIC_MAX_BYTES:
+        raise ValueError("The picture is larger than 10 MB")
+    mime = _image_mime(data)
+    if not mime:
+        raise ValueError("That file is not a PNG, JPG, WebP or GIF picture")
+    size = _image_size(data)
+    if not size or size[0] < RKAP_PIC_MIN[0] or size[1] < RKAP_PIC_MIN[1]:
+        raise ValueError("The RKAP picture must be at least %d x %d (2K); this one is %s"
+                         % (RKAP_PIC_MIN + ("%d x %d" % size if size else "of an unknown size",)))
+    db().execute("INSERT OR REPLACE INTO entity_images (kind, entity_id, mime, data, updated_at)"
+                 " VALUES ('rkap', 1, ?, ?, strftime('%Y-%m-%d %H:%M:%f','now'))", (mime, data))
+    db().commit()
+    return jsonify({"ok": True})
+
+
+@app.put("/api/rkap/picture")
+@role_required("admin", "finance")
+def rkap_picture_art():
+    """Choose a painted scene (this also takes away an uploaded picture); no art = the default."""
+    art = (request.get_json(force=True) or {}).get("art") or RKAP_ART_DEFAULT
+    if art not in _rkap_arts():
+        raise ValueError("Unknown picture")
+    db().execute("DELETE FROM entity_images WHERE kind='rkap' AND entity_id=1")
+    db().execute("INSERT OR REPLACE INTO app_settings (key, value) VALUES ('rkap_picture', ?)", (json.dumps({"art": art}),))
+    db().commit()
+    return jsonify({"ok": True, "art": art})
+
+
+@app.get("/api/rkap/input/office")
+@login_required
+def rkap_office_get():
+    cid = int(request.args.get("company_id"))
+    check_company_access(cid)
+    return jsonify({"plan_year": _rkap_year(), "company_id": cid, "rows": rkap.office_grid(db(), cid, _rkap_year())})
+
+
+@app.put("/api/rkap/input/office")
+@role_required("admin", "finance")
+def rkap_office_save():
+    """The office's 6000 budget for N+1 - written into the Budget Center."""
+    d = request.get_json(force=True) or {}
+    cid = int(d["company_id"])
+    check_company_access(cid)
+    n = rkap.save_office(db(), database.upsert_budget, cid, _rkap_year(), d.get("rows") or [])
+    db().commit()
+    return jsonify({"ok": True, "months_changed": n})
+
+
+@app.get("/api/rkap/input/investments")
+@login_required
+def rkap_invest_get():
+    ids, _ = scope_from_request()
+    return jsonify({"plan_year": _rkap_year(), "rows": rkap.investment_grid(db(), ids, _rkap_year())})
+
+
+@app.get("/api/rkap/input/sbu")
+@login_required
+def rkap_sbu_get():
+    """The SBUs' part in the N+1 plan, with each SBU's own forecast for that year
+    (its net cash per month from the SBU model) as a starting point."""
+    ids, _ = scope_from_request()
+    year = _rkap_year()
+    rows = rkap.sbu_grid(db(), ids, year)
+    for r in rows:
+        r["forecast"] = None
+        try:
+            ctx = product_fa.load_context(db(), r["id"], ids)
+            sim = product_fa.simulate(ctx)
+            fc = [0.0] * 12
+            for m in sim["months"]:
+                if m["month"][:4] == str(year):
+                    fc[int(m["month"][5:7]) - 1] = round(m["net_cash"], 2)
+            r["forecast"] = fc
+        except Exception:   # one broken SBU model must not blank the grid
+            pass
+    return jsonify({"plan_year": year, "rows": rows})
+
+
+@app.put("/api/rkap/input/sbu")
+@role_required("admin", "finance")
+def rkap_sbu_save():
+    d = request.get_json(force=True) or {}
+    n = rkap.save_sbu(db(), accessible_company_ids(), _rkap_year(), d.get("rows") or [])
+    db().commit()
+    return jsonify({"ok": True, "saved": n})
+
+
+@app.put("/api/rkap/input/investments")
+@role_required("admin", "finance")
+def rkap_invest_save():
+    """The investment program for N+1 - written into the Investment Center's schedule."""
+    d = request.get_json(force=True) or {}
+    n = rkap.save_investments(db(), accessible_company_ids(), _rkap_year(), d.get("rows") or [])
+    db().commit()
+    return jsonify({"ok": True, "months_changed": n})
+
+
 @app.get("/api/money-tracker/receipts")
 @login_required
 def money_receipts():
@@ -6114,7 +6330,7 @@ def project_investment(pid):
 # left-nav routes a user may be granted; kept in sync with the frontend NAV_ITEMS
 MENU_ROUTES = {"dashboard", "projecthv", "journals", "expenses", "bank", "receivables", "payables",
                "budgets", "investments", "oracle", "product", "projects", "money", "reports",
-               "accountant", "settings", "remuneration"}
+               "accountant", "settings", "remuneration", "rkap"}
 
 
 def _clean_menu_access(val):

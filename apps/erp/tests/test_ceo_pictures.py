@@ -147,7 +147,7 @@ check("INV-TILES", all("art" in r and "committed_amount" in r and "invested" in 
 print("=== the menu ===")
 html = open(os.path.join(ERP, "static", "app.html"), encoding="utf-8").read()
 hv = re.findall(r'data-route="(\w+)" data-sec="hv"', html)
-check("HV-ORDER", hv == ["dashboard", "projecthv", "projects", "money", "product", "investments", "oracle"], " > ".join(hv))
+check("HV-ORDER", hv == ["dashboard", "projecthv", "projects", "money", "product", "investments", "oracle", "rkap"], " > ".join(hv))
 check("JCO", "Jakarta Cost Office" in html and "Expense Breakdown" not in html, "Expense Breakdown is now Jakarta Cost Office")
 
 print()

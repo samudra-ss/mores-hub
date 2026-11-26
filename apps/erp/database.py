@@ -1762,7 +1762,7 @@ def migrate_database(conn):
         "author TEXT NOT NULL DEFAULT '',"
         "created_at TEXT NOT NULL DEFAULT (datetime('now')))")
     # sections added after a user's menu was set must still reach them
-    _ensure_menu_routes(conn, ("oracle", "product", "expenses"))
+    _ensure_menu_routes(conn, ("oracle", "product", "expenses", "rkap"))
     # Product Finance Analysis (v1.08)
     ensure_product_tables(conn)
     # drop the legacy holding first so the COA top-up only touches survivors

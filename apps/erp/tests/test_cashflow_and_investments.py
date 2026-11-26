@@ -365,7 +365,7 @@ conn.execute("INSERT INTO users (username, password_hash, full_name, role, compa
 conn.commit()
 database.migrate_database(conn)
 got = conn.execute("SELECT menu_access FROM users WHERE username='bod2'").fetchone()[0]
-check("MENU-FIX", set(got.split(",")) == {"dashboard", "reports", "oracle", "product", "expenses"}, got)
+check("MENU-FIX", set(got.split(",")) == {"dashboard", "reports", "oracle", "product", "expenses", "rkap"}, got)
 allm = conn.execute("SELECT menu_access FROM users WHERE username='admin'").fetchone()[0]
 check("MENU-ALL", allm == "all", "'all' is left alone")
 conn.close()
