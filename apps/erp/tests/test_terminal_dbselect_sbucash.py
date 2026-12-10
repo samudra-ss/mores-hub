@@ -197,7 +197,7 @@ lonely = c.post("/api/products", json={"name": "Empty SBU", "company_id": mda}).
 b = c.get("/api/products/%d/cash-brief?company_id=all&year=2026" % lonely).get_json()
 check("EMPTY", b["source"] == "none" and b["projects"] == [] and b["cash_out"] == 0, "an SBU with no projects shows nothing, not an error")
 js = open(os.path.join(ERP, "static", "app.js"), encoding="utf-8").read()
-check("CLICK", "sbuCashPopup(s)" in js and "/cash-brief?" in js, "clicking an SBU picture opens the cash popup")
+check("CLICK", "sbuCashPopup(s, " in js and "/cash-brief?" in js, "clicking an SBU picture opens the cash popup")
 
 print("\n%d passed, %d failed" % (ok, fail))
 sys.exit(1 if fail else 0)

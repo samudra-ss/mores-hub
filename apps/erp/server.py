@@ -28,6 +28,10 @@ import sbu_cash
 import sbu_live
 import money_link
 import rkap
+import arap
+import sak_ep
+import remu_payout
+import webauthn
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
@@ -122,6 +126,8 @@ def _enforce_frozen_db():
         return
     if not request.path.startswith("/api/") or request.path in WRITE_GUARD_ALLOW:
         return
+    if request.path.startswith("/api/webauthn/"):
+        return  # biometric devices live in the group database, not the open one
     uid = session.get("user_id")
     if not uid:
         return  # unauthenticated — the view's login_required returns 401
@@ -540,6 +546,7 @@ def api_login():
     if user is None or not check_password_hash(user["password_hash"], data.get("password", "")):
         return jsonify({"error": "Invalid username or password"}), 401
     session["user_id"] = user["id"]
+    session["login_user"] = user["username"]  # the group account (biometric devices hang off it)
     session.permanent = bool(data.get("remember"))  # keep me signed in for 30 days
     return jsonify({"ok": True})
 
@@ -548,6 +555,148 @@ def api_login():
 def api_logout():
     session.clear()
     return jsonify({"ok": True})
+
+
+# --------------------------------------------------------------------------
+# Biometric sign-in - WebAuthn passkeys (Windows Hello, Touch ID, Face ID,
+# an Android fingerprint). Set up per device in Settings -> Biometric sign-in.
+# --------------------------------------------------------------------------
+
+def _bio_db():
+    conn = database.get_db(database.DEFAULT_DB)
+    webauthn.ensure(conn)
+    return conn
+
+
+def _bio_owner(conn):
+    """The group-database account this session signed in as."""
+    name = session.get("login_user") or g.user["username"]
+    row = conn.execute("SELECT id, username, full_name FROM users WHERE username=? AND is_active=1",
+                       (name,)).fetchone()
+    if not row:
+        raise ValueError("Your account is not in the group database - biometric sign-in is not available for it")
+    return row
+
+
+@app.get("/api/webauthn/credentials")
+@login_required
+def bio_list():
+    conn = _bio_db()
+    try:
+        owner = _bio_owner(conn)
+        rows = [dict(r) for r in conn.execute(
+            "SELECT id, label, rp_id, created_at, last_used_at FROM webauthn_credentials"
+            " WHERE user_id=? ORDER BY id", (owner["id"],))]
+    finally:
+        conn.close()
+    try:
+        here = webauthn.rp_id_for(request.host)
+    except ValueError:
+        here = ""
+    return jsonify({"username": owner["username"], "rp_id": here, "credentials": rows})
+
+
+@app.post("/api/webauthn/register/options")
+@login_required
+def bio_register_options():
+    rp_id = webauthn.rp_id_for(request.host)
+    conn = _bio_db()
+    try:
+        owner = _bio_owner(conn)
+        exclude = [r["cred_id"] for r in conn.execute(
+            "SELECT cred_id FROM webauthn_credentials WHERE user_id=? AND rp_id=?", (owner["id"], rp_id))]
+    finally:
+        conn.close()
+    chal = webauthn.challenge()
+    session["bio_reg"] = chal
+    return jsonify(webauthn.registration_options(rp_id, "MORES HV", owner["id"], owner["username"],
+                                                 owner["full_name"], exclude, chal))
+
+
+@app.post("/api/webauthn/register")
+@login_required
+def bio_register():
+    body = request.get_json(force=True) or {}
+    rp_id = webauthn.rp_id_for(request.host)
+    cid, key, count = webauthn.verify_registration(body, session.pop("bio_reg", None), rp_id)
+    label = str(body.get("label") or "").strip()[:60] or "This device"
+    conn = _bio_db()
+    try:
+        owner = _bio_owner(conn)
+        if conn.execute("SELECT 1 FROM webauthn_credentials WHERE cred_id=?", (cid,)).fetchone():
+            raise ValueError("This device is already set up")
+        conn.execute("INSERT INTO webauthn_credentials (user_id, cred_id, public_key, sign_count, label, rp_id)"
+                     " VALUES (?,?,?,?,?,?)", (owner["id"], cid, key, count, label, rp_id))
+        conn.commit()
+    finally:
+        conn.close()
+    return jsonify({"ok": True, "username": owner["username"]})
+
+
+@app.delete("/api/webauthn/credentials/<int:cred>")
+@login_required
+def bio_delete(cred):
+    conn = _bio_db()
+    try:
+        owner = _bio_owner(conn)
+        cur = conn.execute("DELETE FROM webauthn_credentials WHERE id=? AND user_id=?", (cred, owner["id"]))
+        conn.commit()
+    finally:
+        conn.close()
+    if not cur.rowcount:
+        return jsonify({"error": "Device not found"}), 404
+    return jsonify({"ok": True})
+
+
+@app.post("/api/webauthn/login/options")
+def bio_login_options():
+    data = request.get_json(silent=True) or {}
+    rp_id = webauthn.rp_id_for(request.host)
+    allow = []
+    name = str(data.get("username") or "").strip()
+    if name:
+        conn = _bio_db()
+        try:
+            allow = [r["cred_id"] for r in conn.execute(
+                "SELECT c.cred_id FROM webauthn_credentials c JOIN users u ON u.id=c.user_id"
+                " WHERE u.username=? AND u.is_active=1 AND c.rp_id=?", (name, rp_id))]
+        finally:
+            conn.close()
+    # an empty list lets the device offer whichever MORES HV key it holds
+    chal = webauthn.challenge()
+    session["bio_login"] = chal
+    return jsonify(webauthn.login_options(rp_id, allow, chal))
+
+
+@app.post("/api/webauthn/login")
+def bio_login():
+    data = request.get_json(force=True) or {}
+    rp_id = webauthn.rp_id_for(request.host)
+    chal = session.pop("bio_login", None)
+    conn = _bio_db()
+    try:
+        row = conn.execute(
+            "SELECT c.id, c.user_id, c.public_key, c.sign_count, u.username FROM webauthn_credentials c"
+            " JOIN users u ON u.id=c.user_id AND u.is_active=1 WHERE c.cred_id=? AND c.rp_id=?",
+            (str(data.get("id") or ""), rp_id)).fetchone()
+        if not row:
+            return jsonify({"error": "This device is not set up for biometric sign-in. Sign in with your"
+                                     " password, then set it up in Settings - Biometric sign-in."}), 401
+        try:
+            count = webauthn.verify_login(data, chal, rp_id, row["public_key"], row["sign_count"])
+        except webauthn.WebAuthnError as e:
+            return jsonify({"error": str(e)}), 401
+        conn.execute("UPDATE webauthn_credentials SET sign_count=?, last_used_at=datetime('now') WHERE id=?",
+                     (count, row["id"]))
+        conn.commit()
+    finally:
+        conn.close()
+    session["active_db"] = database.DEFAULT_DB
+    g.pop("db", None)
+    session["user_id"] = row["user_id"]
+    session["login_user"] = row["username"]
+    session.permanent = bool(data.get("remember"))
+    return jsonify({"ok": True, "username": row["username"]})
 
 
 def main_company_id():
@@ -1220,6 +1369,13 @@ def _validate_journal_lines(company_id, lines):
                 raise ValueError("Investment %s not found" % iid)
             if r["company_id"] not in allowed:
                 raise ValueError("Investment %s is not accessible" % r["name"])
+    # (v1.13) a line on the AR / AP control account may name its invoice / bill
+    for l in lines:
+        if l.get("receivable_id") and l.get("payable_id"):
+            raise ValueError("A line names an invoice or a bill, not both")
+        for kind, col in (("ar", "receivable_id"), ("ap", "payable_id")):
+            if l.get(col) and l.get("account_id"):
+                arap.check_line(db(), company_id, kind, l[col], l["account_id"])
 
 
 @app.post("/api/journals")
@@ -1248,9 +1404,10 @@ def create_journal():
          d.get("reference", ""), d.get("status", "draft"), source, g.user["id"]))
     for l in lines:
         db().execute(
-            "INSERT INTO journal_lines (entry_id, account_id, project_id, investment_id, description, debit, credit)"
-            " VALUES (?,?,?,?,?,?,?)",
+            "INSERT INTO journal_lines (entry_id, account_id, project_id, investment_id, receivable_id, payable_id,"
+            " description, debit, credit) VALUES (?,?,?,?,?,?,?,?,?)",
             (cur.lastrowid, l["account_id"], l.get("project_id") or None, l.get("investment_id") or None,
+             l.get("receivable_id") or None, l.get("payable_id") or None,
              l.get("description", ""), round(float(l.get("debit") or 0), 2),
              round(float(l.get("credit") or 0), 2)))
     _save_custom_values(d.get("custom", {}), "journal", cur.lastrowid)
@@ -1303,6 +1460,10 @@ def update_journal(jid):
     moved = new_cid != je["company_id"]
     if moved:
         check_company_access(new_cid)
+    if moved:   # an invoice / bill belongs to its company - a moved entry drops the link
+        for l in lines:
+            l.pop("receivable_id", None)
+            l.pop("payable_id", None)
     _validate_journal_lines(new_cid, lines)
     entry_no = je["entry_no"]
     if moved and db().execute(
@@ -1326,9 +1487,10 @@ def update_journal(jid):
     db().execute("DELETE FROM journal_lines WHERE entry_id=?", (jid,))
     for l in lines:
         db().execute(
-            "INSERT INTO journal_lines (entry_id, account_id, project_id, investment_id, description, debit, credit)"
-            " VALUES (?,?,?,?,?,?,?)",
+            "INSERT INTO journal_lines (entry_id, account_id, project_id, investment_id, receivable_id, payable_id,"
+            " description, debit, credit) VALUES (?,?,?,?,?,?,?,?,?)",
             (jid, l["account_id"], l.get("project_id") or None, l.get("investment_id") or None,
+             l.get("receivable_id") or None, l.get("payable_id") or None,
              l.get("description", ""), round(float(l.get("debit") or 0), 2),
              round(float(l.get("credit") or 0), 2)))
     _save_custom_values(d.get("custom", {}), "journal", jid)
@@ -1814,6 +1976,86 @@ def report_account_monthly():
 # trial balance + audit ledger by date / account / inputter / source.
 # --------------------------------------------------------------------------
 
+# ---- (v1.13) SAK EP Harmony: the books as the SAK Entitas Privat set -------
+def _sakep_scope():
+    """?company_id=<id> for one entity, or 'all' for the group consolidated."""
+    ids, label = scope_from_request()
+    return ids, label, len(ids) > 1
+
+
+def _sakep_info(ids, consolidated):
+    return sak_ep.entity_info(db(), "group" if consolidated else ids[0])
+
+
+@app.get("/api/sakep/accounts")
+@login_required
+def sakep_accounts():
+    ids, label, _ = _sakep_scope()
+    return jsonify({"scope": label, "accounts": sak_ep.accounts(db(), ids),
+                    "lines": [dict(sak_ep.LINE[k]) for k, *_ in sak_ep.LINES]})
+
+
+@app.put("/api/sakep/mapping")
+@role_required("admin", "finance")
+def sakep_mapping():
+    d = request.get_json(force=True) or {}
+    sak_ep.set_mapping(db(), d.get("items") or {})
+    db().commit()
+    return jsonify({"ok": True})
+
+
+@app.get("/api/sakep/statements")
+@login_required
+def sakep_statements():
+    ids, label, cons = _sakep_scope()
+    y = year_param()
+    info = _sakep_info(ids, cons)
+    st = sak_ep.statements(db(), ids, y)
+    return jsonify({"scope": label, "consolidated": cons, "info": info, **st})
+
+
+@app.get("/api/sakep/harmony")
+@login_required
+def sakep_harmony():
+    """One entity, or (company_id=all) every entity plus the group."""
+    ids, label, cons = _sakep_scope()
+    y = year_param()
+    out = []
+    if cons:
+        for c in db().execute("SELECT id, code, name FROM companies WHERE id IN (%s) ORDER BY code"
+                              % ",".join("?" * len(ids)), ids).fetchall():
+            h = sak_ep.harmony(db(), [c["id"]], y, sak_ep.entity_info(db(), c["id"]))
+            out.append({"company_id": c["id"], "code": c["code"], "name": c["name"], **h})
+        g = sak_ep.harmony(db(), ids, y, sak_ep.entity_info(db(), "group"), consolidated=True)
+        out.append({"company_id": "all", "code": "GROUP", "name": "Konsolidasian", **g})
+    else:
+        h = sak_ep.harmony(db(), ids, y, _sakep_info(ids, False))
+        out.append({"company_id": ids[0], "code": label, "name": label, **h})
+    return jsonify({"scope": label, "year": y, "entities": out})
+
+
+@app.put("/api/sakep/info")
+@role_required("admin", "finance")
+def sakep_info_save():
+    ids, _, cons = _sakep_scope()
+    info = sak_ep.save_info(db(), "group" if cons else ids[0], request.get_json(force=True) or {})
+    db().commit()
+    return jsonify(info)
+
+
+@app.get("/api/sakep/export.xlsx")
+@login_required
+def sakep_export():
+    ids, label, cons = _sakep_scope()
+    y = year_param()
+    info = _sakep_info(ids, cons)
+    st = sak_ep.statements(db(), ids, y)
+    hm = sak_ep.harmony(db(), ids, y, info, consolidated=cons)
+    name = ("Konsolidasian - " if cons else "") + label
+    safe = re.sub(r"[^A-Za-z0-9]+", "_", label).strip("_")[:30] or "entity"
+    return _xlsx(excel_io.export_sak_ep(name, st, hm, info), "SAK_EP_%s_%d.xlsx" % (safe, y))
+
+
 @app.get("/api/accountant/meta")
 @login_required
 def accountant_meta():
@@ -2075,6 +2317,7 @@ def delete_receivable(rid):
     if not row:
         raise ValueError("Receivable not found")
     check_company_access(row["company_id"])
+    db().execute("UPDATE journal_lines SET receivable_id=NULL WHERE receivable_id=?", (rid,))
     db().execute("DELETE FROM receivables WHERE id=?", (rid,))
     db().commit()
     return jsonify({"ok": True})
@@ -2148,6 +2391,7 @@ def delete_payable(pid):
     if not row:
         raise ValueError("Payable not found")
     check_company_access(row["company_id"])
+    db().execute("UPDATE journal_lines SET payable_id=NULL WHERE payable_id=?", (pid,))
     db().execute("DELETE FROM payables WHERE id=?", (pid,))
     db().commit()
     return jsonify({"ok": True})
@@ -2260,6 +2504,83 @@ def export_cash_flow():
 # --------------------------------------------------------------------------
 # Excel export
 # --------------------------------------------------------------------------
+
+# --------------------------------------------------------------------------
+# (v1.13) Receivables / payables tied to the journal - control account per
+# company and the harmonization check (arap.py)
+# --------------------------------------------------------------------------
+
+@app.get("/api/arap/accounts")
+@login_required
+def arap_accounts():
+    cid = int(request.args.get("company_id") or 0)
+    check_company_access(cid)
+    out = {"company_id": cid}
+    for k in ("ar", "ap"):
+        acc, chosen = arap.control_account(db(), cid, k)
+        out[k] = {"account": acc, "chosen": chosen, "open": arap.open_items(db(), cid, k),
+                  "candidates": [dict(r) for r in db().execute(
+                      "SELECT id, code, name FROM accounts WHERE company_id=? AND is_active=1 AND type=? ORDER BY code",
+                      (cid, arap.KINDS[k]["type"]))]}
+    return jsonify(out)
+
+
+@app.put("/api/arap/accounts")
+@role_required("admin", "finance")
+def arap_set_account():
+    d = request.get_json(force=True) or {}
+    cid = int(d.get("company_id") or 0)
+    check_company_access(cid)
+    arap.set_control_account(db(), cid, d.get("kind"), d.get("account_id"))
+    db().commit()
+    acc, chosen = arap.control_account(db(), cid, d.get("kind"))
+    return jsonify({"ok": True, "account": acc, "chosen": chosen})
+
+
+@app.get("/api/arap/harmony")
+@login_required
+def arap_harmony():
+    kind = request.args.get("kind", "ar")
+    arap.kind_of(kind)
+    ids, label = scope_from_request()
+    as_of = _ar_as_of()
+    aging = reports.receivables_aging if kind == "ar" else reports.payables_aging
+    names = {r["id"]: r for r in db().execute("SELECT id, code, name FROM companies")}
+    blocks, counts = [], {}
+    for cid in ids:
+        b = arap.harmony(db(), cid, kind, as_of, aging(db(), [cid], as_of)["items"])
+        if not b["rows"] and not b["unlinked"] and not b["ledger_balance"]:
+            continue
+        b["company_code"], b["company_name"] = names[cid]["code"], names[cid]["name"]
+        for k2, v in b["counts"].items():
+            counts[k2] = counts.get(k2, 0) + v
+        blocks.append(b)
+    return jsonify({"kind": kind, "as_of": as_of, "scope": label, "companies": blocks, "counts": counts})
+
+
+@app.post("/api/arap/harmonize")
+@role_required("admin", "finance")
+def arap_harmonize():
+    d = request.get_json(force=True) or {}
+    kind = d.get("kind")
+    K = arap.kind_of(kind)
+    row = db().execute("SELECT company_id FROM %s WHERE id=?" % K["table"], (int(d.get("id") or 0),)).fetchone()
+    if not row:
+        raise ValueError("Not found")
+    check_company_access(row["company_id"])
+    out = arap.harmonize(db(), kind, int(d["id"]))
+    db().commit()
+    return jsonify(dict(out, ok=True))
+
+
+@app.put("/api/arap/link")
+@role_required("admin", "finance")
+def arap_link():
+    d = request.get_json(force=True) or {}
+    arap.link_line(db(), int(d.get("line_id") or 0), d.get("kind"), d.get("item_id"), set(accessible_company_ids()))
+    db().commit()
+    return jsonify({"ok": True})
+
 
 def _xlsx(buf, name):
     return send_file(buf, mimetype=XLSX, as_attachment=True, download_name=name)
@@ -2723,7 +3044,7 @@ def ceo_dashboard():
         "cash": lambda: ceo.cash_control(db(), ids, year, get_cash_codes(), get_buffer_policy()),
         "highlights": lambda: ceo.project_highlights(db(), ids, MONEY_PHASES),
         "sbu": lambda: _ceo_sbu(ids, year),
-        "investments": lambda: _ceo_investments(ids),
+        "investments": lambda: _ceo_investments(ids, year),
     }
     for key, fn in parts.items():
         try:
@@ -2735,7 +3056,7 @@ def ceo_dashboard():
 
 def _ceo_sbu(ids, year):
     rows = db().execute(
-        "SELECT p.id, p.name, p.code, p.art, p.stage, p.sbu_type, c.code AS company_code,"
+        "SELECT p.*, c.code AS company_code,"
         " (SELECT updated_at FROM entity_images WHERE kind='product' AND entity_id=p.id) AS image_v"
         " FROM products p JOIN companies c ON c.id = p.company_id"
         " WHERE p.company_id IN (%s) ORDER BY p.sort, p.id" % ",".join("?" * len(ids)),
@@ -2767,19 +3088,126 @@ def _ceo_sbu(ids, year):
                          "budget_used_pct": round(100.0 * spent / full, 1) if full else None})
         except Exception as e:
             item["error"] = str(e)
+        # (v1.13) cash in and out month by month - from the books (the SBU's
+        # projects, as in its cash popup) and, when the SBU has a live Google
+        # Sheet, from that sheet; the sheet is the SBU's own register, so it is
+        # what the tracker shows when there is one
+        try:
+            cb = sbu_cash.brief(db(), p, accessible_company_ids(), year)
+            item["books"] = {"cash_in": cb["cash_in"], "cash_out": cb["cash_out"],
+                             "months_in": cb["months_in"], "months_out": cb["months_out"]}
+        except Exception as e:
+            item["books"] = {"error": str(e)}
+        url = p["live_url"] if "live_url" in p.keys() else ""
+        if url and sbu_live.export_url(url):
+            try:
+                lv = sbu_live.brief(url, year)
+                item["live"] = {"year": lv["year"], "same_year": lv["year"] == year, "fetched_at": lv["fetched_at"],
+                                "last_date": lv["last_date"], "revenue": lv["totals"]["revenue"],
+                                "expense": lv["totals"]["expense"], "profit": lv["totals"]["profit"],
+                                "margin_pct": lv["totals"]["margin_pct"], "capex": lv["totals"]["capex"],
+                                "months_in": [m["revenue"] for m in lv["months"]],
+                                "months_out": [m["expense"] for m in lv["months"]]}
+            except Exception as e:   # network, sharing: the tracker still shows the books
+                item["live"] = {"error": str(e) or e.__class__.__name__}
+        item["has_live"] = bool(url and sbu_live.export_url(url))
+        pref = _sbu_source_pref(p["id"])
+        item["source_pref"] = pref
+        live_ok = item.get("live") and not item["live"].get("error") and item["live"]["same_year"]
+        src = item.get("books") if pref == "books" or not live_ok else item.get("live")
+        if src and not src.get("error"):
+            item["cash_source"] = "live" if src is item.get("live") else "books"
+            item["months_in"], item["months_out"] = src["months_in"], src["months_out"]
+            item["cash_in_year"] = round(sum(src["months_in"]), 2)
+            item["cash_out_year"] = round(sum(src["months_out"]), 2)
         out.append(item)
     return out
 
 
-def _ceo_investments(ids):
+SBU_SOURCES = ("auto", "live", "books")
+
+
+def _sbu_source_pref(pid):
+    r = db().execute("SELECT value FROM app_settings WHERE key=?", ("sbu_source:%d" % pid,)).fetchone()
+    return r["value"] if r and r["value"] in SBU_SOURCES else "auto"
+
+
+@app.put("/api/products/<int:pid>/tracker-source")
+@role_required("admin", "finance")
+def sbu_tracker_source(pid):
+    """(v1.13) Which figures the CEO Dashboard's SBU tracker shows for this SBU:
+    its live Google Sheet, or the HV database (the books)."""
+    row = db().execute("SELECT company_id FROM products WHERE id=?", (pid,)).fetchone()
+    if not row:
+        raise ValueError("SBU not found")
+    check_company_access(row["company_id"])
+    v = (request.get_json(force=True) or {}).get("source") or "auto"
+    if v not in SBU_SOURCES:
+        raise ValueError("source must be auto, live or books")
+    db().execute("INSERT OR REPLACE INTO app_settings (key, value) VALUES (?, ?)", ("sbu_source:%d" % pid, v))
+    db().commit()
+    return jsonify({"ok": True, "source": v})
+
+
+def _inv_ledger_case():
+    return ("(a.type = 'expense' OR (a.type = 'asset' AND a.code NOT LIKE '11%'))")
+
+
+def _inv_months(iid, year):
+    """Cash out / benefit in per month of one year, and the schedule for it."""
+    mo, mi, mp = [0.0] * 12, [0.0] * 12, [0.0] * 12
+    for e in db().execute("SELECT date, kind, amount FROM investment_events WHERE investment_id=?"
+                          " AND substr(date,1,4)=?", (iid, str(year))):
+        (mo if e["kind"] == "outflow" else mi)[int(e["date"][5:7]) - 1] += e["amount"] or 0
+    for e in db().execute(
+            "SELECT je.date, a.type, a.code, jl.debit, jl.credit FROM journal_lines jl"
+            " JOIN journal_entries je ON je.id = jl.entry_id JOIN accounts a ON a.id = jl.account_id"
+            " WHERE jl.investment_id=? AND je.status='posted' AND substr(je.date,1,4)=?", (iid, str(year))):
+        k2 = int(e["date"][5:7]) - 1
+        if e["type"] == "revenue":
+            mi[k2] += (e["credit"] or 0) - (e["debit"] or 0)
+        elif e["type"] == "expense" or (e["type"] == "asset" and not str(e["code"]).startswith("11")):
+            mo[k2] += (e["debit"] or 0) - (e["credit"] or 0)
+    for e in db().execute("SELECT month, SUM(amount) AS a FROM investment_commitments WHERE investment_id=? AND year=?"
+                          " GROUP BY month", (iid, year)):
+        mp[e["month"] - 1] = e["a"] or 0
+    return [round(v, 2) for v in mo], [round(v, 2) for v in mi], [round(v, 2) for v in mp]
+
+
+def _ceo_investments(ids, year=None):
     rows = _investment_query("i.company_id IN (%s)" % ",".join("?" * len(ids)), ids)
+    year = year or datetime.now().year
     for r in rows:
         r["progress"] = _investment_progress(_investment_milestones(r["id"]))
+        # (v1.13) cash out (spent) and in (benefit) month by month this year, and
+        # the plan for each month from the Investment Center's schedule
+        mo, mi, mp = [0.0] * 12, [0.0] * 12, [0.0] * 12
+        for e in db().execute("SELECT date, kind, amount FROM investment_events WHERE investment_id=?"
+                              " AND substr(date,1,4)=?", (r["id"], str(year))):
+            (mo if e["kind"] == "outflow" else mi)[int(e["date"][5:7]) - 1] += e["amount"] or 0
+        for e in db().execute(
+                "SELECT je.date, a.type, a.code, jl.debit, jl.credit FROM journal_lines jl"
+                " JOIN journal_entries je ON je.id = jl.entry_id JOIN accounts a ON a.id = jl.account_id"
+                " WHERE jl.investment_id=? AND je.status='posted' AND substr(je.date,1,4)=?", (r["id"], str(year))):
+            k = int(e["date"][5:7]) - 1
+            if e["type"] == "revenue":
+                mi[k] += (e["credit"] or 0) - (e["debit"] or 0)
+            elif e["type"] == "expense" or (e["type"] == "asset" and not str(e["code"]).startswith("11")):
+                mo[k] += (e["debit"] or 0) - (e["credit"] or 0)
+        for e in db().execute("SELECT month, SUM(amount) AS a FROM investment_commitments WHERE investment_id=? AND year=?"
+                              " GROUP BY month", (r["id"], year)):
+            mp[e["month"] - 1] = e["a"] or 0
+        r["months_out"] = [round(v, 2) for v in mo]
+        r["months_in"] = [round(v, 2) for v in mi]
+        r["months_plan"] = [round(v, 2) for v in mp]
+        r["cash_out_year"] = round(sum(mo), 2)
+        r["cash_in_year"] = round(sum(mi), 2)
     rows.sort(key=lambda r: (not r.get("is_hot"), r["status"] != "active", -(r["committed_amount"] or 0)))
     tot = lambda k: round(sum(r.get(k) or 0 for r in rows), 2)
     return {"rows": rows, "hot": sum(1 for r in rows if r.get("is_hot")),
             "committed": tot("committed_amount"), "scheduled": tot("scheduled"),
-            "invested": tot("invested"), "benefit": tot("benefit")}
+            "invested": tot("invested"), "benefit": tot("benefit"),
+            "year": year, "cash_out_year": tot("cash_out_year"), "cash_in_year": tot("cash_in_year")}
 
 
 @app.get("/api/expense-detail")
@@ -2970,7 +3398,56 @@ def get_investment(iid):
     inv["commitments_total"] = db().execute(
         "SELECT COALESCE(SUM(amount),0) FROM investment_commitments WHERE investment_id=?",
         (iid,)).fetchone()[0]
+    # (v1.13) the budget (the committed amount), its schedule per year - the
+    # N+1 year is what the RKAP writes - and a month-by-month waterfall of the
+    # money invested this year against that budget
+    year = year_param(datetime.now().year)
+    budget = inv["committed_amount"] or 0
+    by_year = [dict(r) for r in db().execute(
+        "SELECT year, ROUND(SUM(amount),2) AS amount FROM investment_commitments WHERE investment_id=?"
+        " GROUP BY year ORDER BY year", (iid,))]
+    plan_py = sum(r["amount"] for r in by_year if r["year"] == year + 1)
+    checks = []
+    if budget <= 0:
+        checks.append({"level": "watch", "text": "No budget set for this investment"})
+    if budget > 0 and inv["invested"] > budget + 1:
+        checks.append({"level": "danger", "text": "Spent %s beyond the budget" % "{:,.0f}".format(inv["invested"] - budget)})
+    if budget > 0 and inv["commitments_total"] > budget + 1:
+        checks.append({"level": "watch", "text": "The schedule (every year) is %s above the budget" % "{:,.0f}".format(inv["commitments_total"] - budget)})
+    if budget > 0 and plan_py > budget - inv["invested"] + 1:
+        checks.append({"level": "watch", "text": "RKAP %d plans %s but only %s of the budget is left" % (
+            year + 1, "{:,.0f}".format(plan_py), "{:,.0f}".format(max(0, budget - inv["invested"])))})
+    inv["budget_harmony"] = {"budget": budget, "by_year": by_year, "rkap_year": year + 1, "rkap_plan": round(plan_py, 2),
+                             "left": round(budget - inv["invested"], 2), "checks": checks}
+    mo, _mi, mp = _inv_months(iid, year)
+    before = (db().execute("SELECT COALESCE(SUM(amount),0) FROM investment_events WHERE investment_id=? AND kind='outflow'"
+                           " AND date < ?", (iid, "%d-01-01" % year)).fetchone()[0]
+              + db().execute("SELECT COALESCE(SUM(jl.debit - jl.credit),0) FROM journal_lines jl"
+                             " JOIN journal_entries je ON je.id = jl.entry_id JOIN accounts a ON a.id = jl.account_id"
+                             " WHERE jl.investment_id=? AND je.status='posted' AND je.date < ? AND " + _inv_ledger_case(),
+                             (iid, "%d-01-01" % year)).fetchone()[0])
+    inv["waterfall"] = {"year": year, "opening": round(before, 2), "months": mo, "plan": mp, "budget": budget}
     return jsonify(inv)
+
+
+@app.get("/api/investments/<int:iid>/ledger.xlsx")
+@login_required
+def investment_ledger_xlsx(iid):
+    rows = _investment_query("i.id = ?", [iid])
+    if not rows:
+        raise ValueError("Investment not found")
+    inv = dict(rows[0])
+    check_company_access(inv["company_id"])
+    lines = [dict(r) for r in db().execute(
+        "SELECT je.date, je.entry_no, c.code AS company_code, a.code AS account_code, a.name AS account_name,"
+        " COALESCE(NULLIF(jl.description,''), je.description) AS description, jl.debit, jl.credit"
+        " FROM journal_lines jl JOIN journal_entries je ON je.id = jl.entry_id"
+        " JOIN accounts a ON a.id = jl.account_id JOIN companies c ON c.id = je.company_id"
+        " WHERE jl.investment_id = ? AND je.status = 'posted' ORDER BY je.date, je.id", (iid,))]
+    events = [dict(e) for e in db().execute(
+        "SELECT date, kind, description, amount FROM investment_events WHERE investment_id=? ORDER BY date, id", (iid,))]
+    safe = re.sub(r"[^A-Za-z0-9]+", "_", inv["name"]).strip("_")[:40] or "investment"
+    return _xlsx(excel_io.export_investment_ledger(inv, lines, events), "ledger_%s.xlsx" % safe)
 
 
 @app.post("/api/investments")
@@ -3506,6 +3983,118 @@ def remu_remove_member(aid):
     return jsonify({"ok": True})
 
 
+# ---- (v1.13) payouts: per period, paid or not, and the ledger -------------
+def _payout_scope():
+    return accessible_company_ids()
+
+
+@app.get("/api/remuneration/payouts")
+@login_required
+def remu_payouts():
+    _remu_guard()
+    ids = _payout_scope()
+    people = _remu_people()
+    teams = _remu_teams([r[0] for r in db().execute(
+        "SELECT id FROM projects WHERE company_id IN (%s)" % ",".join("?" * len(ids)), ids)])
+    return jsonify({"config": remu_payout.config(db()), "today": datetime.now().date().isoformat(),
+                    "periods": remu_payout.schedule(db(), ids, people, teams)})
+
+
+@app.put("/api/remuneration/payout-config")
+@role_required("admin", "finance")
+def remu_payout_config():
+    _remu_guard()
+    c = remu_payout.save_config(db(), request.get_json(force=True) or {})
+    db().commit()
+    return jsonify(c)
+
+
+@app.post("/api/remuneration/periods/<key>/close")
+@role_required("admin", "finance")
+def remu_period_close(key):
+    _remu_guard()
+    ids = _payout_scope()
+    teams = _remu_teams([r[0] for r in db().execute(
+        "SELECT id FROM projects WHERE company_id IN (%s)" % ",".join("?" * len(ids)), ids)])
+    n = remu_payout.close(db(), key, ids, _remu_people(), teams, g.user["username"])
+    db().commit()
+    return jsonify({"ok": True, "people": n})
+
+
+@app.post("/api/remuneration/periods/<key>/reopen")
+@role_required("admin", "finance")
+def remu_period_reopen(key):
+    _remu_guard()
+    remu_payout.reopen(db(), key)
+    db().commit()
+    return jsonify({"ok": True})
+
+
+@app.put("/api/remuneration/payouts/<key>/<int:person_id>")
+@role_required("admin", "finance")
+def remu_payout_mark(key, person_id):
+    _remu_guard()
+    remu_payout.mark(db(), key, person_id, request.get_json(force=True) or {}, _payout_scope())
+    db().commit()
+    return jsonify({"ok": True})
+
+
+@app.get("/api/remuneration/payouts/<key>/<int:person_id>/candidates")
+@login_required
+def remu_payout_candidates(key, person_id):
+    _remu_guard()
+    row = db().execute("SELECT * FROM remu_payouts WHERE period=? AND person_id=?", (key, person_id)).fetchone()
+    if not row:
+        raise ValueError("Close the period first")
+    when = request.args.get("date") or row["paid_date"] or datetime.now().date().isoformat()
+    amt = float(request.args.get("amount") or row["paid_amount"] or row["amount"])
+    return jsonify(remu_payout.candidates(db(), _payout_scope(), when, amt))
+
+
+@app.get("/api/remuneration/people/<int:person_id>/detail")
+@login_required
+def remu_person_detail(person_id):
+    """(v1.13) One person: every project they are on, their role, involvement,
+    points, share and amount - and what each payout period gives them."""
+    _remu_guard()
+    ids, _ = scope_from_request()
+    cfg, people, rows = _remu_rows(ids)
+    if person_id not in people:
+        raise ValueError("Not found")
+    projects = []
+    for r in rows:
+        mine = [m for m in r["team"] if m["person_id"] == person_id]
+        if not mine:
+            continue
+        R = r["result"]
+        pts_total = sum(po["points"] or 0 for po in R["payouts"] if po["kind"] == "pool")
+        for m in mine:
+            pays = [po for po in R["payouts"] if po["person_id"] == person_id and po["role"] == m["role"]]
+            pts = next((po["points"] for po in pays if po["kind"] == "pool"), None)
+            projects.append({"assignment_id": m["id"], "project_id": r["id"], "code": r["code"], "name": r["name"],
+                             "company_code": r["company_code"], "status": r["status"], "role": m["role"],
+                             "involvement": m["involvement"], "points": pts,
+                             "pool_share": round(pts / pts_total, 4) if pts and pts_total else None,
+                             "amount": round(sum(po["amount"] for po in pays), 2),
+                             "kinds": sorted({po["kind"] for po in pays}),
+                             "scheme": (R["scheme"] or {}).get("label"), "gp": r["gp"], "margin": r["margin"],
+                             "value": r["value"], "pool": R["pool"], "eligible": R["eligible"],
+                             "team_size": len({x["person_id"] for x in r["team"]})})
+    pids = [r[0] for r in db().execute("SELECT id FROM projects WHERE company_id IN (%s)"
+                                       % ",".join("?" * len(_payout_scope())), _payout_scope())]
+    sched = remu_payout.schedule(db(), _payout_scope(), people, _remu_teams(pids))
+    payouts = []
+    for p in sched:
+        ln = next((x for x in p["lines"] if x["person_id"] == person_id), None)
+        if ln:
+            payouts.append({"period": p["key"], "label": p["label"], "period_status": p["status"], "pay_month": p["pay_month"],
+                            **{k: ln[k] for k in ("amount", "paid", "paid_date", "paid_amount", "status", "detail")}})
+    open_projects = [{"id": r["id"], "code": r["code"], "name": r["name"]} for r in rows
+                     if not any(m["person_id"] == person_id for m in r["team"])]
+    return jsonify({"person": people[person_id], "config": cfg, "projects": projects, "payouts": payouts,
+                    "other_projects": open_projects})
+
+
 @app.get("/api/remuneration/people")
 @login_required
 def remu_people():
@@ -3694,7 +4283,7 @@ def rkap_settings_save():
 # else one of the painted scenes chosen in the settings, else the Observatory.
 RKAP_ART_DEFAULT = "sbu-observatory"
 # an uploaded opening picture must be at least 2K (2560 x 1440); it is kept at full size
-RKAP_PIC_MIN = (2560, 1440)
+RKAP_PIC_MIN = (854, 480)   # (v1.13) 480p, 16:9
 RKAP_PIC_MAX_BYTES = 10 * 1024 * 1024
 
 
@@ -3781,12 +4370,14 @@ def rkap_picture_upload():
     if len(data) > RKAP_PIC_MAX_BYTES:
         raise ValueError("The picture is larger than 10 MB")
     mime = _image_mime(data)
-    if not mime:
-        raise ValueError("That file is not a PNG, JPG, WebP or GIF picture")
+    if mime not in ("image/png", "image/jpeg"):
+        raise ValueError("The RKAP picture must be a JPEG or PNG file")
     size = _image_size(data)
     if not size or size[0] < RKAP_PIC_MIN[0] or size[1] < RKAP_PIC_MIN[1]:
-        raise ValueError("The RKAP picture must be at least %d x %d (2K); this one is %s"
+        raise ValueError("The RKAP picture must be at least %d x %d (480p); this one is %s"
                          % (RKAP_PIC_MIN + ("%d x %d" % size if size else "of an unknown size",)))
+    if abs(size[0] / size[1] - 16 / 9) > 0.02 * 16 / 9:
+        raise ValueError("The RKAP picture must be 16:9 (e.g. 854 x 480, 1280 x 720, 1920 x 1080); this one is %d x %d" % size)
     db().execute("INSERT OR REPLACE INTO entity_images (kind, entity_id, mime, data, updated_at)"
                  " VALUES ('rkap', 1, ?, ?, strftime('%Y-%m-%d %H:%M:%f','now'))", (mime, data))
     db().commit()
@@ -3824,6 +4415,16 @@ def rkap_office_save():
     n = rkap.save_office(db(), database.upsert_budget, cid, _rkap_year(), d.get("rows") or [])
     db().commit()
     return jsonify({"ok": True, "months_changed": n})
+
+
+@app.get("/api/rkap/harmony")
+@login_required
+def rkap_harmony():
+    """(v1.13) The Budget Center's N+1 plan against year N: what is not aligned."""
+    ids, label = scope_from_request()
+    out = rkap.harmony(db(), ids, _rkap_year(), datetime.now().year)
+    out["scope"] = label
+    return jsonify(out)
 
 
 @app.get("/api/rkap/input/investments")
@@ -6330,7 +6931,7 @@ def project_investment(pid):
 # left-nav routes a user may be granted; kept in sync with the frontend NAV_ITEMS
 MENU_ROUTES = {"dashboard", "projecthv", "journals", "expenses", "bank", "receivables", "payables",
                "budgets", "investments", "oracle", "product", "projects", "money", "reports",
-               "accountant", "settings", "remuneration", "rkap"}
+               "accountant", "settings", "remuneration", "rkap", "sakep"}
 
 
 def _clean_menu_access(val):

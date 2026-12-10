@@ -112,12 +112,12 @@ def scheme_key(remu_type, value):
     return None
 
 
-def project_figures(conn, company_ids, year=None):
+def project_figures(conn, company_ids, year=None, date_to=None):
     """Per project in scope: actual revenue, cost and gross profit (whole life,
     or one year), and its value - contract value, else revenue."""
     ph = ",".join("?" * len(company_ids))
-    year_cond = " AND strftime('%Y', je.date) = ?" if year else ""
-    params = ([str(year)] if year else []) + list(company_ids)
+    year_cond = (" AND strftime('%Y', je.date) = ?" if year else "") + (" AND je.date <= ?" if date_to else "")
+    params = ([str(year)] if year else []) + ([date_to] if date_to else []) + list(company_ids)
     rows = conn.execute(
         "SELECT p.id, p.code, p.name, p.status, p.company_id, c.code AS company_code,"
         " p.contract_value, p.remu_type, p.remu_stp_pct, p.remu_agent, p.type_id,"

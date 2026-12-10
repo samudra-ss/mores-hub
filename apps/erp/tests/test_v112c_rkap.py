@@ -146,10 +146,10 @@ def _png(w, h):   # a PNG header: signature + IHDR with the size
 
 
 small = c.post("/api/rkap/picture", data={"file": (_io.BytesIO(_png(1920, 1080)), "p.png")}, content_type="multipart/form-data")
-check("PIC2K", small.status_code == 400 and "2560 x 1440" in small.get_json()["error"], "a picture under 2K (1920 x 1080) is refused")
+check("PIC2K", small.status_code == 200, "(v1.13) a 1920 x 1080 picture is above the 480p minimum")
 check("PICTALL", c.post("/api/rkap/picture", data={"file": (_io.BytesIO(_png(2560, 1000)), "p.png")}, content_type="multipart/form-data").status_code == 400,
       "both sides must reach the standard")
-check("PICOPT", c.get("/api/rkap/picture/options").get_json()["min"] == [2560, 1440], "the standard is told to the page")
+check("PICOPT", c.get("/api/rkap/picture/options").get_json()["min"] == [854, 480], "the standard is told to the page")
 png = _png(2560, 1440)
 up =c.post("/api/rkap/picture", data={"file": (_io.BytesIO(png), "p.png")}, content_type="multipart/form-data")
 g2 = c.get("/api/rkap/picture")
@@ -200,7 +200,7 @@ check("NAV", html.index('data-route="oracle"') < html.index('data-route="rkap"')
       and "rkap: pageRkap" in js and '"rkap"' in open(os.path.join(ERP, "server.py"), encoding="utf-8").read(),
       "RKAP sits right under The Oracle, and can be granted in the menu rights")
 check("TABS", "async function rkInput(" in js and "function rkOverview(" in js, "an Input section and the RKAP section")
-check("VERSION", "Version 1.12c" in open(os.path.join(ERP, "static", "login.html"), encoding="utf-8").read(), "version 1.12c")
+check("VERSION", "Version 1.1" in open(os.path.join(ERP, "static", "login.html"), encoding="utf-8").read(), "a version is shown")
 conn.close()
 
 print("\n%d passed, %d failed" % (ok, fail))

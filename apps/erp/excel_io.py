@@ -403,6 +403,256 @@ def export_journals(entries, scope_label, period_label):
     return _to_bytes(wb)
 
 
+def export_investment_ledger(inv, lines, events):
+    """(v1.13) The journal lines charged to one investment, and its own entries."""
+    wb = Workbook()
+    ws = _sheet(wb, "Ledger", "Charged in the ledger - %s" % inv["name"],
+                "%s - budget %s - journal lines tagged to this investment" % (inv.get("company_code") or "",
+                                                                              "{:,.0f}".format(inv.get("committed_amount") or 0)))
+    _header_row(ws, 4, ["Date", "Entry No", "Company", "Account Code", "Account Name", "Description", "Debit", "Credit"],
+                [12, 18, 10, 13, 30, 44, 17, 17])
+    r = 5
+    for ln in lines:
+        _date_cell(ws, r, 1, ln["date"])
+        ws.cell(row=r, column=2, value=ln["entry_no"])
+        ws.cell(row=r, column=3, value=ln["company_code"])
+        ws.cell(row=r, column=4, value=ln["account_code"])
+        ws.cell(row=r, column=5, value=ln["account_name"])
+        ws.cell(row=r, column=6, value=ln["description"])
+        _num(ws, r, 7, ln["debit"])
+        _num(ws, r, 8, ln["credit"])
+        r += 1
+    ws.cell(row=r, column=6, value="TOTAL").font = BOLD
+    _num(ws, r, 7, sum(l["debit"] or 0 for l in lines), bold=True)
+    _num(ws, r, 8, sum(l["credit"] or 0 for l in lines), bold=True)
+    ws2 = wb.create_sheet("Entries")
+    ws2["A1"] = "Investment entries - %s" % inv["name"]
+    ws2["A1"].font = TITLE_FONT
+    _header_row(ws2, 3, ["Date", "Type", "Description", "Amount"], [12, 12, 50, 17])
+    r = 4
+    for e in events:
+        _date_cell(ws2, r, 1, e["date"])
+        ws2.cell(row=r, column=2, value=e["kind"])
+        ws2.cell(row=r, column=3, value=e["description"])
+        _num(ws2, r, 4, e["amount"])
+        r += 1
+    return _to_bytes(wb)
+
+
+def export_sak_ep(entity, st, hm, info):
+    """(v1.13) The SAK EP set of one entity: the 5 statements with comparatives,
+    the line notes and the harmonization checklist."""
+    Y, cur, prv = st["year"], st["current"], st["prior"]
+    L = {l["key"]: l for l in st["lines"]}
+    head = lambda ws, title: (ws.cell(row=1, column=1, value=entity).__setattr__("font", TITLE_FONT),
+                              ws.cell(row=2, column=1, value=title).__setattr__("font", BOLD),
+                              ws.cell(row=3, column=1, value="Untuk tahun yang berakhir 31 Desember %d dan %d - dalam Rupiah penuh" % (Y, Y - 1)))
+    wb = Workbook()
+    notes = {}
+    n_ = [6]
+
+    def note_no(key):
+        if key not in notes:
+            notes[key] = n_[0]
+            n_[0] += 1
+        return notes[key]
+
+    # 1. posisi keuangan
+    ws = wb.active
+    ws.title = "Posisi Keuangan"
+    head(ws, "LAPORAN POSISI KEUANGAN")
+    _header_row(ws, 5, ["", "Catatan", str(Y), str(Y - 1)], [54, 10, 20, 20])
+    r = 6
+    groups = [("ASET", ["ca", "nca"]), ("LIABILITAS DAN EKUITAS", ["cl", "ncl", "eq"])]
+    sec_name = {s: i for s, i, _ in st["sections"]}
+    for gtitle, secs in groups:
+        ws.cell(row=r, column=1, value=gtitle).font = BOLD
+        r += 1
+        for s in secs:
+            ws.cell(row=r, column=1, value=sec_name[s]).font = BOLD
+            r += 1
+            for k, l in L.items():
+                if l["section"] != s:
+                    continue
+                a, b = cur["bs"].get(k, {}).get("total", 0), prv["bs"].get(k, {}).get("total", 0)
+                if not a and not b:
+                    continue
+                ws.cell(row=r, column=1, value="   " + l["id"])
+                ws.cell(row=r, column=2, value=note_no(k))
+                _num(ws, r, 3, a)
+                _num(ws, r, 4, b)
+                r += 1
+            ws.cell(row=r, column=1, value="Total " + sec_name[s]).font = BOLD
+            _num(ws, r, 3, cur["sections"][s], bold=True)
+            _num(ws, r, 4, prv["sections"][s], bold=True)
+            r += 2
+        if gtitle == "ASET":
+            ws.cell(row=r - 1, column=1, value="TOTAL ASET").font = BOLD
+            _num(ws, r - 1, 3, cur["total_assets"], bold=True)
+            _num(ws, r - 1, 4, prv["total_assets"], bold=True)
+            r += 1
+    ws.cell(row=r - 1, column=1, value="TOTAL LIABILITAS DAN EKUITAS").font = BOLD
+    _num(ws, r - 1, 3, cur["total_liabilities"] + cur["total_equity"], bold=True)
+    _num(ws, r - 1, 4, prv["total_liabilities"] + prv["total_equity"], bold=True)
+
+    # 2. laba rugi (by function) [5.11]
+    ws = wb.create_sheet("Laba Rugi")
+    head(ws, "LAPORAN LABA RUGI DAN PENGHASILAN KOMPREHENSIF LAIN")
+    _header_row(ws, 5, ["", "Catatan", str(Y), str(Y - 1)], [54, 10, 20, 20])
+    r = 6
+    P = lambda d, k: d["pl"].get(k, {}).get("total", 0)
+    layout = [("pendapatan", 1), ("bpp", -1), ("=LABA BRUTO", "gross_profit"), ("penghasilan_lain", 1),
+              ("beban_penjualan", -1), ("beban_umum", -1), ("beban_lain", -1), ("biaya_keuangan", -1),
+              ("bagian_asosiasi", 1), ("=LABA SEBELUM PAJAK", "profit_before_tax"), ("pajak_penghasilan", -1),
+              ("=LABA TAHUN BERJALAN", "profit"), ("=PENGHASILAN KOMPREHENSIF LAIN", "oci"),
+              ("=TOTAL PENGHASILAN KOMPREHENSIF TAHUN BERJALAN", "profit")]
+    for k, sgn in layout:
+        if k.startswith("="):
+            ws.cell(row=r, column=1, value=k[1:]).font = BOLD
+            _num(ws, r, 3, cur[sgn], bold=True)
+            _num(ws, r, 4, prv[sgn], bold=True)
+        else:
+            a, b = P(cur, k), P(prv, k)
+            if not a and not b:
+                continue
+            ws.cell(row=r, column=1, value="   " + L[k]["id"])
+            ws.cell(row=r, column=2, value=note_no(k))
+            _num(ws, r, 3, sgn * a)
+            _num(ws, r, 4, sgn * b)
+        r += 1
+    r += 1
+    ws.cell(row=r, column=1, value="Beban menurut sifat [5.11(b)]").font = BOLD
+    r += 1
+    for k, lab in (("depreciation", "Beban penyusutan dan amortisasi"), ("employee", "Beban imbalan kerja")):
+        ws.cell(row=r, column=1, value="   " + lab)
+        _num(ws, r, 3, cur["nature"][k])
+        _num(ws, r, 4, prv["nature"][k])
+        r += 1
+
+    # 3. perubahan ekuitas
+    ws = wb.create_sheet("Perubahan Ekuitas")
+    head(ws, "LAPORAN PERUBAHAN EKUITAS")
+    cols = st["equity"]["columns"]
+    _header_row(ws, 5, ["", "Modal saham", "Tambahan modal disetor", "Saldo laba", "PKL", "KNP", "Total ekuitas"], [40, 17, 17, 17, 17, 17, 18])
+    r = 6
+    for blk in (st["equity_prior"], st["equity"]):
+        for row in blk["rows"]:
+            ws.cell(row=r, column=1, value=row["label"]).font = BOLD if row.get("total") or row["label"].startswith("Saldo") else Font()
+            for i, c in enumerate(cols + ["total"], start=2):
+                if c in row["values"]:
+                    _num(ws, r, i, row["values"][c], bold=bool(row.get("total")))
+            r += 1
+        r += 1
+
+    # 4. arus kas (indirect) [7.7]
+    ws = wb.create_sheet("Arus Kas")
+    head(ws, "LAPORAN ARUS KAS (metode tidak langsung)")
+    _header_row(ws, 5, ["", str(Y), str(Y - 1)], [60, 20, 20])
+    r = 6
+    cf, cp = st["cash_flow"], st["cash_flow_prior"]
+
+    def items(key, title, total_key, total_label):
+        nonlocal r
+        ws.cell(row=r, column=1, value=title).font = BOLD
+        r += 1
+        keys = []
+        for it in cf[key] + cp[key]:
+            if it["key"] not in keys:
+                keys.append(it["key"])
+        if key == "operating_items":
+            ws.cell(row=r, column=1, value="   Laba tahun berjalan")
+            _num(ws, r, 2, cf["profit"]); _num(ws, r, 3, cp["profit"]); r += 1
+            ws.cell(row=r, column=1, value="   Penyesuaian: penyusutan dan amortisasi")
+            _num(ws, r, 2, cf["depreciation"]); _num(ws, r, 3, cp["depreciation"]); r += 1
+        for k in keys:
+            a = next((i for i in cf[key] if i["key"] == k), None)
+            b = next((i for i in cp[key] if i["key"] == k), None)
+            lab = (a or b)["label"]
+            pre = "   Perubahan " if key == "operating_items" else "   "
+            ws.cell(row=r, column=1, value=pre + lab)
+            _num(ws, r, 2, a["amount"] if a else 0)
+            _num(ws, r, 3, b["amount"] if b else 0)
+            r += 1
+        ws.cell(row=r, column=1, value=total_label).font = BOLD
+        _num(ws, r, 2, cf[total_key], bold=True)
+        _num(ws, r, 3, cp[total_key], bold=True)
+        r += 2
+
+    items("operating_items", "ARUS KAS DARI AKTIVITAS OPERASI", "operating", "Kas neto dari aktivitas operasi")
+    items("investing_items", "ARUS KAS DARI AKTIVITAS INVESTASI", "investing", "Kas neto dari aktivitas investasi")
+    items("financing_items", "ARUS KAS DARI AKTIVITAS PENDANAAN", "financing", "Kas neto dari aktivitas pendanaan")
+    for lab, k in (("KENAIKAN (PENURUNAN) NETO KAS DAN SETARA KAS", "net_change"),
+                   ("KAS DAN SETARA KAS AWAL TAHUN", "opening_cash"), ("KAS DAN SETARA KAS AKHIR TAHUN", "closing_cash")):
+        ws.cell(row=r, column=1, value=lab).font = BOLD
+        _num(ws, r, 2, cf[k], bold=True)
+        _num(ws, r, 3, cp[k], bold=True)
+        r += 1
+
+    # 5. catatan
+    ws = wb.create_sheet("Catatan")
+    head(ws, "CATATAN ATAS LAPORAN KEUANGAN")
+    ws.column_dimensions["A"].width = 12
+    ws.column_dimensions["B"].width = 60
+    ws.column_dimensions["C"].width = 20
+    ws.column_dimensions["D"].width = 20
+    r = 5
+    general = [("1. Informasi umum", "%s. Bentuk hukum: %s. Domisili: %s. Kegiatan usaha: %s.%s Laporan keuangan diotorisasi untuk terbit oleh %s pada %s [3.24, 32.9]."
+                % (entity, info.get("legal_form") or "-", info.get("domicile") or "-", info.get("activities") or "-",
+                   (" Entitas induk: %s." % info["parent"]) if info.get("parent") else "", info.get("authorised_by") or "-", info.get("authorised_date") or "-")),
+               ("2. Pernyataan kepatuhan", "Laporan keuangan disusun sesuai dengan Standar Akuntansi Keuangan Entitas Privat (SAK EP) [3.3]."
+                if info.get("compliance") else "BELUM DIKONFIRMASI - pernyataan kepatuhan hanya boleh dibuat bila seluruh persyaratan SAK EP terpenuhi [3.3]."),
+               ("3. Dasar penyusunan", "Dasar akrual (kecuali laporan arus kas) dan biaya historis; mata uang fungsional dan penyajian Rupiah [2.36, 30.17]. "
+                + ("Manajemen telah menilai kelangsungan usaha untuk sekurang-kurangnya 12 bulan [3.8]." if info.get("going_concern") else "Penilaian kelangsungan usaha belum dikonfirmasi [3.8].")),
+               ("4. Kebijakan akuntansi signifikan", "Pendapatan jasa dan kontrak konstruksi: metode persentase penyelesaian (cost-to-cost) [23.14, 23.17, 23.22]. "
+                "Instrumen keuangan dasar: biaya perolehan diamortisasi, penurunan nilai incurred-loss [11.14, 11.21]. Aset tetap: model biaya, penyusutan garis lurus [17.15]. "
+                "Aset takberwujud yang dikembangkan sendiri dan riset & pengembangan dibebankan [18.14]. Sewa: sewa pembiayaan / operasi [20.4]. Biaya pinjaman dibebankan [25.2]. "
+                "Imbalan kerja pascakerja: projected unit credit atau penyederhanaan 28.19. Pajak penghasilan: pajak kini dan tangguhan [29]."),
+               ("5. Pertimbangan dan estimasi", (info.get("judgements") or "-") + " / " + (info.get("estimates") or "-") + " [8.6, 8.7]")]
+    for title, text in general:
+        ws.cell(row=r, column=1, value=title).font = BOLD
+        r += 1
+        ws.cell(row=r, column=2, value=text).alignment = Alignment(wrap_text=True, vertical="top")
+        ws.row_dimensions[r].height = max(15, 15 * (len(text) // 80 + 1))
+        r += 2
+    for k, no in sorted(notes.items(), key=lambda x: x[1]):
+        src = "bs" if L[k]["statement"] == "bs" else "pl"
+        ws.cell(row=r, column=1, value="%d. %s" % (no, L[k]["id"])).font = BOLD
+        _num(ws, r, 3, cur[src].get(k, {}).get("total", 0), bold=True)
+        _num(ws, r, 4, prv[src].get(k, {}).get("total", 0), bold=True)
+        r += 1
+        codes = {}
+        for a in cur[src].get(k, {}).get("accounts", []):
+            codes.setdefault((a["code"], a["name"]), [0, 0])[0] = a["amount"]
+        for a in prv[src].get(k, {}).get("accounts", []):
+            codes.setdefault((a["code"], a["name"]), [0, 0])[1] = a["amount"]
+        for (code, name), (a, b) in codes.items():
+            ws.cell(row=r, column=2, value=("%s  %s" % (code, name)).strip())
+            _num(ws, r, 3, a)
+            _num(ws, r, 4, b)
+            r += 1
+        r += 1
+    for title, key in (("Pihak berelasi - kompensasi personel manajemen kunci [33]", "kmp_compensation"),
+                       ("Komitmen dan liabilitas kontinjensi [21]", "commitments"),
+                       ("Peristiwa setelah periode pelaporan [32]", "subsequent_events")):
+        ws.cell(row=r, column=1, value=title).font = BOLD
+        r += 1
+        ws.cell(row=r, column=2, value=info.get(key) or "-").alignment = Alignment(wrap_text=True)
+        r += 2
+
+    # 6. harmonization checklist
+    ws = wb.create_sheet("Harmonisasi SAK EP")
+    head(ws, "HARMONISASI SAK EP - progres %s%%" % hm["progress"])
+    _header_row(ws, 5, ["Status", "Paragraf", "Pemeriksaan", "Rincian"], [10, 16, 60, 70])
+    r = 6
+    for c in hm["checks"]:
+        ws.cell(row=r, column=1, value={"ok": "OK", "warn": "PERHATIAN", "fail": "GAGAL"}[c["status"]]).font = BOLD
+        ws.cell(row=r, column=2, value=c["ref"])
+        ws.cell(row=r, column=3, value=c["title"])
+        ws.cell(row=r, column=4, value=c["detail"])
+        r += 1
+    return _to_bytes(wb)
+
+
 def export_coa(accounts, scope_label):
     wb = Workbook()
     ws = _sheet(wb, "Chart of Accounts", "Chart of Accounts — %s" % scope_label)

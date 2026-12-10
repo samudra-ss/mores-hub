@@ -262,10 +262,7 @@ h1 { font-family: var(--term); font-weight: 400; font-size: clamp(46px, 5.4vw, 7
       </div>
       <div class="hint">Shown full-screen behind the list when this database is highlighted. An uploaded picture is used instead of the painted scene. Saved at once.</div>
 
-      <div class="fld-label">Emblem</div>
-      <div class="pick-row" id="pIcons"></div>
-      <div class="fld-label">Emblem colour</div>
-      <div class="pick-row" id="pColors"></div>
+      <div hidden><div class="pick-row" id="pIcons"></div><div class="pick-row" id="pColors"></div></div>
 
       <div class="fld-label">Data complete to (date)</div>
       <input type="date" id="pAsOf">
@@ -465,8 +462,7 @@ function renderBrief() {
       <div class="row"><span class="k">Edit</span><span class="v">${roleBadges(db.edit_roles)}</span></div>
       <div class="status">${esc(status)}</div>
     </div>
-    <div class="thumb"><div class="pic" style="background-image:url('${pictureUrl(db)}')"></div><span class="ring"></span>
-      <span class="emb" style="background:${esc(db.color || '#00a2b6')}">${esc(db.icon || '🏪')}</span></div>
+    <div class="thumb"><div class="pic" style="background-image:url('${pictureUrl(db)}')"></div></div>
     <div class="acts">
       <button type="button" class="btn primary" id="bOpen" ${db.can_enter ? '' : 'disabled'}>${db.active ? 'Return' : 'Open'} &#9654;</button>
       ${canManage ? `<button type="button" class="btn" id="bCfg">Settings</button><button type="button" class="btn" id="bUsers">Users</button>` : ''}

@@ -53,14 +53,7 @@ h1 { font-family: var(--term); font-weight: 400; line-height: 1; font-size: clam
       <p class="sub glow">for Consolidate Finance Analysis</p>
       <p class="lead">Help BOD to make / or break Deals</p>
 
-      <div class="boot" aria-label="System status">
-        <div>Consolidated finance ........ <span class="ok">ONLINE</span></div>
-        <div>Helicopter view &middot; group finance .. <span class="ok">READY</span></div>
-        <div>Roles: Admin &middot; Accountant &middot; Viewer / Auditor</div>
-        <div id="heroMeta">Secure sign-in required</div>
-      </div>
-
-      <div class="cta"><button type="button" class="go" id="heroCta"><span id="heroCtaText">Go Live &mdash; Sign In</span></button></div>
+      <div class="cta" style="margin-top:clamp(24px, 3.6vw, 40px)"><button type="button" class="go" id="heroCta"><span id="heroCtaText">Go Live &mdash; Sign In</span></button></div>
 
       <div class="motto">
         <div class="latin glow">Audentes fortuna iuvat</div>
@@ -71,7 +64,7 @@ h1 { font-family: var(--term); font-weight: 400; line-height: 1; font-size: clam
 
   <div class="foot">
     <div>Made by Uncle Sam &mdash; With Love</div>
-    <div class="mid glow ver">Version 1.12c &middot; updated 26 November 2026</div>
+    <div class="mid glow ver">Version 1.13 &middot; updated 3 December 2026</div>
     <div class="end"><b>More More Cuan</b></div>
   </div>
 </div>
@@ -89,9 +82,6 @@ fetch('/api/me').then(r => r.ok ? r.json() : null).then(me => {
   document.getElementById('heroCtaText').textContent = 'Choose Database';
   cta.onclick = () => location.href = '/databases';
   nav.textContent = 'Choose Database'; nav.onclick = () => location.href = '/databases';
-  const meta = document.getElementById('heroMeta');
-  meta.innerHTML = 'Signed in as <span class="me"></span>';
-  meta.querySelector('.me').textContent = (me.full_name || me.username) + ' · ' + me.role;
 }).catch(() => {});
 
 if (new URLSearchParams(location.search).get('login') === '1') openLogin();

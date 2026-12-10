@@ -46,6 +46,14 @@ label.cap small { font-weight: 500; color: var(--soft); letter-spacing: .04em; m
 .msg.bad { color: var(--bad); }
 .msg.ok { color: var(--ok); }
 .msg::before { content: "> "; }
+.or { display: flex; align-items: center; gap: 12px; margin: 22px 0 16px; color: var(--soft); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+.or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.bio { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 52px; cursor: pointer;
+  border: 1px solid var(--ink); background: transparent; color: var(--ink); font: 600 14px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.bio:hover, .bio:focus-visible { background: var(--ink); color: var(--screen); outline: 0; }
+.bio[disabled] { opacity: .45; cursor: not-allowed; background: transparent; color: var(--ink); }
+.bio svg { width: 24px; height: 24px; flex: 0 0 auto; }
+.bio-note { margin-top: 8px; text-align: center; font-size: 12px; letter-spacing: .06em; color: var(--soft); }
 </style>
 </head>
 <body>
@@ -68,7 +76,7 @@ label.cap small { font-weight: 500; color: var(--soft); letter-spacing: .04em; m
     <form id="loginForm" autocomplete="on" novalidate>
       <div id="loginMsg" class="msg bad" role="alert" hidden></div>
 
-      <label class="cap glow" for="username">Employee ID:<small>username or e-mail</small></label>
+      <label class="cap glow" for="username">ID:</label>
       <div class="field">
         <span class="pr" aria-hidden="true">&gt;</span>
         <input type="text" id="username" name="username" autocomplete="username" placeholder="name@mores.id" required autofocus spellcheck="false">
@@ -87,12 +95,23 @@ label.cap small { font-weight: 500; color: var(--soft); letter-spacing: .04em; m
       </div>
 
       <button type="submit" class="go" id="submitBtn"><span id="cta">Login</span></button>
+
+      <div id="bioBox" hidden>
+        <div class="or">or</div>
+        <button type="button" class="bio" id="bioBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+            <path d="M9 10v1M15 10v1M12 10v3.5h-1M9.5 16c1.5 1.2 3.5 1.2 5 0"/></svg>
+          <span id="bioText">Sign in with biometrics</span>
+        </button>
+        <div class="bio-note" id="bioNote">Face ID &middot; fingerprint &middot; Windows Hello &mdash; set up in Settings</div>
+      </div>
     </form>
   </main>
 
   <div class="foot">
     <div><b>Audentes fortuna iuvat</b> &mdash; fortune favors the brave</div>
-    <div class="mid glow" id="version">Version 1.12c &middot; updated 26 November 2026</div>
+    <div class="mid glow" id="version">Version 1.13 &middot; updated 3 December 2026</div>
     <div class="end">Made by Uncle Sam &mdash; With Love</div>
   </div>
 </div>
@@ -120,7 +139,7 @@ const form = $("loginForm"), btn = $("submitBtn"), cta = $("cta");
 form.addEventListener("submit", async e => {
   e.preventDefault();
   $("loginMsg").hidden = true;
-  if (!$("username").value.trim() || !pw.value) { say("Enter your Employee ID and password."); return; }
+  if (!$("username").value.trim() || !pw.value) { say("Enter your ID and password."); return; }
   btn.disabled = true; cta.textContent = "Authenticating...";
   try {
     const res = await fetch("/api/login", {
@@ -135,6 +154,56 @@ form.addEventListener("submit", async e => {
   }
   btn.disabled = false; cta.textContent = "Login";
 });
+
+// ---- biometric sign-in (WebAuthn): the device checks the face / finger,
+// the server checks the device's signature. Devices are set up in Settings.
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+const onIp = /^[\d.]+$/.test(location.hostname) || location.hostname.includes(":");
+const bioBtn = $("bioBtn");
+(async () => {
+  if (!window.PublicKeyCredential || !navigator.credentials) return;
+  $("bioBox").hidden = false;
+  const ua = navigator.userAgent;
+  $("bioText").textContent = /iPhone|iPad/.test(ua) ? "Sign in with Face ID"
+    : /Macintosh/.test(ua) ? "Sign in with Touch ID"
+    : /Windows/.test(ua) ? "Sign in with Windows Hello"
+    : /Android/.test(ua) ? "Sign in with fingerprint" : "Sign in with biometrics";
+  if (onIp) { $("bioNote").textContent = "Opens this page at localhost - biometrics do not work on an IP address"; return; }
+  let ok = true;
+  try { ok = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (_) {}
+  if (!ok) $("bioNote").textContent = "No face or fingerprint reader found here - you can still use a phone nearby";
+})();
+bioBtn.onclick = async () => {
+  if (onIp) { location.href = location.protocol + "//localhost" + (location.port ? ":" + location.port : "") + "/login"; return; }
+  $("loginMsg").hidden = true;
+  bioBtn.disabled = true;
+  try {
+    const user = $("username").value.trim() || localStorage.getItem("erp.bioUser") || "";
+    let res = await fetch("/api/webauthn/login/options", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: user }) });
+    const opt = await res.json();
+    if (!res.ok) throw new Error(opt.error || "Biometric sign-in is not available");
+    const cred = await navigator.credentials.get({ publicKey: {
+      challenge: unb64u(opt.challenge), rpId: opt.rpId, timeout: opt.timeout, userVerification: "required",
+      allowCredentials: opt.allowCredentials.map(c => ({ type: c.type, id: unb64u(c.id), transports: c.transports })) } });
+    const r = cred.response;
+    say("Checking...", true);
+    res = await fetch("/api/webauthn/login", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: cred.id, clientDataJSON: b64u(r.clientDataJSON), authenticatorData: b64u(r.authenticatorData),
+        signature: b64u(r.signature), remember: $("remember").checked }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Biometric sign-in failed");
+    try { localStorage.setItem("erp.bioUser", data.username); } catch (_) {}
+    say("Access granted. Opening the database select...", true);
+    location.href = "/databases";
+    return;
+  } catch (e) {
+    say(e && e.name === "NotAllowedError" ? "Cancelled - or no face / fingerprint is set up for MORES HV on this device."
+      : (e && e.message) || "Biometric sign-in failed");
+  }
+  bioBtn.disabled = false;
+};
 </script>
 </body>
 </html>

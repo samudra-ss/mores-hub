@@ -108,7 +108,7 @@ check("ABBR-DASH", any(r.get("project_abbr") == "AB1234" for r in done) or done 
 print("=== menu order, tiles and the account popup (page code) ===")
 html = open(os.path.join(ERP, "static", "app.html"), encoding="utf-8").read()
 routes = re.findall(r'data-route="([a-z]+)" data-sec="detail"', html)
-check("ORDER", routes == ["bank", "journals", "expenses", "receivables", "payables", "budgets", "reports", "accountant", "remuneration"],
+check("ORDER", routes == ["bank", "journals", "expenses", "receivables", "payables", "budgets", "reports", "accountant", "sakep", "remuneration"],
       " > ".join(routes))
 js = open(os.path.join(ERP, "static", "app.js"), encoding="utf-8").read()
 check("TILES", "ceo-hl-tile" in js and "function prjAbbr(r)" in js and 'class="hlt-abbr"' in js, "highlights are square tiles with a short code")

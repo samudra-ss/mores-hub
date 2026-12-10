@@ -183,7 +183,19 @@ def investment_grid(conn, company_ids, year):
         i["months"] = months.get(i["id"], [0.0] * MONTHS)
         i["total"] = _r(sum(i["months"]))
         i["spent"] = _r(conn.execute("SELECT COALESCE(SUM(amount),0) FROM investment_events WHERE investment_id=?"
-                                     " AND kind='outflow'", (i["id"],)).fetchone()[0])
+                                     " AND kind='outflow'", (i["id"],)).fetchone()[0]
+                        + conn.execute(
+                            "SELECT COALESCE(SUM(jl.debit - jl.credit),0) FROM journal_lines jl"
+                            " JOIN journal_entries je ON je.id = jl.entry_id JOIN accounts a ON a.id = jl.account_id"
+                            " WHERE jl.investment_id=? AND je.status='posted'"
+                            " AND (a.type='expense' OR (a.type='asset' AND a.code NOT LIKE '11%'))", (i["id"],)).fetchone()[0])
+        # (v1.13) the investment's budget is the Investment Center's budget: the
+        # plan for N+1 must fit in what is left of it
+        budget = i["committed_amount"] or 0
+        i["budget"] = _r(budget)
+        i["budget_left"] = _r(budget - i["spent"])
+        i["harmony"] = ("no_budget" if budget <= 0 and i["total"] > 0
+                        else "over" if budget > 0 and i["total"] > i["budget_left"] + 1 else "ok")
     # a completed investment with nothing planned for N+1 is history, not a plan line
     return [i for i in invs if i["status"] != "completed" or i["total"]]
 
@@ -209,6 +221,70 @@ def save_investments(conn, company_ids, year, rows):
                              " VALUES (?,?,?,?,?,?,?)", (iid, year, mi + 1, 1, v, certainty, "RKAP %d" % year))
             n += 1
     return n
+
+
+# ---- (v1.13) harmonization: the plan year against the year before it ----------
+HARMONY_BAND = 0.20   # a plan more than 20% below this year's pace, or 25% above, is flagged
+HARMONY_STATUS = ("dropped", "new", "below_run", "above", "aligned")
+
+
+def harmony(conn, company_ids, plan_year, today_year):
+    """Every revenue / expense account budgeted or booked in year N (the year
+    open) or budgeted for N+1 in the Budget Center, side by side: N budget, N
+    actual and its full-year pace, and the N+1 plan (what the RKAP reads)."""
+    N, PY = plan_year - 1, plan_year
+    if not company_ids:
+        return {"year": N, "plan_year": PY, "months": 12, "rows": [], "counts": {s: 0 for s in HARMONY_STATUS}, "investments": []}
+    ids = list(company_ids)
+    cell = {}
+    for r in conn.execute("SELECT company_id, account_id, year, SUM(amount) AS a FROM budgets WHERE company_id IN (%s)"
+                          " AND year IN (?, ?) GROUP BY company_id, account_id, year" % _in(ids), ids + [N, PY]):
+        c = cell.setdefault((r["company_id"], r["account_id"]), {"bn": 0.0, "py": 0.0, "d": 0.0, "c": 0.0})
+        c["bn" if r["year"] == N else "py"] += r["a"] or 0
+    last = None
+    for r in conn.execute("SELECT je.company_id, jl.account_id, SUM(jl.debit) AS d, SUM(jl.credit) AS c, MAX(je.date) AS last"
+                          " FROM journal_lines jl JOIN journal_entries je ON je.id = jl.entry_id"
+                          " WHERE je.company_id IN (%s) AND je.status='posted' AND substr(je.date,1,4)=?"
+                          " GROUP BY je.company_id, jl.account_id" % _in(ids), ids + [str(N)]):
+        c = cell.setdefault((r["company_id"], r["account_id"]), {"bn": 0.0, "py": 0.0, "d": 0.0, "c": 0.0})
+        c["d"], c["c"] = r["d"] or 0, r["c"] or 0
+        last = max(last or "", r["last"] or "")
+    months = 12 if N < today_year else max(1, int(last[5:7])) if last else 12
+    acc = {}
+    if cell:
+        aids = sorted({k[1] for k in cell})
+        acc = {r["id"]: r for r in conn.execute(
+            "SELECT a.id, a.code, a.name, a.type, c.code AS company_code FROM accounts a JOIN companies c ON c.id = a.company_id"
+            " WHERE a.id IN (%s)" % _in(aids), aids)}
+    rows, counts = [], {s: 0 for s in HARMONY_STATUS}
+    for (cid, aid), c in cell.items():
+        a = acc.get(aid)
+        if not a or a["type"] not in ("revenue", "expense"):
+            continue
+        actual = (c["d"] - c["c"]) if a["type"] == "expense" else (c["c"] - c["d"])
+        run = actual / months * 12 if months else actual
+        bn, py = c["bn"], c["py"]
+        if abs(bn) < 1 and abs(actual) < 1 and abs(py) < 1:
+            continue
+        if abs(py) < 1:
+            st = "dropped"
+        elif abs(bn) < 1 and abs(actual) < 1:
+            st = "new"
+        elif run > 0 and py < run * (1 - HARMONY_BAND):
+            st = "below_run"
+        elif py > max(bn, run) * (1 + HARMONY_BAND + 0.05):
+            st = "above"
+        else:
+            st = "aligned"
+        counts[st] += 1
+        rows.append({"company_code": a["company_code"], "account_id": aid, "code": a["code"], "name": a["name"], "type": a["type"],
+                     "budget_n": _r(bn), "actual_n": _r(actual), "run_rate": _r(run), "plan": _r(py),
+                     "vs_budget": _r(py - bn), "vs_run": _r(py - run), "status": st})
+    order = {s: i for i, s in enumerate(HARMONY_STATUS)}
+    rows.sort(key=lambda r: (order[r["status"]], r["company_code"], r["code"]))
+    invs = [dict((k, i[k]) for k in ("id", "name", "company_code", "budget", "spent", "budget_left", "total", "harmony"))
+            for i in investment_grid(conn, ids, PY) if i["harmony"] != "ok"]
+    return {"year": N, "plan_year": PY, "months": months, "rows": rows, "counts": counts, "investments": invs}
 
 
 # ---- the plan -----------------------------------------------------------------

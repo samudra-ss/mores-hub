@@ -57,9 +57,10 @@ def brief(conn, product, company_ids, year):
     src, how = source_company(conn, product)
     projects = projects_of(conn, product["id"], src["id"] if src else None)
     per = {p["id"]: dict(p, cash_in=0.0, cash_out=0.0, lines=0) for p in projects}
+    m_in, m_out = [0.0] * 12, [0.0] * 12     # (v1.13) the same, month by month
     if per and company_ids:
         rows = conn.execute(
-            "SELECT jl.project_id, a.code, a.type, jl.debit, jl.credit"
+            "SELECT jl.project_id, a.code, a.type, jl.debit, jl.credit, je.date"
             " FROM journal_lines jl JOIN journal_entries je ON je.id = jl.entry_id"
             " JOIN accounts a ON a.id = jl.account_id"
             " WHERE je.status='posted' AND jl.project_id IN (%s) AND je.company_id IN (%s)"
@@ -68,10 +69,15 @@ def brief(conn, product, company_ids, year):
             list(per) + list(company_ids) + ["%d-01-01" % year, "%d-12-31" % year]).fetchall()
         for r in rows:
             slot = per[r["project_id"]]
+            k = int(str(r["date"])[5:7]) - 1
             if r["type"] == "revenue":
-                slot["cash_in"] += (r["credit"] or 0) - (r["debit"] or 0)
+                v = (r["credit"] or 0) - (r["debit"] or 0)
+                slot["cash_in"] += v
+                m_in[k] += v
             elif not str(r["code"] or "").startswith(NONCASH_PREFIX):
-                slot["cash_out"] += (r["debit"] or 0) - (r["credit"] or 0)
+                v = (r["debit"] or 0) - (r["credit"] or 0)
+                slot["cash_out"] += v
+                m_out[k] += v
             slot["lines"] += 1
     items = []
     for p in per.values():
@@ -84,4 +90,5 @@ def brief(conn, product, company_ids, year):
     return {"product_id": product["id"], "year": int(year),
             "source_company": src, "source": how,
             "cash_in": cin, "cash_out": cout, "net": round(cin - cout, 2),
+            "months_in": [round(v, 2) for v in m_in], "months_out": [round(v, 2) for v in m_out],
             "projects": items}

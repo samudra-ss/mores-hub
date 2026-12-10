@@ -633,6 +633,215 @@ const TR = {
   "unchanged, as it must be.": "tidak berubah, sebagaimana mestinya.",
   "THESE DO NOT MATCH. Do not trust this result.": "TIDAK COCOK. Jangan percayai hasil ini.",
   "How to use": "Cara pakai",
+  "SAK EP Harmony": "Harmoni SAK EP",
+  "SAK Entitas Privat (IAI, effective 1 Jan 2025) · audit-ready reporting": "SAK Entitas Privat (IAI, berlaku 1 Jan 2025) · laporan siap audit",
+  "Financial statements": "Laporan keuangan",
+  "Account mapping": "Pemetaan akun",
+  "Notes information": "Informasi catatan",
+  "Group — consolidated": "Grup — konsolidasian",
+  "Excel for the auditor": "Excel untuk auditor",
+  "consolidated": "konsolidasian",
+  "For the years ended 31 December": "Untuk tahun yang berakhir 31 Desember",
+  "in Rupiah": "dalam Rupiah",
+  "Expenses by nature": "Beban menurut sifat",
+  "harmonized": "selaras",
+  "fail": "gagal",
+  "accounts confirmed": "akun dikonfirmasi",
+  "Attention": "Perhatian",
+  "Fails": "Gagal",
+  "Mapping": "Pemetaan",
+  "Fill in": "Isi",
+  "Account → SAK EP line": "Akun → pos SAK EP",
+  "accounts in use confirmed": "akun terpakai dikonfirmasi",
+  "Only accounts with postings": "Hanya akun yang ada transaksinya",
+  "Confirm every suggestion": "Konfirmasi semua saran",
+  "SAK EP line": "Pos SAK EP",
+  "other kind": "jenis lain",
+  "confirmed": "dikonfirmasi",
+  "suggested": "saran",
+  "employee benefit": "imbalan kerja",
+  "Legal form": "Bentuk hukum",
+  "Domicile": "Domisili",
+  "Principal activities": "Kegiatan usaha utama",
+  "Parent / ultimate controlling party": "Entitas induk / pengendali akhir",
+  "Authorised for issue on": "Diotorisasi terbit pada",
+  "Authorised by": "Diotorisasi oleh",
+  "Significant judgements": "Pertimbangan signifikan",
+  "Key sources of estimation uncertainty": "Sumber utama ketidakpastian estimasi",
+  "Key management personnel compensation (total)": "Kompensasi personel manajemen kunci (total)",
+  "Commitments and contingent liabilities": "Komitmen dan liabilitas kontinjensi",
+  "Events after the reporting period": "Peristiwa setelah periode pelaporan",
+  "First SAK EP year / transition (Bab 35)": "Tahun pertama SAK EP / transisi (Bab 35)",
+  "Management has assessed going concern for at least 12 months": "Manajemen telah menilai kelangsungan usaha untuk sekurang-kurangnya 12 bulan",
+  "The statements comply with SAK EP in full — an explicit, unreserved statement": "Laporan keuangan mematuhi SAK EP sepenuhnya — pernyataan eksplisit tanpa syarat",
+  "Payout schedule & checklist": "Jadwal pembayaran & checklist",
+  "Period not closed": "Periode belum ditutup",
+  "Overdue": "Terlambat",
+  "Paid · not in the ledger": "Dibayar · belum di buku besar",
+  "Paid · harmonized": "Dibayar · selaras",
+  "Ledger date differs": "Tanggal di buku besar berbeda",
+  "Ledger amount differs": "Jumlah di buku besar berbeda",
+  "click a person for their projects, involvement and payouts": "klik orang untuk proyek, keterlibatan, dan pembayarannya",
+  "Not paid yet": "Belum dibayar",
+  "Share of pool": "Porsi pool",
+  "team of": "tim",
+  "Not on any project yet.": "Belum ada di proyek mana pun.",
+  "Add to project": "Tambah ke proyek",
+  "Payouts": "Pembayaran",
+  "Paid in": "Dibayar pada",
+  "Paid on": "Tanggal bayar",
+  "Payout schedule": "Jadwal pembayaran",
+  "Closed": "Ditutup",
+  "Ended · not closed": "Selesai · belum ditutup",
+  "Running": "Berjalan",
+  "Not started": "Belum mulai",
+  "paid in": "dibayar pada",
+  "To pay": "Harus dibayar",
+  "Close period": "Tutup periode",
+  "Reopen": "Buka kembali",
+  "Reopened": "Dibuka kembali",
+  "Paid amount": "Jumlah dibayar",
+  "Ledger": "Buku besar",
+  "Find in the ledger": "Cari di buku besar",
+  "Find the payment in the ledger": "Cari pembayaran di buku besar",
+  "Link": "Tautkan",
+  "Remove the link": "Hapus tautan",
+  "Base year": "Tahun dasar",
+  "Base paid in": "Dasar dibayar pada",
+  "Scheme starts": "Skema mulai",
+  "Every": "Setiap",
+  "Nobody earned anything in this period.": "Tidak ada yang memperoleh apa pun di periode ini.",
+  "Close this period? Each person's amount is frozen for payment.": "Tutup periode ini? Jumlah tiap orang dibekukan untuk dibayar.",
+  "Reopen this period? Its frozen amounts are dropped and worked out again.": "Buka kembali periode ini? Jumlah yang dibekukan dihapus dan dihitung ulang.",
+  "Aging": "Umur piutang",
+  "Harmonization": "Harmonisasi",
+  "Journal ahead of the module": "Jurnal mendahului modul",
+  "Paid in the module, not in the journal": "Lunas di modul, belum di jurnal",
+  "Billed amount differs": "Nilai tagihan berbeda",
+  "Not linked yet": "Belum ditautkan",
+  "Receivable account": "Akun piutang",
+  "Payable account": "Akun hutang",
+  "chosen": "dipilih",
+  "standard": "standar",
+  "none - choose one": "belum ada - pilih satu",
+  "Change": "Ubah",
+  "Journal balance": "Saldo jurnal",
+  "Receivables module · outstanding": "Modul piutang · sisa",
+  "Payables module · outstanding": "Modul hutang · sisa",
+  "Difference": "Selisih",
+  "Journal lines naming no": "Baris jurnal tanpa",
+  "Paid · module": "Dibayar · modul",
+  "Settled · journal": "Lunas · jurnal",
+  "Billed · journal": "Ditagih · jurnal",
+  "Set Paid to what the journal settled": "Samakan Dibayar dengan pelunasan di jurnal",
+  "Harmonize": "Selaraskan",
+  "No invoices.": "Tidak ada faktur.",
+  "No bills.": "Tidak ada tagihan.",
+  "Journal lines on the account that name no": "Baris jurnal di akun ini tanpa",
+  "which invoice?": "faktur yang mana?",
+  "which bill?": "tagihan yang mana?",
+  "bill": "tagihan",
+  "invoice / bill": "faktur / tagihan",
+  "Nothing to compare in this scope.": "Tidak ada yang dibandingkan pada lingkup ini.",
+  "Set Paid in the module to what the journal settled for this one?": "Samakan Dibayar di modul dengan pelunasan di jurnal untuk baris ini?",
+  "Linked": "Tertaut",
+  "HV database": "Database HV",
+  "Dashboard shows": "Dashboard menampilkan",
+  "Show this on the dashboard": "Tampilkan ini di dashboard",
+  "No live sheet is connected to this SBU": "Belum ada live sheet untuk SBU ini",
+  "From the SBU's own Google Sheet": "Dari Google Sheet milik SBU",
+  "read again every 5 minutes": "dibaca ulang tiap 5 menit",
+  "Ledger details": "Rincian buku besar",
+  "No journal line is charged to this investment yet.": "Belum ada baris jurnal untuk investasi ini.",
+  "left": "sisa",
+  "the same budget the RKAP plans": "anggaran yang sama dengan rencana RKAP",
+  "Nothing scheduled yet": "Belum ada jadwal",
+  "Budget, schedule and the RKAP agree": "Anggaran, jadwal, dan RKAP selaras",
+  "Invested per month": "Investasi per bulan",
+  "waterfall up to the budget allocated": "waterfall hingga anggaran yang dialokasikan",
+  "Invested in the month": "Investasi bulan itu",
+  "Above the budget": "Melebihi anggaran",
+  "Total invested": "Total investasi",
+  "Budget allocated": "Anggaran dialokasikan",
+  "Before": "Sebelum",
+  "cumulative": "kumulatif",
+  "of budget": "dari anggaran",
+  "investment → linked project → budget → spent so far → planned": "investasi → proyek terkait → anggaran → terpakai → rencana",
+  "The plan is more than the budget left": "Rencana melebihi sisa anggaran",
+  "over budget": "melebihi anggaran",
+  "no budget": "tanpa anggaran",
+  "Dropped in the RKAP": "Hilang di RKAP",
+  "New in the RKAP": "Baru di RKAP",
+  "Below this year's pace": "Di bawah laju tahun ini",
+  "Well above this year": "Jauh di atas tahun ini",
+  "Aligned": "Selaras",
+  "budget and actual": "anggaran dan realisasi",
+  "month(s) booked in": "bulan tercatat di",
+  "full-year pace": "laju setahun",
+  "Show aligned accounts too": "Tampilkan juga akun yang selaras",
+  "account(s) to look at": "akun perlu dicek",
+  "Everything is aligned with": "Semua selaras dengan",
+  "in the Budget Center": "di Budget Center",
+  "Pace": "Laju",
+  "vs budget": "vs anggaran",
+  "Investments whose RKAP plan does not fit the budget": "Investasi yang rencana RKAP-nya melebihi anggaran",
+  "is planned here - its office costs are this Budget Center's": "direncanakan di sini - biaya kantornya adalah anggaran Budget Center",
+  "not aligned with": "tidak selaras dengan",
+  "aligned with": "selaras dengan",
+  "investment(s) over budget": "investasi melebihi anggaran",
+  "Open RKAP harmonization": "Buka harmonisasi RKAP",
+  "The RKAP picture must be a JPEG or PNG file": "Gambar RKAP harus berkas JPEG atau PNG",
+  "The RKAP picture must be 16:9 (e.g. 1280 × 720, 1920 × 1080)": "Gambar RKAP harus 16:9 (mis. 1280 × 720, 1920 × 1080)",
+  "Minimize": "Perkecil",
+  "Maximize": "Perbesar",
+  "Minimize all": "Perkecil semua",
+  "Maximize all": "Perbesar semua",
+  "Minimize the sections you do not need - the dashboard remembers": "Perkecil bagian yang tidak perlu - dashboard mengingatnya",
+  "click a project for budget vs realization": "klik proyek untuk anggaran vs realisasi",
+  "Budget Rev": "Anggaran Pendapatan",
+  "Budget Gain": "Anggaran Laba",
+  "No project activity": "Tidak ada aktivitas proyek",
+  "No activity": "Tidak ada aktivitas",
+  "Biometric sign-in": "Masuk biometrik",
+  "Sign in with your face or fingerprint instead of the password. Your face or fingerprint never leaves the device - MORES HV keeps only a key that proves it is this device. Set up each laptop or phone once.": "Masuk dengan wajah atau sidik jari, tanpa kata sandi. Wajah atau sidik jari Anda tidak pernah keluar dari perangkat - MORES HV hanya menyimpan kunci yang membuktikan perangkat ini. Atur sekali untuk tiap laptop atau ponsel.",
+  "Biometrics do not work on an IP address.": "Biometrik tidak berfungsi pada alamat IP.",
+  "Open MORES HV at localhost": "Buka MORES HV di localhost",
+  "This browser does not support biometric sign-in.": "Peramban ini tidak mendukung masuk biometrik.",
+  "No face or fingerprint reader found on this device. Turn on Windows Hello, Touch ID or Face ID first.": "Tidak ada pemindai wajah atau sidik jari di perangkat ini. Aktifkan Windows Hello, Touch ID atau Face ID dulu.",
+  "Device name": "Nama perangkat",
+  "Set up this device": "Atur perangkat ini",
+  "Device": "Perangkat",
+  "Address": "Alamat",
+  "Set up": "Diatur",
+  "Last used": "Terakhir dipakai",
+  "No device set up yet.": "Belum ada perangkat.",
+  "A device works only at the address it was set up on": "Perangkat hanya berfungsi di alamat tempat ia diatur",
+  "Signed in as": "Masuk sebagai",
+  "Biometric sign-in is ready on this device": "Masuk biometrik siap di perangkat ini",
+  "This device is already set up.": "Perangkat ini sudah diatur.",
+  "Cancelled, or the face / fingerprint check did not pass.": "Dibatalkan, atau pemeriksaan wajah / sidik jari gagal.",
+  "Remove this device? It will no longer sign in with biometrics.": "Hapus perangkat ini? Perangkat tidak bisa lagi masuk dengan biometrik.",
+  "Device removed": "Perangkat dihapus",
+  "SBU cash out": "Kas keluar SBU",
+  "SBU cash in": "Kas masuk SBU",
+  "Investment Center cash out": "Kas keluar Investment Center",
+  "Total outflow · SBU + Investment": "Total arus keluar · SBU + Investasi",
+  "Benefit in": "Manfaat masuk",
+  "Used / allocated": "Terpakai / dialokasikan",
+  "Allocated": "Dialokasikan",
+  "No cash figures.": "Belum ada angka kas.",
+  "From the live sheet": "Dari live sheet",
+  "last line": "baris terakhir",
+  "Live sheet not readable": "Live sheet tidak terbaca",
+  "from the books": "dari pembukuan",
+  "The live sheet has no": "Live sheet tidak punya baris",
+  "lines": "",
+  "From the books: revenue and cost booked to the SBU's projects": "Dari pembukuan: pendapatan dan biaya yang dibukukan ke proyek SBU",
+  "Cash out = entries plus journal lines charged to it; plan = its schedule in the Investment Center.": "Kas keluar = entri ditambah baris jurnal yang dibebankan; rencana = jadwalnya di Investment Center.",
+  "Read from the SBU's live Google Sheet": "Dibaca dari Google Sheet live milik SBU",
+  "Budget used = the SBU's cost so far this year (COGS, operating cost, depreciation) against its cost budget for the whole year. Amber = ahead of the budget's pace, red = over the year's budget. Point at a picture for its month-by-month cash; click it for the outflow per project. LIVE = read from the SBU's own Google Sheet.": "Anggaran terpakai = biaya SBU tahun ini (HPP, biaya operasional, penyusutan) terhadap anggaran biaya setahun. Kuning = lebih cepat dari laju anggaran, merah = melewati anggaran tahunan. Arahkan ke gambar untuk kas per bulan; klik untuk arus keluar per proyek. LIVE = dibaca dari Google Sheet SBU.",
+  "Each picture: budget used (paid — entries plus journal lines charged to it) per budget allocated (the committed amount). Point at a picture for its month-by-month cash.": "Tiap gambar: anggaran terpakai (dibayar — entri ditambah baris jurnal) per anggaran dialokasikan (nilai komitmen). Arahkan ke gambar untuk kas per bulan.",
+  "Monthly Cash Flow": "Arus Kas Bulanan",
   "SBU funding": "Pendanaan SBU",
   "SBU funded": "SBU didanai",
   "funded by the RKAP": "didanai oleh RKAP",
@@ -2026,7 +2235,7 @@ const NAV_ITEMS = [
   ["bank", "⇄", "Account Parsing"], ["journals", "☰", "Journal Entries"], ["expenses", "◔", "Jakarta Cost Office"],
   ["receivables", "◰", "Receivables"], ["payables", "◱", "Payables"],
   ["budgets", "◎", "Budget Center"], ["reports", "▤", "Reports"],
-  ["accountant", "⚖", "Accountant Section"], ["remuneration", "♛", "Remuneration"],
+  ["accountant", "⚖", "Accountant Section"], ["sakep", "§", "SAK EP Harmony"], ["remuneration", "♛", "Remuneration"],
   // Admin panel
   ["settings", "⚙", "Settings"],
 ];
@@ -2215,7 +2424,7 @@ const routes = {
   bank: pageBank, receivables: pageReceivables, payables: pagePayables, budgets: pageBudgets,
   investments: pageInvestments, oracle: pageOracle, rkap: pageRkap, product: pageProduct,
   projects: pageProjects, money: pageMoneyTracker, remuneration: pageRemuneration,
-  reports: pageReports, accountant: pageAccountant, settings: pageSettings,
+  reports: pageReports, accountant: pageAccountant, sakep: pageSakep, settings: pageSettings,
 };
 const INV_CATEGORIES = {
   scholarship: "Scholarship", partnership: "Partnership", rnd: "R&D",
@@ -2376,7 +2585,7 @@ const remuQS = () => `${scopeQS()}&basis=${state.remuBasis || "life"}`;
 async function pageRemuneration(el) {
   if (!state.remuTab) state.remuTab = "payout";
   if (!state.remuBasis) state.remuBasis = "life";
-  const tabs = [["payout", t("Payout per project")], ["people", t("People & grades")], ["sim", t("Simulation")], ["scheme", t("Scheme")]];
+  const tabs = [["payout", t("Payout per project")], ["person", t("Per person")], ["schedule", t("Payout schedule & checklist")], ["people", t("People & grades")], ["sim", t("Simulation")], ["scheme", t("Scheme")]];
   el.innerHTML = `
     <div class="page-head"><h2>${t("Remuneration")} <span class="muted" style="font-size:13px;font-weight:500">· ${t("per project — shares use GP, bringer fees use project value")}</span></h2>
       <div class="page-actions"><div class="seg-group" id="rmBasis" title="${t("Which gross profit the shares use")}">
@@ -2388,7 +2597,7 @@ async function pageRemuneration(el) {
     const body = $("#rmBody");
     body.innerHTML = `<div class="card"><div class="empty">${t("Reading…")}</div></div>`;
     try {
-      await ({ payout: remuPayout, people: remuPeople, sim: remuSim, scheme: remuScheme })[state.remuTab](body, show);
+      await ({ payout: remuPayout, person: remuPerson, schedule: remuSchedule, people: remuPeople, sim: remuSim, scheme: remuScheme })[state.remuTab](body, show);
     } catch (e) { body.innerHTML = `<div class="card"><p class="neg">${esc(e.message)}</p></div>`; }
   };
   $$("#rmTabs button").forEach(b => b.onclick = () => {
@@ -2458,6 +2667,165 @@ async function remuPayout(body, reload) {
   $$("#rmBody .rm-type").forEach(s => s.onchange = async () => {
     try { await api(`/api/remuneration/projects/${s.dataset.pid}/scheme`, { method: "PUT", json: { remu_type: s.value || null } }); toast(t("Scheme saved")); reload(); }
     catch (e) { toast(e.message, true); }
+  });
+}
+
+// (v1.13) Per person: what each one earns, on which projects - click for the
+// projects, the role and involvement on each (set here), and every payout.
+const RP_ST = { not_closed: ["inactive", "Period not closed"], due: ["draft", "Due"], overdue: ["bad", "Overdue"],
+  paid_unlinked: ["draft", "Paid · not in the ledger"], harmonized: ["posted", "Paid · harmonized"],
+  date_diff: ["draft", "Ledger date differs"], amount_diff: ["bad", "Ledger amount differs"] };
+async function remuPerson(body, reload) {
+  const [d, S] = await Promise.all([api(`/api/remuneration/projects?${remuQS()}`), api("/api/remuneration/payouts")]);
+  const cfg = d.config, earned = {}; d.totals.forEach(x => earned[x.person_id] = x);
+  const per = (pid, p) => (p.lines.find(l => l.person_id === pid) || null);
+  const shown = S.periods.filter(p => p.status !== "future").slice(0, 3);
+  const onProj = {}; d.projects.forEach(r => r.team.forEach(m => (onProj[m.person_id] = onProj[m.person_id] || new Set()).add(r.id)));
+  body.innerHTML = `<div class="card"><h3>${t("Per person")} <span class="muted" style="font-weight:500">· ${t("click a person for their projects, involvement and payouts")}</span></h3>
+    <div class="pf-scroll"><table class="tbl"><thead><tr><th>${t("Person")}</th><th>${t("Grade")}</th><th class="num">${t("Projects")}</th>
+      <th class="num">${t("Team pool")}</th><th class="num">${t("Bringer fee")}</th><th class="num">${t("Partner / BOD")}</th><th class="num">${t("Earned")}</th>
+      ${shown.map(p => `<th class="num">${esc(p.key)}</th>`).join("")}</tr></thead>
+      <tbody>${d.people.map(p => { const e = earned[p.id] || { pool: 0, bringer: 0, partner: 0, bod: 0, total: 0 }; return `<tr class="clickable ${p.is_active ? "" : "muted"}" data-person="${p.id}">
+        <td><b>${esc(p.name)}</b>${p.is_sample ? ` <span class="pill draft">${t("sample")}</span>` : ""}</td><td>${esc(remuGrade(cfg, p.grade))}</td>
+        <td class="num">${(onProj[p.id] || new Set()).size}</td><td class="num">${fmt(e.pool)}</td><td class="num">${fmt(e.bringer)}</td>
+        <td class="num">${fmt(e.partner + e.bod)}</td><td class="num"><b>${fmt(e.total)}</b></td>
+        ${shown.map(pp => { const l = per(p.id, pp); return `<td class="num">${l ? `${fmtShortRp(l.amount)}<br><span class="pill ${RP_ST[l.status][0]}" style="font-size:10px">${t(RP_ST[l.status][1])}</span>` : '<span class="muted">—</span>'}</td>`; }).join("")}</tr>`; }).join("")
+        || `<tr><td colspan="${7 + shown.length}" class="empty">${t("No one yet — add the consultants in People & grades.")}</td></tr>`}</tbody></table></div>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">${t("Earned uses the basis chosen above (whole project life or the year). The period columns are the payout schedule: the 2026 base, then every 6 months.")}</p></div>`;
+  $$("tr[data-person]", body).forEach(tr => tr.onclick = () => remuPersonDetail(parseInt(tr.dataset.person, 10), reload));
+}
+async function remuPersonDetail(pid, reload) {
+  let d;
+  try { d = await api(`/api/remuneration/people/${pid}/detail?${remuQS()}`); } catch (e) { toast(e.message, true); return; }
+  const P = d.person, cfg = d.config, w = (cfg.grades.find(g => g.grade === P.grade) || {}).weight;
+  const tot = d.projects.reduce((s, x) => s + x.amount, 0), paid = d.payouts.filter(x => x.paid).reduce((s, x) => s + (x.paid_amount || 0), 0);
+  openModal(`<p class="muted" style="margin-top:0">${esc(remuGrade(cfg, P.grade))} · ${t("weight")} ${w} · ${P.is_active ? t("active") : t("inactive")}${P.notes ? " · " + esc(P.notes) : ""}</p>
+    <div class="grid kpis">
+      <div class="kpi"><div class="kpi-label">${t("Projects")}</div><div class="kpi-value">${new Set(d.projects.map(x => x.project_id)).size}</div></div>
+      <div class="kpi hl"><div class="kpi-label">${t("Earned")}</div><div class="kpi-value">${fmtShortRp(tot)}</div><div class="kpi-sub">${state.remuBasis === "year" ? state.year : t("whole project life")}</div></div>
+      <div class="kpi green"><div class="kpi-label">${t("Paid")}</div><div class="kpi-value">${fmtShortRp(paid)}</div></div>
+      <div class="kpi"><div class="kpi-label">${t("Not paid yet")}</div><div class="kpi-value">${fmtShortRp(d.payouts.filter(x => !x.paid).reduce((s, x) => s + x.amount, 0))}</div></div></div>
+    <h3 class="mt">${t("Projects")}</h3>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>${t("Project")}</th><th>${t("Role")}</th><th class="num">${t("Involvement")}</th><th class="num">${t("Points")}</th>
+      <th class="num">${t("Share of pool")}</th><th>${t("Scheme")}</th><th class="num">${t("Gross profit")}</th><th class="num">${t("Team pool")}</th><th class="num">${t("Amount")}</th><th></th></tr></thead>
+      <tbody>${d.projects.map(x => `<tr><td><b>${esc(x.code)}</b> ${esc(x.name)}<br><span class="muted" style="font-size:11.5px">${esc(x.company_code)} · ${t("team of")} ${x.team_size}</span></td>
+        <td>${canWrite() ? `<select class="rpd-role" data-aid="${x.assignment_id}">${Object.entries(REMU_ROLES).map(([k, l]) => `<option value="${k}" ${k === x.role ? "selected" : ""}>${esc(t(l))}</option>`).join("")}</select>` : esc(t(REMU_ROLES[x.role] || x.role))}</td>
+        <td class="num">${canWrite() ? `<input class="rpd-inv" data-aid="${x.assignment_id}" type="number" min="1" max="100" value="${x.involvement}" style="width:70px;text-align:right">%` : x.involvement + "%"}</td>
+        <td class="num">${x.points == null ? "—" : String(x.points).replace(".", ",")}</td><td class="num">${x.pool_share == null ? "—" : remuPct(x.pool_share)}</td>
+        <td>${x.scheme ? esc(t(x.scheme)) : '<span class="muted">—</span>'}${x.eligible === false ? `<br><span class="pill bad">${t("below min GP")}</span>` : ""}</td>
+        <td class="num">${fmtShortRp(x.gp)}<br><span class="muted" style="font-size:11px">${x.margin == null ? "—" : remuPct(x.margin)}</span></td>
+        <td class="num">${fmtShortRp(x.pool)}</td><td class="num"><b>${x.amount ? fmt(x.amount) : "—"}</b>${x.kinds.length ? `<br><span class="muted" style="font-size:11px">${x.kinds.map(k => t(REMU_KIND[k])).join(", ")}</span>` : ""}</td>
+        <td>${canWrite() ? `<button class="btn btn-sm btn-ghost rpd-del" data-aid="${x.assignment_id}" title="${t("Remove from the team")}">&times;</button>` : ""}</td></tr>`).join("")
+        || `<tr><td colspan="10" class="empty">${t("Not on any project yet.")}</td></tr>`}</tbody></table></div>
+    ${canWrite() && d.other_projects.length ? `<div class="filters mt rm-add"><label>${t("Add to project")} <select id="rpdP">${d.other_projects.map(x => `<option value="${x.id}">${esc(x.code)} ${esc(x.name)}</option>`).join("")}</select></label>
+      <label>${t("Role")} <select id="rpdR">${Object.entries(REMU_ROLES).map(([k, l]) => `<option value="${k}">${esc(t(l))}</option>`).join("")}</select></label>
+      <label>${t("Involvement")} <input id="rpdI" type="number" min="1" max="100" value="100" style="width:80px"> %</label>
+      <button class="btn btn-primary" id="rpdAdd">${t("Add")}</button></div>` : ""}
+    <h3 class="mt">${t("Payouts")}</h3>
+    <table class="tbl"><thead><tr><th>${t("Period")}</th><th>${t("Paid in")}</th><th class="num">${t("Amount")}</th><th>${t("Status")}</th><th>${t("Paid on")}</th></tr></thead>
+      <tbody>${d.payouts.map(x => `<tr><td><b>${esc(x.label)}</b>${x.detail && x.detail.length ? `<br><span class="muted" style="font-size:11.5px">${x.detail.map(y => esc(y.code)).filter((v, i, s) => s.indexOf(v) === i).join(", ")}</span>` : ""}</td>
+        <td>${esc(x.pay_month)}</td><td class="num"><b>${fmt(x.amount)}</b></td><td><span class="pill ${RP_ST[x.status][0]}">${t(RP_ST[x.status][1])}</span></td>
+        <td>${x.paid_date ? fmtDate(x.paid_date) : "—"}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">${t("Nothing earned in any payout period yet.")}</td></tr>`}</tbody></table>`,
+    { title: P.name, wide: true });
+  const again = () => { remuPersonDetail(pid, reload); if (reload) reload(); };
+  const run = async p => { try { await p; again(); } catch (e) { toast(e.message, true); } };
+  $$("#modalRoot .rpd-inv").forEach(i => i.onchange = () => run(api(`/api/remuneration/assignments/${i.dataset.aid}`, { method: "PUT", json: { involvement: parseFloat(i.value) } })));
+  $$("#modalRoot .rpd-role").forEach(s => s.onchange = () => run(api(`/api/remuneration/assignments/${s.dataset.aid}`, { method: "PUT", json: { role: s.value } })));
+  $$("#modalRoot .rpd-del").forEach(b => b.onclick = () => run(api(`/api/remuneration/assignments/${b.dataset.aid}`, { method: "DELETE" })));
+  if ($("#rpdAdd")) $("#rpdAdd").onclick = () => run(api(`/api/remuneration/projects/${$("#rpdP").value}/team`, { json: {
+    person_id: pid, role: $("#rpdR").value, involvement: parseFloat($("#rpdI").value) } }));
+}
+
+// (v1.13) The payout schedule (base 2026, then every 6 months) and Finance's
+// checklist: closed amounts, paid or not, the date, and the ledger line.
+async function remuSchedule(body, reload) {
+  const d = await api("/api/remuneration/payouts");
+  const C = d.config, W = canWrite();
+  const ST = { closed: ["posted", "Closed"], open: ["draft", "Ended · not closed"], running: ["completed", "Running"], future: ["inactive", "Not started"] };
+  if (state.rsOpen == null) state.rsOpen = (d.periods.find(p => p.status !== "closed" && p.status !== "future") || d.periods[0]).key;
+  const period = p => {
+    const open = state.rsOpen === p.key, paidN = p.lines.filter(l => l.paid).length;
+    return `<div class="card rs-per mt ${open ? "open" : ""}" data-key="${esc(p.key)}">
+      <div class="rs-per-h" data-tog="${esc(p.key)}"><span class="rs-car">${open ? "&#9662;" : "&#9656;"}</span>
+        <b>${esc(p.label)}</b><span class="pill ${ST[p.status][0]}">${t(ST[p.status][1])}</span>
+        <span class="muted">${t("paid in")} ${esc(p.pay_month)}</span>
+        <span class="rs-per-k"><small>${t("To pay")}</small><b>${fmtShortRp(p.total)}</b></span>
+        <span class="rs-per-k"><small>${t("Paid")}</small><b>${fmtShortRp(p.paid_total)}</b></span>
+        ${p.status === "closed" && p.lines.length ? `<span class="rs-prog" title="${paidN}/${p.lines.length}"><i style="width:${100 * paidN / p.lines.length}%"></i></span>` : ""}
+        <span class="rs-cnt">${Object.entries(p.counts || {}).map(([k, n]) => `<span class="pill ${RP_ST[k][0]}">${t(RP_ST[k][1])} · ${n}</span>`).join("")}</span></div>
+      ${open ? `<div class="rs-per-b">
+        ${W && p.status !== "closed" && p.status !== "future" ? `<div class="rs-act"><span class="muted">${p.status === "running" ? t("The period is still running — closing now freezes what is earned up to today; anything later is paid in the next period.") : t("Closing freezes each person's amount so Finance can pay it.")}</span>
+          <button class="btn btn-primary btn-sm" data-close="${esc(p.key)}">${t("Close period")}</button></div>` : ""}
+        ${W && p.status === "closed" ? `<div class="rs-act"><span class="muted">${t("Closed")} ${esc(p.closed_at ? fmtInputStamp(p.closed_at) : "")} ${t("by")} ${esc(p.closed_by || "")}</span>
+          <button class="btn btn-sm" data-reopen="${esc(p.key)}">${t("Reopen")}</button></div>` : ""}
+        <div style="overflow-x:auto"><table class="tbl rs-tbl"><thead><tr><th>${t("Person")}</th><th>${t("Projects")}</th><th class="num">${t("Amount")}</th>
+          <th>${t("Paid")}</th><th>${t("Paid on")}</th><th class="num">${t("Paid amount")}</th><th>${t("Ledger")}</th><th>${t("Status")}</th></tr></thead>
+          <tbody>${p.lines.map(l => { const ok = W && p.status === "closed"; return `<tr data-pid="${l.person_id}">
+            <td><b>${esc(l.name)}</b></td>
+            <td style="font-size:12px">${l.detail.map(x => `<span title="${esc(x.name)} · ${esc(t(REMU_KIND[x.kind] || x.kind))} ${fmt(x.amount)}">${esc(x.code)}</span>`).filter((v, i, s) => s.indexOf(v) === i).join(", ")}</td>
+            <td class="num ${l.amount < 0 ? "neg" : ""}"><b>${fmt(l.amount)}</b></td>
+            <td>${ok ? `<input type="checkbox" class="rs-paid" ${l.paid ? "checked" : ""}>` : (l.paid ? "&#10003;" : "")}</td>
+            <td>${ok && l.paid ? `<input type="date" class="rs-date" value="${esc(l.paid_date || "")}">` : (l.paid_date ? fmtDate(l.paid_date) : "—")}</td>
+            <td class="num">${ok && l.paid ? `<input type="number" class="rs-amt" value="${l.paid_amount ?? l.amount}" style="width:130px;text-align:right">` : (l.paid ? fmt(l.paid_amount) : "—")}</td>
+            <td style="font-size:12px">${l.ledger ? `${esc(fmtDate(l.ledger.date))} · ${esc(l.ledger.entry_no)}<br><span class="muted">${esc(l.ledger.account)} · ${fmt(l.ledger.amount)}${Math.abs(l.ledger.linked_total - l.ledger.amount) > 1 || l.ledger.linked_total !== (l.paid_amount || 0) ? ` · ${t("for")} ${fmt(l.ledger.linked_total)}` : ""}</span>` : ""}
+              ${ok && l.paid ? `<br><button class="btn btn-sm" data-link="1">${l.ledger ? t("Change") : t("Find in the ledger")}</button>` : ""}</td>
+            <td><span class="pill ${RP_ST[l.status][0]}">${t(RP_ST[l.status][1])}</span></td></tr>`; }).join("")
+            || `<tr><td colspan="8" class="empty">${t("Nobody earned anything in this period.")}</td></tr>`}</tbody></table></div></div>` : ""}</div>`;
+  };
+  body.innerHTML = `<div class="card"><div class="page-head"><h3 style="margin:0">${t("Payout schedule")}</h3>
+      ${W ? `<button class="btn btn-sm" id="rsCfgBtn">${t("Settings")}</button>` : ""}</div>
+    <p class="muted" style="margin:0">${t("Base")} ${C.base_year}: ${t("everything earned up to 31 December")} ${C.base_year}, ${t("paid in")} <b>${esc(C.base_pay_month)}</b>.
+      ${t("From")} ${C.first_year}: ${t("a payout every")} <b>${C.months} ${t("months")}</b> — ${t("what the projects earned in the period, paid in its last month.")}
+      ${t("Each payout is the remuneration on the projects' life-to-date gross profit at the period's end, less what earlier periods paid.")}</p>
+    <div id="rsCfg" hidden class="filters mt">
+      <label>${t("Base year")} <input id="rsBy" type="number" value="${C.base_year}" style="width:90px"></label>
+      <label>${t("Base paid in")} <input id="rsBp" type="month" value="${esc(C.base_pay_month)}"></label>
+      <label>${t("Scheme starts")} <input id="rsFy" type="number" value="${C.first_year}" style="width:90px"></label>
+      <label>${t("Every")} <select id="rsM">${[1, 3, 6, 12].map(m => `<option value="${m}" ${m === C.months ? "selected" : ""}>${m} ${t("months")}</option>`).join("")}</select></label>
+      <button class="btn btn-primary btn-sm" id="rsCfgSave">${t("Save")}</button></div></div>
+    ${d.periods.map(period).join("")}`;
+  if ($("#rsCfgBtn")) $("#rsCfgBtn").onclick = () => { $("#rsCfg").hidden = !$("#rsCfg").hidden; };
+  if ($("#rsCfgSave")) $("#rsCfgSave").onclick = async () => {
+    try { await api("/api/remuneration/payout-config", { method: "PUT", json: { base_year: parseInt($("#rsBy").value, 10), base_pay_month: $("#rsBp").value,
+      first_year: parseInt($("#rsFy").value, 10), months: parseInt($("#rsM").value, 10) } }); toast(t("Saved")); reload(); }
+    catch (e) { toast(e.message, true); }
+  };
+  $$("[data-tog]", body).forEach(h => h.onclick = () => { state.rsOpen = state.rsOpen === h.dataset.tog ? "" : h.dataset.tog; reload(); });
+  $$("[data-close]", body).forEach(b => b.onclick = async e => {
+    e.stopPropagation();
+    if (!confirm(t("Close this period? Each person's amount is frozen for payment."))) return;
+    try { const r = await api(`/api/remuneration/periods/${encodeURIComponent(b.dataset.close)}/close`, { json: {} }); toast(`${t("Closed")} · ${r.people} ${t("people")}`); reload(); }
+    catch (err) { toast(err.message, true); }
+  });
+  $$("[data-reopen]", body).forEach(b => b.onclick = async e => {
+    e.stopPropagation();
+    if (!confirm(t("Reopen this period? Its frozen amounts are dropped and worked out again."))) return;
+    try { await api(`/api/remuneration/periods/${encodeURIComponent(b.dataset.reopen)}/reopen`, { json: {} }); toast(t("Reopened")); reload(); }
+    catch (err) { toast(err.message, true); }
+  });
+  const key = () => state.rsOpen;
+  const put = async (pid, json) => {
+    try { await api(`/api/remuneration/payouts/${encodeURIComponent(key())}/${pid}`, { method: "PUT", json }); reload(); }
+    catch (e) { toast(e.message, true); reload(); }
+  };
+  const today = new Date().toISOString().slice(0, 10);
+  $$(".rs-paid", body).forEach(c => c.onchange = () => put(c.closest("tr").dataset.pid, c.checked ? { paid: true, paid_date: today } : { paid: false }));
+  $$(".rs-date", body).forEach(i => i.onchange = () => put(i.closest("tr").dataset.pid, { paid_date: i.value }));
+  $$(".rs-amt", body).forEach(i => i.onchange = () => put(i.closest("tr").dataset.pid, { paid_amount: parseFloat(i.value) }));
+  $$("[data-link]", body).forEach(b => b.onclick = async () => {
+    const tr = b.closest("tr"), pid = tr.dataset.pid, dt = $(".rs-date", tr).value, amt = $(".rs-amt", tr).value;
+    let c;
+    try { c = await api(`/api/remuneration/payouts/${encodeURIComponent(key())}/${pid}/candidates?date=${dt}&amount=${amt}`); } catch (e) { toast(e.message, true); return; }
+    const root = openModal(`<p class="muted" style="margin-top:0">${t("Journal lines within 7 days of")} ${fmtDate(dt)}, ${t("closest to")} ${fmtRp(parseFloat(amt))} ${t("first. One bank transfer may pay several people — link it to each of them.")}</p>
+      <div class="pf-scroll" style="max-height:55vh"><table class="tbl"><thead><tr><th>${t("Date")}</th><th>${t("Entry")}</th><th>${t("Account")}</th><th>${t("Description")}</th><th class="num">${t("Amount")}</th><th></th></tr></thead>
+        <tbody>${c.map(x => `<tr><td>${fmtDate(x.date)}</td><td style="font-size:12px">${esc(x.entry_no)}<br><span class="muted">${esc(x.company_code)}</span></td>
+          <td style="font-size:12px">${esc(x.account)}<br><span class="muted">${x.side}</span></td><td style="font-size:12px">${esc(x.description)}</td>
+          <td class="num ${Math.abs(x.amount - amt) < 1 ? "pos" : ""}"><b>${fmt(x.amount)}</b></td><td><button class="btn btn-sm" data-line="${x.line_id}">${t("Link")}</button></td></tr>`).join("")
+          || `<tr><td colspan="6" class="empty">${t("No journal line near that date — book the payment in Journal Entries or Account Parsing first.")}</td></tr>`}</tbody></table></div>
+      ${tr.querySelector("td:nth-child(7) .muted") ? `<div class="form-actions"><button class="btn" id="rsUnlink">${t("Remove the link")}</button></div>` : ""}`,
+      { title: t("Find the payment in the ledger"), wide: true });
+    $$("[data-line]", root).forEach(x => x.onclick = () => { closeModal(); put(pid, { journal_line_id: parseInt(x.dataset.line, 10) }); });
+    if ($("#rsUnlink", root)) $("#rsUnlink", root).onclick = () => { closeModal(); put(pid, { journal_line_id: null }); };
   });
 }
 
@@ -2809,10 +3177,17 @@ const ceoLoading = title => `<div class="card ceo-card"><div class="ceo-head"><b
 
 // Each SBU as its picture with one number on it: how much of the year's cost
 // budget is already used. Amber = spending ahead of the budget's pace so far.
-function ceoSbuCard(list) {
+function ceoSbuCard(list, inv) {
   if (list.error) return `<div class="card ceo-card"><h3>${t("SBU tracker")}</h3><p class="neg">${esc(list.error)}</p></div>`;
+  const out = list.reduce((a, s) => a + (s.cash_out_year || 0), 0), inn = list.reduce((a, s) => a + (s.cash_in_year || 0), 0);
+  const invOut = inv && !inv.error ? inv.cash_out_year || 0 : 0;
   return `<div class="card ceo-card">
     <div class="ceo-head"><b>${t("SBU tracker")}</b><a href="#/product" class="muted">SBU &rarr;</a></div>
+    <div class="ceo-out">
+      <span><small>${t("SBU cash out")} ${state.year}</small><b class="neg">${fmtShortRp(out)}</b></span>
+      <span><small>${t("SBU cash in")}</small><b class="pos">${fmtShortRp(inn)}</b></span>
+      <span><small>${t("Investment Center cash out")}</small><b class="neg">${fmtShortRp(invOut)}</b></span>
+      <span class="ceo-out-tot"><small>${t("Total outflow · SBU + Investment")}</small><b>${fmtShortRp(out + invOut)}</b></span></div>
     ${list.length ? `<div class="ceo-pics">${list.map(s => {
       const p = s.budget_used_pct;
       const tone = p == null ? "" : s.cost_ytd > s.cost_budget ? "bad" : s.cost_ytd > s.cost_budget_ytd ? "watch" : "ok";
@@ -2820,11 +3195,12 @@ function ceoSbuCard(list) {
         <img src="${entPic("product", s)}" alt="" loading="lazy" style="object-position:${artFocus("product", s)}">
         <span class="ceo-pic-pct"><b>${p == null ? "—" : Math.round(p) + "%"}</b><small>${t("budget used")}</small></span>
         ${s.sbu_type ? `<span class="ceo-pic-type">${esc(sbuTypeLabel(s.sbu_type))}</span>` : ""}
+        ${s.cash_source === "live" ? `<span class="ceo-live" title="${t("Read from the SBU's live Google Sheet")}">&#9679; LIVE</span>` : ""}
         <span class="ceo-pic-cap"><b>${esc(s.title || s.name)}</b><small>SBU ${s.n} · ${s.error ? esc(t("report error"))
           : p == null ? t("no cost budget") : `${fmtShortRp(s.cost_ytd)} / ${fmtShortRp(s.cost_budget)}`}</small></span>
         <span class="ceo-pic-bar"><i style="width:${Math.min(100, p || 0)}%"></i></span></button>`; }).join("")}</div>`
       : `<div class="empty">${t("No SBU yet.")}</div>`}
-    <p class="muted ceo-note">${t("Budget used = the SBU's cost so far this year (COGS, operating cost, depreciation) against its cost budget for the whole year. Amber = ahead of the budget's pace, red = over the year's budget. Click a picture for its cash in, cash out and outflow per project.")}</p>
+    <p class="muted ceo-note">${t("Budget used = the SBU's cost so far this year (COGS, operating cost, depreciation) against its cost budget for the whole year. Amber = ahead of the budget's pace, red = over the year's budget. Point at a picture for its month-by-month cash; click it for the outflow per project. LIVE = read from the SBU's own Google Sheet.")}</p>
   </div>`;
 }
 
@@ -2832,10 +3208,45 @@ function ceoSbuCard(list) {
 // outflow per project, read like the SBU report's cash flow. The projects are
 // the SBU's linked ones plus every project of its source company (SIBERNETIKA
 // - MORES NX on the real data), which can be changed here.
-async function sbuCashPopup(s) {
+async function sbuCashPopup(s, onChange) {
   const title = s.title || s.name;
-  const root = openModal(`<div class="sbc"><div class="empty">${t("Reading…")}</div></div>`, { title, small: true });
+  const root = openModal(`<div class="sbc-srcbar" id="sbcBar"></div><div class="sbc"><div class="empty">${t("Reading…")}</div></div>`, { title, small: true });
   const body = $(".sbc", root);
+  // (v1.13) two sources: the SBU's live Google Sheet, or the HV database (the books)
+  const shown = s.cash_source === "live" ? "live" : "books";
+  state.sbcView = state.sbcView || {};
+  const view = s.has_live ? (state.sbcView[s.id] || shown) : "books";
+  $("#sbcBar", root).innerHTML = `<div class="seg-group">
+      <button class="seg ${view === "live" ? "active" : ""}" data-v="live" ${s.has_live ? "" : `disabled title="${t("No live sheet is connected to this SBU")}"`}>&#9679; ${t("Live sheet")}</button>
+      <button class="seg ${view === "books" ? "active" : ""}" data-v="books">${t("HV database")}</button></div>
+    <span class="muted">${t("Dashboard shows")}: <b>${shown === "live" ? t("Live sheet") : t("HV database")}</b></span>
+    ${canWrite() && view !== shown ? `<button class="btn btn-sm" id="sbcUse">${t("Show this on the dashboard")}</button>` : ""}`;
+  $$("#sbcBar .seg", root).forEach(b => b.onclick = () => { if (b.disabled) return; state.sbcView[s.id] = b.dataset.v; sbuCashPopup(s, onChange); });
+  if ($("#sbcUse", root)) $("#sbcUse", root).onclick = async () => {
+    try {
+      await api(`/api/products/${s.id}/tracker-source`, { method: "PUT", json: { source: view } });
+      toast(t("Saved")); closeModal(); if (onChange) onChange();
+    } catch (e) { toast(e.message, true); }
+  };
+  const MN = MONTH_NAMES.map(m => String(m).slice(0, 3));
+  const hero = yr => `<div class="sbc-hero"><img src="${entPic("product", s)}" alt="" style="object-position:${artFocus("product", s)}">
+      <span><b>${esc(title)}</b><small>SBU ${s.n}${s.sbu_type ? " · " + esc(sbuTypeLabel(s.sbu_type)) : ""} · ${yr}</small></span></div>`;
+  if (view === "live") {
+    const L = s.live || {};
+    body.innerHTML = hero(L.year || state.year) + (L.error ? `<p class="neg">${t("Live sheet not readable")}: ${esc(L.error)}</p>` : `
+      ${L.same_year === false ? `<div class="warn watch"><span class="warn-ic">›</span><span>${t("The live sheet has no")} ${state.year} ${t("lines")} — ${t("showing")} ${L.year}</span></div>` : ""}
+      <div class="sbc-stats">
+        <div class="in"><small>${t("Revenue")}</small><b>${fmtShortRp(L.revenue || 0)}</b></div>
+        <div class="out"><small>${t("Expense")}</small><b>${fmtShortRp(L.expense || 0)}</b></div>
+        <div class="${(L.profit || 0) < 0 ? "neg" : "pos"}"><small>${t("Profit")}${L.margin_pct != null ? " · " + L.margin_pct + "%" : ""}</small><b>${fmtShortRp(L.profit || 0)}</b></div>
+      </div>
+      ${L.capex ? `<div class="sbc-src">${t("Capex")} <b>${fmtShortRp(L.capex)}</b></div>` : ""}
+      ${L.months_out ? chartBars(MN, [{ name: t("Cash in"), color: C_REV, values: L.months_in }, { name: t("Cash out"), color: C_EXP, values: L.months_out }], { height: 170, padL: 44 }) : ""}
+      <p class="muted sbc-note">${t("From the SBU's own Google Sheet")} · ${t("read")} ${esc(L.fetched_at || "")}${L.last_date ? ` · ${t("last line")} ${fmtDate(L.last_date)}` : ""} · ${t("read again every 5 minutes")}</p>`)
+      + `<div class="sbc-acts"><button type="button" class="btn primary" id="sbcOpen">${t("Open SBU")} &rarr;</button></div>`;
+    $("#sbcOpen", root).onclick = () => { closeModal(); state.pfId = s.id; state.pfTab = "dash"; location.hash = "#/product"; };
+    return;
+  }
   let b;
   try { b = await api(`/api/products/${s.id}/cash-brief?${scopeQS()}`); }
   catch (e) { body.innerHTML = `<p class="neg">${esc(e.message)}</p>`; return; }
@@ -2855,6 +3266,8 @@ async function sbuCashPopup(s) {
       <div class="out"><small>${t("Cash out")}</small><b>${fmtShortRp(b.cash_out)}</b></div>
       <div class="${b.net < 0 ? "neg" : "pos"}"><small>${t("Net")}</small><b>${fmtShortRp(b.net)}</b></div>
     </div>
+    ${s.books && s.books.months_out ? chartBars(MONTH_NAMES.map(m => String(m).slice(0, 3)), [{ name: t("Cash in"), color: C_REV, values: s.books.months_in },
+      { name: t("Cash out"), color: C_EXP, values: s.books.months_out }], { height: 170, padL: 44 }) : ""}
     <div class="sbc-src">${srcText} · ${b.projects.length} ${t("projects")}</div>
     <h4 class="sbc-h">${t("Outflow per project")}</h4>
     ${b.projects.length ? `<div class="sbc-rows">${b.projects.map(p => `<div class="sbc-row" title="${esc(p.code)} — ${esc(p.name)}">
@@ -2870,7 +3283,7 @@ async function sbuCashPopup(s) {
   if ($("#sbcSrc", root)) $("#sbcSrc", root).onchange = async e => {
     try {
       await api(`/api/products/${s.id}/cash-source`, { method: "PUT", json: { company_id: e.target.value || null } });
-      toast(t("Saved")); sbuCashPopup(s);
+      toast(t("Saved")); sbuCashPopup(s, onChange);
     } catch (err) { toast(err.message, true); }
   };
 }
@@ -2888,6 +3301,8 @@ function ceoInvestCard(iv) {
     <div class="ceo-head"><b>Investment Center</b><a href="#/investments" class="muted">${t("Open")} &rarr;</a></div>
     <div class="ceo-inv-sum">${t("Used")} <b>${fmtShortRp(iv.invested)}</b> ${t("of")} <b>${fmtShortRp(iv.committed)}</b> ${t("allocated")}${all == null ? "" : ` · <b>${all}%</b>`}
       <span class="muted"> · &#9733; ${iv.hot} HOT</span></div>
+    <div class="ceo-out ceo-out-sm"><span><small>${t("Cash out")} ${iv.year || state.year}</small><b class="neg">${fmtShortRp(iv.cash_out_year || 0)}</b></span>
+      <span><small>${t("Benefit in")}</small><b class="pos">${fmtShortRp(iv.cash_in_year || 0)}</b></span></div>
     ${rows.length ? `<div class="ceo-pics ceo-pics-inv">${rows.map(r => {
       const c = r.committed_amount || 0, p = c ? Math.round(100 * r.invested / c) : null;
       return `<div class="ceo-pic ${r.is_hot ? "hot" : ""} ${p != null && p > 100 ? "bad" : "ok"}" role="button" tabindex="0" data-inv="${r.id}" title="${esc(r.name)}">
@@ -2897,7 +3312,7 @@ function ceoInvestCard(iv) {
         <span class="ceo-pic-bar"><i style="width:${Math.min(100, p || 0)}%"></i></span></div>`; }).join("")}</div>`
       : `<div class="empty">${t("No investments yet.")}</div>`}
     ${iv.rows.length > rows.length ? `<p class="muted" style="font-size:12px;margin:8px 0 0">${t("and")} ${iv.rows.length - rows.length} ${t("more in the Investment Center")}</p>` : ""}
-    <p class="muted ceo-note">${t("Each picture: budget used (paid — entries plus journal lines charged to it) per budget allocated (the committed amount).")}</p>
+    <p class="muted ceo-note">${t("Each picture: budget used (paid — entries plus journal lines charged to it) per budget allocated (the committed amount). Point at a picture for its month-by-month cash.")}</p>
   </div>`;
 }
 
@@ -2911,13 +3326,156 @@ async function renderCeoBlock(box, reload, onData) {
   // tracker; the 30% column beside them the highlights, investments and office cost
   put("ceoSlotCash", ceoCashCard(d.cash));
   put("ceoSlotHl", ceoHighlightsCard(d.highlights));
-  put("ceoSlotSbu", ceoSbuCard(d.sbu));
+  put("ceoSlotSbu", ceoSbuCard(d.sbu, d.investments));
   put("ceoSlotInv", ceoInvestCard(d.investments));
   renderCeoBlockWire(box, d, reload);
   if (onData) onData(d);
 }
 
+// (v1.13) the small popup when the pointer rests on an SBU or an investment:
+// its performance and its cash in and out per month
+function ceoTipHtml(kind, x) {
+  const MN = MONTH_NAMES.map(m => String(m).slice(0, 3));
+  const chart = series => chartBars(MN, series, { height: 150, padL: 44 });
+  if (kind === "sbu") {
+    const live = x.cash_source === "live", L = x.live || {};
+    const p = x.budget_used_pct;
+    return `<div class="ceo-tip-h"><b>${esc(x.title || x.name)}</b><span class="muted">SBU ${x.n} · ${state.year}</span>
+        ${live ? `<span class="ceo-live">&#9679; LIVE</span>` : ""}</div>
+      <div class="ceo-tip-k">
+        <span><small>${t("Cash in")}</small><b class="pos">${fmtShortRp(x.cash_in_year || 0)}</b></span>
+        <span><small>${t("Cash out")}</small><b class="neg">${fmtShortRp(x.cash_out_year || 0)}</b></span>
+        <span><small>${t("Net")}</small><b class="${(x.cash_in_year || 0) - (x.cash_out_year || 0) < 0 ? "neg" : "pos"}">${fmtShortRp((x.cash_in_year || 0) - (x.cash_out_year || 0))}</b></span>
+        <span><small>${t("Budget used")}</small><b>${p == null ? "—" : Math.round(p) + "%"}</b></span>
+        <span><small>${t("Revenue YTD")}</small><b>${live ? fmtShortRp(L.revenue || 0) : x.revenue_ytd == null ? "—" : fmtShortRp(x.revenue_ytd)}</b></span>
+        <span><small>${t("Gross margin")}</small><b>${live && L.margin_pct != null ? L.margin_pct + "%" : x.gross_margin == null ? "—" : fmtPct(x.gross_margin)}</b></span></div>
+      ${x.months_out ? chart([{ name: t("Cash in"), color: C_REV, values: x.months_in }, { name: t("Cash out"), color: C_EXP, values: x.months_out }])
+        : `<div class="empty">${t("No cash figures.")}</div>`}
+      <div class="ceo-tip-f muted">${live ? `${t("From the live sheet")} · ${t("read")} ${esc(L.fetched_at || "")}${L.last_date ? ` · ${t("last line")} ${fmtDate(L.last_date)}` : ""}`
+        : x.live && x.live.error ? `<span class="neg">${t("Live sheet not readable")}</span> · ${t("from the books")}`
+        : x.live && !x.live.same_year ? `${t("The live sheet has no")} ${state.year} ${t("lines")} · ${t("from the books")}` : t("From the books: revenue and cost booked to the SBU's projects")}</div>`;
+  }
+  const c = x.committed_amount || 0, used = c ? Math.round(100 * x.invested / c) : null;
+  return `<div class="ceo-tip-h"><b>${esc(x.name)}</b><span class="muted">${esc(x.company_code || "")} · ${state.year}</span>${x.is_hot ? `<span class="ceo-live hot">&#9733; HOT</span>` : ""}</div>
+    <div class="ceo-tip-k">
+      <span><small>${t("Cash out")} ${state.year}</small><b class="neg">${fmtShortRp(x.cash_out_year || 0)}</b></span>
+      <span><small>${t("Benefit in")}</small><b class="pos">${fmtShortRp(x.cash_in_year || 0)}</b></span>
+      <span><small>${t("Planned")} ${state.year}</small><b>${fmtShortRp((x.months_plan || []).reduce((a, b) => a + b, 0))}</b></span>
+      <span><small>${t("Used / allocated")}</small><b>${used == null ? "—" : used + "%"}</b></span>
+      <span><small>${t("Used")}</small><b>${fmtShortRp(x.invested || 0)}</b></span>
+      <span><small>${t("Allocated")}</small><b>${fmtShortRp(c)}</b></span></div>
+    ${x.months_out ? chart([{ name: t("Cash out"), color: C_EXP, values: x.months_out }, { name: t("Benefit in"), color: C_REV, values: x.months_in },
+      ...((x.months_plan || []).some(v => v) ? [{ name: t("Plan"), color: "#e9a23b", values: x.months_plan, type: "line" }] : [])]) : ""}
+    <div class="ceo-tip-f muted">${t("Cash out = entries plus journal lines charged to it; plan = its schedule in the Investment Center.")}</div>`;
+}
+function ceoTipWire(box, d) {
+  let tip = $("#ceoTip");
+  if (!tip) { tip = document.createElement("div"); tip.id = "ceoTip"; tip.className = "ceo-tip"; document.body.appendChild(tip); }
+  const hide = () => { tip.classList.remove("on"); };
+  const show = (el, html) => {
+    tip.innerHTML = html;
+    tip.classList.add("on");
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = r.right + 10, top = r.top;
+    if (left + w > innerWidth - 8) left = r.left - w - 10;
+    if (left < 8) left = Math.max(8, Math.min(innerWidth - w - 8, r.left));
+    if (top + h > innerHeight - 8) top = Math.max(8, innerHeight - h - 8);
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  };
+  $$(".ceo-sbu", box).forEach(el => {
+    const s = (d.sbu || []).find(x => String(x.id) === el.dataset.id);
+    if (!s) return;
+    el.removeAttribute("title");
+    el.onmouseenter = () => show(el, ceoTipHtml("sbu", s));
+    el.onmouseleave = hide;
+  });
+  $$(".ceo-pic[data-inv]", box).forEach(el => {
+    const r = ((d.investments || {}).rows || []).find(x => String(x.id) === el.dataset.inv);
+    if (!r) return;
+    el.removeAttribute("title");
+    el.onmouseenter = () => show(el, ceoTipHtml("inv", r));
+    el.onmouseleave = hide;
+  });
+  // the popup never outlives the page, nor stays behind when the page scrolls
+  window.addEventListener("hashchange", hide, { once: true });
+  window.addEventListener("scroll", hide, { passive: true, capture: true });
+}
+
+// (v1.13) every dashboard section can be minimized to its title and maximized
+// again; the choice is remembered on this browser. Project Performance and Per
+// Company start minimized.
+const DASH_FOLD_DEFAULT = { projperf: 1, percompany: 1 };
+function dashFoldState() {
+  try { return Object.assign({}, DASH_FOLD_DEFAULT, JSON.parse(localStorage.getItem("erp.dashFold") || "{}")); }
+  catch (_) { return Object.assign({}, DASH_FOLD_DEFAULT); }
+}
+// (v1.13) the card's height glides between its title and its full size; the
+// content fades out before it folds and fades in as it opens
+function foldAnim(el, card, folded) {
+  const calm = !card.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm) { el.classList.toggle("folded", folded); return; }
+  const h0 = card.getBoundingClientRect().height, kids = [...card.children].slice(1);
+  (card._foldAnims || []).forEach(x => x.cancel());
+  kids.forEach(k => k.getAnimations().forEach(x => x.cancel()));
+  const ease = "cubic-bezier(.4, 0, .2, 1)";
+  el.classList.toggle("folded", folded);
+  const h1 = card.getBoundingClientRect().height;
+  card.style.overflow = "hidden";
+  if (folded) {
+    // show the content while the card closes over it
+    el.classList.remove("folded");
+    kids.forEach(k => k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-in", fill: "forwards" }));
+  } else {
+    kids.forEach(k => k.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }],
+      { duration: 340, delay: 90, easing: "ease-out", fill: "backwards" }));
+  }
+  const an = card.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: folded ? 320 : 380, easing: ease });
+  card._foldAnims = [an];
+  // only a glide that runs to its end settles the card; one cut short by the
+  // next click leaves the state to that click
+  an.onfinish = () => {
+    card._foldAnims = [];
+    if (folded) { el.classList.add("folded"); kids.forEach(k => k.getAnimations().forEach(x => x.cancel())); }
+    card.style.overflow = "";
+  };
+  an.oncancel = () => { card.style.overflow = ""; };
+}
+function dashFold(root, animate) {
+  const st = dashFoldState();
+  $$("[data-fold]", root).forEach(el => {
+    const key = el.dataset.fold;
+    const card = el.classList.contains("card") ? el : el.querySelector(":scope > .card");
+    const head = card && card.firstElementChild;
+    if (!head) return;
+    const folded = !!st[key];
+    // where the card is heading (a glide may still be running), not where it is
+    const now = el.dataset.foldTo ? el.dataset.foldTo === "1" : el.classList.contains("folded");
+    if (animate && now !== folded) foldAnim(el, card, folded);
+    else if (!animate) el.classList.toggle("folded", folded);
+    el.dataset.foldTo = folded ? "1" : "0";
+    let b = head.querySelector(":scope > .fold-btn");
+    if (!b) {
+      b = document.createElement("button");
+      b.type = "button"; b.className = "fold-btn";
+      head.classList.add("fold-h");
+      head.appendChild(b);
+      b.onclick = e => {
+        e.stopPropagation();
+        const s = dashFoldState();
+        s[key] = s[key] ? 0 : 1;
+        localStorage.setItem("erp.dashFold", JSON.stringify(s));
+        dashFold(root, true);
+      };
+    }
+    b.innerHTML = folded ? "&#9634;" : "&#8211;";
+    b.title = folded ? t("Maximize") : t("Minimize");
+    b.setAttribute("aria-expanded", folded ? "false" : "true");
+  });
+}
+
 function renderCeoBlockWire(box, d, reload) {
+  ceoTipWire(box, d);
+  dashFold(box);
   if ($("#ceoInspect")) $("#ceoInspect").onclick = e => { e.preventDefault(); ceoInspectModal(d.cash); };
   if ($("#ceoBudgetToggle")) $("#ceoBudgetToggle").onclick = () => {
     state.ceoBudgetLine = !state.ceoBudgetLine;
@@ -2932,7 +3490,7 @@ function renderCeoBlockWire(box, d, reload) {
     : projectDetail(r.dataset.project, r.dataset.name, "completed"));
   $$(".ceo-sbu", box).forEach(r => r.onclick = () => {
     const s = (d.sbu || []).find(x => String(x.id) === r.dataset.id);
-    if (s) sbuCashPopup(s);
+    if (s) sbuCashPopup(s, () => renderCeoBlock(box, reload));
   });
   $$(".ceo-pic[data-inv]", box).forEach(p => {
     const go = () => investmentDetail(p.dataset.inv, () => renderCeoBlock(box, reload));
@@ -2946,6 +3504,46 @@ function renderCeoBlockWire(box, d, reload) {
       renderCeoBlock(box, reload);
     } catch (e) { toast(e.message, true); }
   });
+}
+
+// (v1.13) the money invested in a year as a waterfall: what was in before the
+// year, each month's step on top, the total - against the budget allocated
+function chartInvWaterfall(wf, opts = {}) {
+  const MN = MONTH_NAMES.map(m => String(m).slice(0, 3));
+  const B = wf.budget || 0, steps = [];
+  let cum = wf.opening || 0;
+  if (wf.opening) steps.push({ label: "< " + wf.year, from: 0, to: cum, kind: "open" });
+  wf.months.forEach((v, i) => { const s0 = cum; cum += v || 0; steps.push({ label: MN[i], from: s0, to: cum, v: v || 0, kind: v < 0 ? "down" : "up" }); });
+  steps.push({ label: t("Total"), from: 0, to: cum, kind: "total" });
+  const W = 720, H = opts.height || 240, padL = 58, padR = 12, padT = 16, padB = 26;
+  const max = Math.max(B, ...steps.map(s => Math.max(s.from, s.to)), 1) * 1.1;
+  const min = Math.min(0, ...steps.map(s => Math.min(s.from, s.to)));
+  const y = v => padT + (max - v) / (max - min) * (H - padT - padB);
+  const gw = (W - padL - padR) / steps.length, bw = gw * 0.62;
+  const COL = { open: "#6c7a89", up: "#1f6fb2", over: "#d64550", down: "#2e8b57", total: "#00a3ad" };
+  let out = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  for (let i = 0; i <= 4; i++) {
+    const v = min + (max - min) * i / 4, yy = y(v);
+    out += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" style="stroke:var(--border)" stroke-width="1"/>`
+      + `<text x="${padL - 6}" y="${yy + 4}" text-anchor="end" font-size="10" style="fill:var(--muted)">${fmtShort(v)}</text>`;
+  }
+  steps.forEach((s, i) => {
+    const x = padL + i * gw + (gw - bw) / 2, top = y(Math.max(s.from, s.to)), h = Math.max(Math.abs(y(s.from) - y(s.to)), s.kind === "up" && !s.v ? 0 : 1);
+    const col = s.kind === "up" && B && s.to > B + 0.5 ? COL.over : s.kind === "total" && B && s.to > B + 0.5 ? COL.over : COL[s.kind];
+    if (h) out += `<rect class="ch-bar" style="animation-delay:${(i * 0.035).toFixed(3)}s" x="${x}" y="${top}" width="${bw}" height="${h}" rx="2" fill="${col}"><title>${esc(s.label)}: ${fmt(s.kind === "up" || s.kind === "down" ? s.v : s.to)} · ${t("cumulative")} ${fmt(s.to)}</title></rect>`;
+    if (i < steps.length - 1 && steps[i + 1].kind !== "total")
+      out += `<line x1="${x + bw}" y1="${y(s.to)}" x2="${x + gw}" y2="${y(s.to)}" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="2 2"/>`;
+    if ((s.kind === "up" || s.kind === "down") && s.v)
+      out += `<text x="${x + bw / 2}" y="${top - 4}" text-anchor="middle" font-size="9.5" font-weight="600" style="fill:var(--text)">${fmtShort(s.v)}</text>`;
+    if (s.kind === "total" || s.kind === "open")
+      out += `<text x="${x + bw / 2}" y="${top - 4}" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--text)">${fmtShort(s.to)}</text>`;
+    out += `<text x="${padL + i * gw + gw / 2}" y="${H - 8}" text-anchor="middle" font-size="10" style="fill:var(--muted)">${esc(s.label)}</text>`;
+  });
+  if (B) out += `<line x1="${padL}" y1="${y(B)}" x2="${W - padR}" y2="${y(B)}" stroke="#f28c28" stroke-width="2" stroke-dasharray="7 4"/>`
+    + `<text x="${W - padR - 4}" y="${y(B) - 5}" text-anchor="end" font-size="10.5" font-weight="700" fill="#f28c28">${t("Budget")} ${fmtShort(B)}</text>`;
+  out += "</svg>";
+  const lg = (c, l, dash) => `<span><span class="dot" style="background:${c}${dash ? ";height:3px;border-radius:0" : ""}"></span>${l}</span>`;
+  return `<div class="chart-wrap">${out}<div class="legend">${wf.opening ? lg(COL.open, t("Before") + " " + wf.year) : ""}${lg(COL.up, t("Invested in the month"))}${lg(COL.over, t("Above the budget"))}${lg(COL.total, t("Total invested"))}${B ? lg("#f28c28", t("Budget allocated"), true) : ""}</div></div>`;
 }
 
 // One picker for who a journal line belongs to: a project (any company), or an
@@ -3073,6 +3671,8 @@ async function pageDashboard(el) {
   el.innerHTML = `
     <div class="page-head"><h2>${t("CEO Dashboard")} — ${state.year} <span class="muted" style="font-size:13px;font-weight:500">· ${t("all figures in IDR (Rp)")}${d.last_input ? ` · ${t("Last input")}: <b>${esc(fmtInputStamp(d.last_input.created_at))}</b>${d.last_input.ref ? ` (${esc(d.last_input.ref)})` : ""}` : ""}</span></h2>
       <div class="page-actions" style="gap:14px;flex-wrap:wrap">
+        <div class="seg-group" title="${t("Minimize the sections you do not need - the dashboard remembers")}">
+          <button class="seg" id="dashFoldAll">&#8211; ${t("Minimize all")}</button><button class="seg" id="dashOpenAll">&#9634; ${t("Maximize all")}</button></div>
         ${isAdmin() ? `<label class="seg-check" title="${t("Show or hide the Active Loan tile (taken from the Payables module)")}">
           <input type="checkbox" id="dashLoan" ${(!kpiVisible || kpiVisible.has("active_loan")) ? "checked" : ""}> ${t("Active loan")}</label>` : ""}
         <div class="seg-group" id="dashAttr" title="${t("Revenue & COGS follow the project's company (management view) or stay with the booking entity (legal view).")}">
@@ -3092,18 +3692,18 @@ async function pageDashboard(el) {
     </div>` : ""}
     ${kpiBand}
     <div class="ceo-7030" id="ceoBlock">
-      <div class="ceo-slot" id="ceoSlotCash">${ceoLoading(t("Cash control"))}</div>
-      <div class="ceo-slot" id="ceoSlotHl">${ceoLoading(t("Project highlights"))}</div>
-      <div class="ceo-slot" id="ceoSlotSbu">${ceoLoading(t("SBU tracker"))}</div>
-      <div class="ceo-slot" id="ceoSlotInv">${ceoLoading("Investment Center")}</div>
-      <div class="ceo-slot"><div class="card ceo-card"><div class="ceo-head"><b>${t("Monthly revenue tracker")}</b>
+      <div class="ceo-slot" id="ceoSlotSbu" data-fold="sbu">${ceoLoading(t("SBU tracker"))}</div>
+      <div class="ceo-slot" id="ceoSlotInv" data-fold="inv">${ceoLoading("Investment Center")}</div>
+      <div class="ceo-slot" id="ceoSlotCash" data-fold="cash">${ceoLoading(t("Cash control"))}</div>
+      <div class="ceo-slot" id="ceoSlotHl" data-fold="hl">${ceoLoading(t("Project highlights"))}</div>
+      <div class="ceo-slot" data-fold="revenue"><div class="card ceo-card"><div class="ceo-head"><b>${t("Monthly revenue tracker")}</b>
           <span class="muted">${t("Monthly Revenue vs Expense — IDR")} (${state.year})</span></div>
         ${chartBars(MONTH_NAMES, [
           { name: "Revenue", color: C_REV, values: monthly.map(m => m.revenue) },
           { name: "Expense", color: C_EXP, values: monthly.map(m => m.expense) },
           { name: "Profit", color: C_PROFIT, values: monthly.map(m => m.profit), type: "line" },
         ], { height: 400 })}</div></div>
-      <div class="ceo-slot"><div class="card ceo-card ceo-jco">
+      <div class="ceo-slot" data-fold="jco"><div class="card ceo-card ceo-jco">
         <div class="ceo-head"><b>${t("Jakarta Cost Office")}</b>
           <a href="#/expenses" class="muted" title="${t("Petty Cash Monit and Grab, line by line")}">${t("Devil in detail")} &rarr;</a></div>
         <div class="ceo-sub">${t("OPERATING EXPENSES (6000) · REALIZATION VS BUDGET")}</div>
@@ -3124,14 +3724,36 @@ async function pageDashboard(el) {
         <p class="muted ceo-note">${t("Click an account to see its month-by-month realization vs budget.")}</p>
       </div></div>
     </div>
-    <div class="card mt"><h3>${t("C-AKUN (7300) — Budget vs Realization")}
+    <div class="grid two-col mt ceo-pair">
+    <div class="card ceo-half" data-fold="cashflow"><h3>${t("Monthly Cash Flow")} (${state.year})</h3>
+      ${chartBars(MONTH_NAMES, [
+        { name: "Cash In", color: C_REV, values: d.cash_flow.monthly.map(m => m.cash_in) },
+        { name: "Cash Out", color: C_EXP, values: d.cash_flow.monthly.map(m => m.cash_out) },
+        { name: "Ending Balance", color: "var(--text)", values: d.cash_flow.monthly.map(m => m.ending), type: "line" },
+      ])}
+      <div class="muted mt">Opening ${fmtShort(d.cash_flow.opening_balance)} · In ${fmtShort(d.cash_flow.total_in)}
+        · Out ${fmtShort(d.cash_flow.total_out)} · Net ${fmtShort(d.cash_flow.net_change)}
+        · Closing <b>${fmtShort(d.cash_flow.closing_balance)}</b></div>
+    </div>
+    ${(d.weekly_cash && d.weekly_cash.length) ? `<div class="card ceo-half" data-fold="avb"><h3>${t("Cash Flow — Actual vs Budget (Weekly)")}</h3>
+      ${chartBars(d.weekly_cash.map(w => (w.week % 4 === 1 ? "W" + w.week : "")), [
+        { name: "Actual Ending", color: C_REV, values: d.weekly_cash.map(w => w.ending), type: "line" },
+        { name: "Budget Ending", color: "#c87a08", values: d.weekly_cash.map(w => w.budget_ending), type: "line" },
+      ], { height: 250 })}
+      <div class="muted mt">${d.cash_budget_set
+        ? t("Cumulative cash position — realization vs the weekly cash budget.")
+        : t("Set a weekly cash budget in Reports → Cash Flow → Weekly to compare against the budget line.")}</div>
+    </div>` : ""}
+    </div>
+    <div class="grid two-col mt ceo-pair">
+    <div class="card ceo-half" data-fold="cakun"><h3>${t("C-AKUN (7300) — Budget vs Realization")}
         <span class="muted" style="font-weight:500;font-size:13px">· ${t("account 7300 & its sub-accounts")}</span></h3>
       ${caktRows.length ? chartBars(caktRows.map(r => r.code.replace("7300-", "C-") + " " + r.name.replace(/^C-?\d*\s*/, "")), [
           { name: t("Budget"), color: "#c87a08", values: caktRows.map(r => r.budget) },
           { name: t("Realization"), color: C_REV, values: caktRows.map(r => r.actual) },
-        ], { height: 260, valueLabels: true, valueFmt: fmtShort })
+        ], { height: 230, valueLabels: true, valueFmt: fmtShort, valueFont: 12 })
         : `<div class="empty">${t("No C-AKUN (7300) accounts with activity yet.")}</div>`}
-      ${caktRows.length ? `<div style="max-height:220px;overflow:auto" class="mt"><table class="tbl">
+      ${caktRows.length ? `<div style="max-height:170px;overflow:auto" class="mt"><table class="tbl ceo-tbl-sm">
         <thead><tr><th>${t("Account")}</th><th class="num">${t("Budget")}</th><th class="num">${t("Realization")}</th><th class="num">${t("Variance")}</th><th class="num">${t("Used")}</th></tr></thead>
         <tbody>${caktRows.map(r => {
           const used = r.budget ? Math.round(100 * r.actual / r.budget) : null;
@@ -3148,18 +3770,7 @@ async function pageDashboard(el) {
         </tbody></table>
         <p class="muted mt" style="font-size:12px">${t("Click an account to see its transactions.")}</p></div>` : ""}
     </div>
-    <div class="grid two-col mt">
-      <div class="card"><h3>${t("Financial Health Indicators")}</h3>
-        <table class="tbl"><thead><tr><th>${t("Metric")}</th><th class="num">${t("Value")}</th><th class="num">${t("Target")}</th><th>${t("Status")}</th></tr></thead>
-          <tbody>${(d.health || []).map(h => `<tr>
-            <td>${esc(t(h.label))}</td>
-            <td class="num"><b>${healthVal(h)}</b></td>
-            <td class="num muted">${healthTarget(h)}</td>
-            <td><span class="pill ${HEALTH_PILL[h.status] || "inactive"}">${HEALTH_LABEL[h.status] || h.status}</span></td></tr>`).join("")}
-          </tbody></table>
-        <p class="muted mt">Thresholds set in Settings → Thresholds. <b>Healthy</b> = on target · <b>Watch</b> = approaching · <b>Danger</b> = past the limit.</p>
-      </div>
-      ${(() => { const aa = d.ar_ap || {}; return `<div class="card"><h3>${t("Receivables, Payables & Net Position")}</h3>
+      ${(() => { const aa = d.ar_ap || {}; return `<div class="card" data-fold="arap"><h3>${t("Receivables, Payables & Net Position")}</h3>
         <table class="tbl"><tbody>
           <tr><td>${t("Total Accounts Receivable")}</td><td class="num"><b>${fmtRp(aa.ar)}</b></td></tr>
           <tr><td>${t("Risky AR (> 90 days)")}</td><td class="num muted">${aa.risky_ar == null ? "— (from AR Aging)" : fmtRp(aa.risky_ar)}</td></tr>
@@ -3175,31 +3786,24 @@ async function pageDashboard(el) {
             <td class="num neg">${fmt(a.over)}</td></tr>`).join("")}</tbody></table>` : ""}
       </div>`; })()}
     </div>
-    <div class="card mt"><h3>Monthly Cash Flow (${state.year})</h3>
-      ${chartBars(MONTH_NAMES, [
-        { name: "Cash In", color: C_REV, values: d.cash_flow.monthly.map(m => m.cash_in) },
-        { name: "Cash Out", color: C_EXP, values: d.cash_flow.monthly.map(m => m.cash_out) },
-        { name: "Ending Balance", color: "var(--text)", values: d.cash_flow.monthly.map(m => m.ending), type: "line" },
-      ])}
-      <div class="muted mt">Opening ${fmtShort(d.cash_flow.opening_balance)} · In ${fmtShort(d.cash_flow.total_in)}
-        · Out ${fmtShort(d.cash_flow.total_out)} · Net ${fmtShort(d.cash_flow.net_change)}
-        · Closing <b>${fmtShort(d.cash_flow.closing_balance)}</b></div>
+    <div class="mt">
+      <div class="card" data-fold="health"><h3>${t("Financial Health Indicators")}</h3>
+        <table class="tbl"><thead><tr><th>${t("Metric")}</th><th class="num">${t("Value")}</th><th class="num">${t("Target")}</th><th>${t("Status")}</th></tr></thead>
+          <tbody>${(d.health || []).map(h => `<tr>
+            <td>${esc(t(h.label))}</td>
+            <td class="num"><b>${healthVal(h)}</b></td>
+            <td class="num muted">${healthTarget(h)}</td>
+            <td><span class="pill ${HEALTH_PILL[h.status] || "inactive"}">${HEALTH_LABEL[h.status] || h.status}</span></td></tr>`).join("")}
+          </tbody></table>
+        <p class="muted mt">Thresholds set in Settings → Thresholds. <b>Healthy</b> = on target · <b>Watch</b> = approaching · <b>Danger</b> = past the limit.</p>
+      </div>
     </div>
-    ${(d.weekly_cash && d.weekly_cash.length) ? `<div class="card mt"><h3>${t("Cash Flow — Actual vs Budget (Weekly)")}</h3>
-      ${chartBars(d.weekly_cash.map(w => (w.week % 4 === 1 ? "W" + w.week : "")), [
-        { name: "Actual Ending", color: C_REV, values: d.weekly_cash.map(w => w.ending), type: "line" },
-        { name: "Budget Ending", color: "#c87a08", values: d.weekly_cash.map(w => w.budget_ending), type: "line" },
-      ], { height: 280 })}
-      <div class="muted mt">${d.cash_budget_set
-        ? t("Cumulative cash position — realization vs the weekly cash budget.")
-        : t("Set a weekly cash budget in Reports → Cash Flow → Weekly to compare against the budget line.")}</div>
-    </div>` : ""}
-    <div class="grid two-col mt">
-      <div class="card"><h3>Project Performance — click a project for budget vs realization</h3>
-        <table class="tbl"><thead><tr><th>Project</th><th>Company</th>
-          <th class="num">Revenue</th><th class="num">Budget Rev</th>
-          <th class="num">Profit</th><th class="num">Budget Gain</th><th class="num">Margin</th></tr></thead>
-        <tbody>${d.projects.map(p => {
+    <div class="grid two-col mt ceo-pair">
+      <div class="card" data-fold="projperf"><h3>${t("Project Performance")} <span class="muted" style="font-weight:500;font-size:13px">· ${t("click a project for budget vs realization")}</span></h3>
+        <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>${t("Project")}</th><th>${t("Company")}</th>
+          <th class="num">${t("Revenue")}</th><th class="num">${t("Budget Rev")}</th>
+          <th class="num">${t("Profit")}</th><th class="num">${t("Budget Gain")}</th><th class="num">${t("Margin")}</th></tr></thead>
+        <tbody>${(d.projects || []).map(p => {
           const budgetGain = round2((p.budget_revenue || 0) - (p.budget_expense || 0));
           return `<tr class="clickable" data-proj="${p.project_id}" data-company="${esc(p.company)}" data-name="${esc(p.code)} — ${esc(p.name)}">
             <td><b>${esc(p.code)}</b> ${esc(p.name)}</td><td>${esc(p.company)}</td>
@@ -3207,17 +3811,29 @@ async function pageDashboard(el) {
             <td class="num ${p.profit >= 0 ? "pos" : "neg"}">${fmt(p.profit)}</td>
             <td class="num muted">${fmt(budgetGain)}</td>
             <td class="num">${p.margin_pct}%</td></tr>`;
-        }).join("") || `<tr><td colspan="7" class="empty">No project activity</td></tr>`}</tbody></table>
+        }).join("") || `<tr><td colspan="7" class="empty">${t("No project activity")}</td></tr>`}</tbody></table></div>
       </div>
-      <div class="card"><h3>Per Company (${state.year})</h3>
-        <table class="tbl"><thead><tr><th>Company</th><th class="num">Revenue</th><th class="num">Expense</th><th class="num">Profit</th></tr></thead>
-        <tbody>${d.per_company.map(c => `<tr><td>${esc(c.code)} — ${esc(c.name)}${c.is_holding ? ' <span class="pill completed">holding</span>' : ""}</td>
+      <div class="card" data-fold="percompany"><h3>${t("Per Company")} (${state.year})</h3>
+        <table class="tbl"><thead><tr><th>${t("Company")}</th><th class="num">${t("Revenue")}</th><th class="num">${t("Expense")}</th><th class="num">${t("Profit")}</th></tr></thead>
+        <tbody>${(d.per_company || []).map(c => `<tr><td>${esc(c.code)} — ${esc(c.name)}${c.is_holding ? ' <span class="pill completed">holding</span>' : ""}</td>
           <td class="num">${fmt(c.revenue)}</td><td class="num">${fmt(c.expense)}</td>
           <td class="num ${c.profit >= 0 ? "pos" : "neg"}">${fmt(c.profit)}</td></tr>`).join("") ||
-          `<tr><td colspan="4" class="empty">No activity</td></tr>`}</tbody></table>
+          `<tr><td colspan="4" class="empty">${t("No activity")}</td></tr>`}</tbody></table>
       </div>
-    </div>`;
+    </div>
+`;
   renderCeoBlock($("#ceoBlock"), () => pageDashboard(el), c => setCashSafe(c.cash));
+  dashFold(el);
+  $$("#content tr[data-proj]").forEach(tr => tr.onclick = () =>
+    dashProjectDetail(tr.dataset.proj, tr.dataset.company, tr.dataset.name));
+  const foldAll = v => {
+    const st = dashFoldState();
+    $$("[data-fold]", el).forEach(x => { st[x.dataset.fold] = v; });
+    localStorage.setItem("erp.dashFold", JSON.stringify(st));
+    dashFold(el, true);
+  };
+  $("#dashFoldAll").onclick = () => foldAll(1);
+  $("#dashOpenAll").onclick = () => foldAll(0);
   if ($("#ceoCashAcc")) $("#ceoCashAcc").onclick = e => { e.preventDefault(); cashAccountsModal(d); };
   $$("#dashScope .seg").forEach(b => b.onclick = () => {
     state.companyId = b.dataset.scope;
@@ -3241,8 +3857,6 @@ async function pageDashboard(el) {
     state.dashAttr = b.dataset.attr;
     render();
   });
-  $$("#content tr[data-proj]").forEach(tr => tr.onclick = () =>
-    dashProjectDetail(tr.dataset.proj, tr.dataset.company, tr.dataset.name));
   $$("#content .opex-code").forEach(a => a.onclick = e => {
     e.preventDefault(); accountMonthlyModal(a.dataset.code, a.dataset.name);
   });
@@ -3879,6 +4493,7 @@ async function journalEditor(reload, existing) {
       <td><input class="je-debit amt" type="number" min="0" step="any" placeholder="0" value="${line && line.debit ? line.debit : ""}"></td>
       <td><input class="je-credit amt" type="number" min="0" step="any" placeholder="0" value="${line && line.credit ? line.credit : ""}"></td>
       <td><button class="btn btn-sm btn-ghost je-del" title="Remove line">&times;</button></td>`;
+    if (line) { tr.dataset.acc0 = line.account_id || ""; tr.dataset.rv = line.receivable_id || ""; tr.dataset.pv = line.payable_id || ""; }
     $("#jeLines").appendChild(tr);
     $(".je-del", tr).onclick = () => { tr.remove(); updateBalance(); };
     $$("input", tr).forEach(i => i.addEventListener("input", updateBalance));
@@ -3902,6 +4517,7 @@ async function journalEditor(reload, existing) {
     const lines = rows.map(tr => ({
       account_id: parseInt($(".je-acc", tr).value, 10) || null,
       ...ownerSplit($(".je-prj", tr).value),
+      ...jeArapKeep(tr),
       description: $(".je-ldesc", tr).value,
       debit: parseFloat($(".je-debit", tr).value) || 0,
       credit: parseFloat($(".je-credit", tr).value) || 0,
@@ -4124,7 +4740,9 @@ async function pageBank(el) {
 
   let txs = [], accounts = [], projects = [], investments = [], mode = "paste", bankCfg = { default_cash_code: "" };
 
+  let arapCfg = null;   // (v1.13) the company's receivable / payable accounts and their open items
   async function loadCompanyData() {
+    arapCfg = await api("/api/arap/accounts?company_id=" + $("#bkCompany").value).catch(() => null);
     // accounts must belong to the import company; projects span the whole
     // database (a bank line can be tagged to any project, in any company)
     [accounts, projects, bankCfg, investments] = await Promise.all([
@@ -4246,12 +4864,30 @@ async function pageBank(el) {
     }[t.balance_check] || "";
     return `<b>${fmt(t.balance)}</b>${tag ? "<br>" + tag : ""}`;
   };
+  // a bank line booked to the receivable (payable) account names the invoice (bill)
+  // it settles - the exact match on the amount is picked for you
+  function bkArapSync(tr) {
+    const sel = $(".bk-arap", tr), acc = parseInt($(".bk-acc", tr).value, 10);
+    const kind = arapCfg && arapCfg.ar.account && acc === arapCfg.ar.account.id ? "ar"
+      : arapCfg && arapCfg.ap.account && acc === arapCfg.ap.account.id ? "ap" : "";
+    sel.hidden = !kind; sel.dataset.kind = kind;
+    if (!kind) { sel.innerHTML = ""; return; }
+    const items = arapCfg[kind].open, amt = (txs[tr.dataset.i] || {}).amount || 0;
+    const exact = items.filter(i => Math.abs((i.amount - (i.paid || 0)) - amt) < 1);
+    sel.innerHTML = `<option value="">— ${kind === "ar" ? t("which invoice?") : t("which bill?")} —</option>` + items.map(i =>
+      `<option value="${i.id}" ${exact.length === 1 && exact[0].id === i.id ? "selected" : ""}>${esc(i.no || "#" + i.id)} · ${esc(i.party || "")} · ${t("open")} ${fmtShort(i.amount - (i.paid || 0))}</option>`).join("");
+  }
+  const bkArapOf = tr => {
+    const sel = $(".bk-arap", tr);
+    if (!sel || sel.hidden || !sel.value) return {};
+    return sel.dataset.kind === "ar" ? { receivable_id: parseInt(sel.value, 10) } : { payable_id: parseInt(sel.value, 10) };
+  };
   function renderTable() {
     $("#bkTable").innerHTML = `<thead><tr><th></th><th>Date</th><th>In/Out</th><th style="min-width:150px">Description</th>
       <th class="num">Amount<br><span style="font-weight:400;text-transform:none">(Jumlah / Nominal)</span></th>
       <th class="num">Balance<br><span style="font-weight:400;text-transform:none">(Saldo)</span></th>
       <th>No Referensi<br><span style="font-weight:400;text-transform:none">(Ref. No.)</span></th><th>Status</th>
-      <th style="min-width:140px">Contra account<br><span style="font-weight:400;text-transform:none">(cost OUT / revenue IN)</span></th><th>${t("Project / Investment")}</th></tr></thead>
+      <th style="min-width:140px">Contra account<br><span style="font-weight:400;text-transform:none">(cost OUT / revenue IN)</span></th><th>${t("Project / Investment")} <span style="font-weight:400;text-transform:none">· ${t("invoice / bill")}</span></th></tr></thead>
       <tbody>${txs.map((t, i) => `<tr data-i="${i}" ${t.duplicate || t.internal ? 'style="opacity:.55"' : ""}>
         <td><input type="checkbox" class="bk-sel" ${t.ok && !t.duplicate && !t.internal && t.amount && t.date ? "checked" : ""}></td>
         <td>${esc(t.date ? fmtDate(t.date) : "?")}<br><span class="muted">${esc(t.time)}</span></td>
@@ -4267,8 +4903,10 @@ async function pageBank(el) {
           ${t.duplicate ? '<br><span class="pill inactive">already booked</span>' : ""}
           ${t.internal ? '<br><span class="pill inactive">internal</span>' : ""}</td>
         <td><select class="bk-acc">${debitOptions(t.suggested_account_id || "", t.direction)}</select></td>
-        <td><select class="bk-prj">${projectOpts("")}</select></td>
+        <td><select class="bk-prj">${projectOpts("")}</select><select class="bk-arap" hidden></select></td>
       </tr>`).join("")}</tbody>`;
+    $$("#bkTable tbody tr").forEach(bkArapSync);
+    $("#bkTable").onchange = e => { if (e.target.classList.contains("bk-acc")) bkArapSync(e.target.closest("tr")); };
   }
 
   $("#bkCompany").onchange = async () => { await loadCompanyData(); if (txs.length) renderTable(); };
@@ -4442,6 +5080,7 @@ async function pageBank(el) {
       const contra = {
         account_id: parseInt($(".bk-acc", tr).value, 10),
         ...ownerSplit($(".bk-prj", tr).value),
+        ...bkArapOf(tr),
         description: t.tx_type || "transaction",
       };
       const bankLine = { account_id: bankAcc, description: (mode === "wallet" ? "Petty cash — ref " : mode === "cc" ? "Credit card — ref " : mode === "grab" ? "Grab — " : "Bank — ref ") + t.reference };
@@ -4816,6 +5455,8 @@ async function pageReceivables(el) {
   el.innerHTML = `
     <div class="page-head"><h2>${t("Receivables")} — ${t("AR Aging (Piutang)")}</h2>
       <div class="page-actions">
+        <div class="seg-group" id="arTabs"><button class="seg ${state.arTab !== "harmony" ? "active" : ""}" data-t="aging">${t("Aging")}</button>
+          <button class="seg ${state.arTab === "harmony" ? "active" : ""}" data-t="harmony">${t("Harmonization")}</button></div>
         <label class="muted">${t("Company")} <select id="arCompany">${companyOptions(cid, { includeAll: true })}</select></label>
         <label class="muted">${t("As of")} <input type="date" id="arAsOf" value="${state.arAsOf}"></label>
         <a class="btn btn-sm" id="arExp">&#x2913; ${t("Export Excel")}</a>
@@ -4827,6 +5468,7 @@ async function pageReceivables(el) {
     state.arAsOf = $("#arAsOf").value || today;
     const qs = `company_id=${scopeFor()}&as_of=${state.arAsOf}`;
     $("#arExp").href = `/api/export/receivables?${qs}`;
+    if (state.arTab === "harmony") return arapHarmony($("#arBody"), "ar", scopeFor(), state.arAsOf);
     const d = await api(`/api/receivables?${qs}`);
     $("#scopeBadge").textContent = d.scope;
     const consol = scopeFor() === "all";
@@ -4890,6 +5532,11 @@ async function pageReceivables(el) {
   };
   $("#arCompany").onchange = load;
   $("#arAsOf").onchange = load;
+  $$("#arTabs .seg").forEach(b => b.onclick = () => {
+    state.arTab = b.dataset.t;
+    $$("#arTabs .seg").forEach(x => x.classList.toggle("active", x === b));
+    load();
+  });
   if ($("#arNew")) $("#arNew").onclick = () => receivableEditor(null, load);
   await load();
 }
@@ -4932,6 +5579,87 @@ function receivableEditor(r, reload) {
   };
 }
 
+// (v1.13) Harmonization: the AR / AP module against the journal's control
+// account (1200 / 2100 or the one chosen), per company.
+const ARH_ST = { harmonized: ["posted", "Harmonized"], ledger_ahead: ["bad", "Journal ahead of the module"],
+  not_journaled: ["draft", "Paid in the module, not in the journal"], billed_diff: ["draft", "Billed amount differs"],
+  unlinked: ["inactive", "Not linked yet"] };
+async function arapHarmony(box, kind, scope, asOf) {
+  const isAr = kind === "ar", again = () => arapHarmony(box, kind, scope, asOf);
+  let d;
+  try { d = await api(`/api/arap/harmony?kind=${kind}&company_id=${scope}&as_of=${asOf}`); }
+  catch (e) { box.innerHTML = `<div class="card"><p class="neg">${esc(e.message)}</p></div>`; return; }
+  $("#scopeBadge").textContent = d.scope;
+  const DOC = isAr ? t("invoice") : t("bill");
+  const block = b => `<div class="card mt arh">
+    <div class="page-head"><h3 style="margin:0">${esc(b.company_code)} <span class="muted" style="font-weight:500">${esc(b.company_name)}</span></h3>
+      <div class="page-actions"><span class="muted">${isAr ? t("Receivable account") : t("Payable account")}</span>
+        ${b.account ? `<b>${esc(b.account.code)} ${esc(b.account.name)}</b> <span class="pill ${b.chosen ? "completed" : "inactive"}">${b.chosen ? t("chosen") : t("standard")}</span>`
+          : `<span class="neg">${t("none - choose one")}</span>`}
+        ${canWrite() ? `<button class="btn btn-sm" data-acc="${b.company_id}">${t("Change")}</button>` : ""}</div></div>
+    <div class="arh-k">
+      <span><small>${t("Journal balance")}${b.account ? " · " + esc(b.account.code) : ""}</small><b>${b.ledger_balance == null ? "—" : fmtShortRp(b.ledger_balance)}</b></span>
+      <span><small>${isAr ? t("Receivables module · outstanding") : t("Payables module · outstanding")}</small><b>${fmtShortRp(b.module_outstanding)}</b></span>
+      <span class="${b.difference != null && Math.abs(b.difference) >= 1 ? "bad" : "ok"}"><small>${t("Difference")}</small><b>${b.difference == null ? "—" : fmtShortRp(b.difference)}</b></span>
+      <span><small>${t("Journal lines naming no")} ${DOC}</small><b>${b.unlinked.length}</b></span></div>
+    <div class="arh-pills">${Object.entries(ARH_ST).map(([k, [c, l]]) => b.counts[k] ? `<span class="pill ${c}">${t(l)} · ${b.counts[k]}</span>` : "").join("")}</div>
+    <div style="overflow-x:auto"><table class="tbl arh-tbl"><thead><tr><th>${isAr ? t("Client") : t("Vendor")}</th><th>${isAr ? t("Invoice") : t("Bill")}</th><th>${t("Due Date")}</th>
+      <th class="num">${t("Total to repay")}</th><th class="num">${t("Paid · module")}</th><th class="num">${t("Settled · journal")}</th><th class="num">${t("Billed · journal")}</th><th>${t("Status")}</th><th></th></tr></thead>
+      <tbody>${b.rows.map(r => `<tr class="arh-${r.status}"><td><b>${esc(r.party || "—")}</b></td><td>${esc(r.no || "#" + r.id)}</td><td class="muted">${esc(fmtDate(r.due_date))}</td>
+        <td class="num">${fmt(r.total)}</td><td class="num">${fmt(r.paid)}</td>
+        <td class="num ${r.status === "ledger_ahead" || r.status === "not_journaled" ? "neg" : ""}">${r.ledger_lines ? fmt(r.ledger_settled) : '<span class="muted">—</span>'}</td>
+        <td class="num muted">${r.ledger_lines ? fmt(r.ledger_billed) : "—"}</td>
+        <td><span class="pill ${ARH_ST[r.status][0]}">${t(ARH_ST[r.status][1])}</span></td>
+        <td>${canWrite() && r.ledger_lines && (r.status === "ledger_ahead" || r.status === "not_journaled")
+          ? `<button class="btn btn-sm" data-hz="${r.id}" title="${t("Set Paid to what the journal settled")}">${t("Harmonize")}</button>` : ""}</td></tr>`).join("")
+        || `<tr><td colspan="9" class="empty">${isAr ? t("No invoices.") : t("No bills.")}</td></tr>`}</tbody></table></div>
+    ${b.unlinked.length ? `<h4 class="arh-h">${t("Journal lines on the account that name no")} ${DOC} <span class="muted">· ${t("net")} ${fmtShortRp(b.unlinked_total)}</span></h4>
+      <div class="arh-unl"><table class="tbl"><thead><tr><th>${t("Date")}</th><th>${t("Entry")}</th><th>${t("Description")}</th><th class="num">${isAr ? t("Debit") : t("Credit")}</th><th class="num">${isAr ? t("Credit") : t("Debit")}</th><th>${isAr ? t("Invoice") : t("Bill")}</th></tr></thead>
+        <tbody>${b.unlinked.map(u => `<tr><td>${esc(fmtDate(u.date))}</td><td style="font-size:12px">${esc(u.entry_no)}</td><td>${esc(u.description || "")}</td>
+          <td class="num">${u.billed ? fmt(u.billed) : ""}</td><td class="num">${u.settled ? fmt(u.settled) : ""}</td>
+          <td>${canWrite() ? `<select data-link="${u.line_id}"><option value="">— ${isAr ? t("which invoice?") : t("which bill?")} —</option>${b.rows.map(r =>
+            `<option value="${r.id}">${esc(r.no || "#" + r.id)} · ${esc(r.party || "")} · ${fmtShort(r.total)}</option>`).join("")}</select>` : '<span class="muted">—</span>'}</td></tr>`).join("")}</tbody></table></div>` : ""}
+  </div>`;
+  box.innerHTML = `<div class="card arh-intro"><p style="margin:0">${isAr
+      ? t("Every receivable is journaled on ONE account per company. In Account Parsing, booking a bank line to that account asks which invoice it pays; that link is what is checked here: Paid in the Receivables module against what the journal settled, and the account's balance against the module's outstanding.")
+      : t("Every payable is journaled on ONE account per company. In Account Parsing, booking a bank line to that account asks which bill it pays; that link is what is checked here: Paid in the Payables module against what the journal settled, and the account's balance against the module's outstanding.")}</p></div>`
+    + (d.companies.length ? d.companies.map(block).join("") : `<div class="card mt"><div class="empty">${t("Nothing to compare in this scope.")}</div></div>`);
+  $$("[data-acc]", box).forEach(b => b.onclick = async () => {
+    const cid = b.dataset.acc;
+    let o;
+    try { o = await api(`/api/arap/accounts?company_id=${cid}`); } catch (e) { toast(e.message, true); return; }
+    const cur = o[kind];
+    const root = openModal(`<p class="muted" style="margin-top:0">${isAr
+        ? t("The one account every receivable is journaled on. Bank lines booked to it ask for their invoice.")
+        : t("The one account every payable is journaled on. Bank lines booked to it ask for their bill.")}</p>
+      <label>${isAr ? t("Receivable account") : t("Payable account")} <select id="arhAcc">
+        <option value="">${t("Standard")} (${isAr ? "1200" : "2100"})</option>
+        ${cur.candidates.map(c => `<option value="${c.id}" ${cur.chosen && cur.account && cur.account.id === c.id ? "selected" : ""}>${esc(c.code)} ${esc(c.name)}</option>`).join("")}</select></label>
+      <div class="form-actions"><button class="btn btn-primary" id="arhSave">${t("Save")}</button></div>`,
+      { title: isAr ? t("Receivable account") : t("Payable account"), small: true });
+    $("#arhSave", root).onclick = async () => {
+      try { await api("/api/arap/accounts", { method: "PUT", json: { company_id: parseInt(cid, 10), kind, account_id: parseInt($("#arhAcc", root).value, 10) || null } });
+        toast(t("Saved")); closeModal(); again(); }
+      catch (e) { toast(e.message, true); }
+    };
+  });
+  $$("[data-hz]", box).forEach(b => b.onclick = async () => {
+    if (!confirm(t("Set Paid in the module to what the journal settled for this one?"))) return;
+    try { const r = await api("/api/arap/harmonize", { json: { kind, id: parseInt(b.dataset.hz, 10) } });
+      toast(`${t("Harmonized")} · ${t("paid")} ${fmt(r.paid)}`); again(); }
+    catch (e) { toast(e.message, true); }
+  });
+  $$("[data-link]", box).forEach(s => s.onchange = async () => {
+    if (!s.value) return;
+    try { await api("/api/arap/link", { method: "PUT", json: { line_id: parseInt(s.dataset.link, 10), kind, item_id: parseInt(s.value, 10) } });
+      toast(t("Linked")); again(); }
+    catch (e) { toast(e.message, true); s.value = ""; }
+  });
+}
+// keeps a journal line's invoice / bill when the line is edited on the same account
+const jeArapKeep = tr => tr.dataset.acc0 && $(".je-acc", tr).value === tr.dataset.acc0
+  ? { receivable_id: parseInt(tr.dataset.rv, 10) || null, payable_id: parseInt(tr.dataset.pv, 10) || null } : {};
+
 /* ------------------------------------------------------------------ payables (AP aging / Hutang) */
 async function pagePayables(el) {
   const today = new Date().toISOString().slice(0, 10);
@@ -4940,6 +5668,8 @@ async function pagePayables(el) {
   el.innerHTML = `
     <div class="page-head"><h2>${t("Payables")} — ${t("AP Aging (Hutang)")}</h2>
       <div class="page-actions">
+        <div class="seg-group" id="apTabs"><button class="seg ${state.apTab !== "harmony" ? "active" : ""}" data-t="aging">${t("Aging")}</button>
+          <button class="seg ${state.apTab === "harmony" ? "active" : ""}" data-t="harmony">${t("Harmonization")}</button></div>
         <label class="muted">${t("Company")} <select id="apCompany">${companyOptions(cid, { includeAll: true })}</select></label>
         <label class="muted">${t("As of")} <input type="date" id="apAsOf" value="${state.apAsOf}"></label>
         <a class="btn btn-sm" id="apExp">&#x2913; ${t("Export Excel")}</a>
@@ -4951,6 +5681,7 @@ async function pagePayables(el) {
     state.apAsOf = $("#apAsOf").value || today;
     const qs = `company_id=${scopeFor()}&as_of=${state.apAsOf}`;
     $("#apExp").href = `/api/export/payables?${qs}`;
+    if (state.apTab === "harmony") return arapHarmony($("#apBody"), "ap", scopeFor(), state.apAsOf);
     const d = await api(`/api/payables?${qs}`);
     $("#scopeBadge").textContent = d.scope;
     const consol = scopeFor() === "all";
@@ -5014,6 +5745,11 @@ async function pagePayables(el) {
   };
   $("#apCompany").onchange = load;
   $("#apAsOf").onchange = load;
+  $$("#apTabs .seg").forEach(b => b.onclick = () => {
+    state.apTab = b.dataset.t;
+    $$("#apTabs .seg").forEach(x => x.classList.toggle("active", x === b));
+    load();
+  });
   if ($("#apNew")) $("#apNew").onclick = () => payableEditor(null, load);
   await load();
 }
@@ -5076,9 +5812,9 @@ async function pageInvestments(el) {
     <div class="grid kpis">
       <div class="kpi"><div class="kpi-label">Initiatives</div><div class="kpi-value">${rows.length}</div>
         <div class="kpi-sub">${rows.filter(r => r.status === "active").length} active</div></div>
-      <div class="kpi"><div class="kpi-label">Committed</div><div class="kpi-value">${fmtShort(committed)}</div></div>
+      <div class="kpi"><div class="kpi-label">${t("Budget")}</div><div class="kpi-value">${fmtShort(committed)}</div></div>
       <div class="kpi"><div class="kpi-label">Invested To Date</div><div class="kpi-value">${fmtShort(invested)}</div>
-        <div class="kpi-sub">${committed ? Math.round(100 * invested / committed) + "% of commitment" : ""}</div></div>
+        <div class="kpi-sub">${committed ? Math.round(100 * invested / committed) + "% " + t("of budget") : ""}</div></div>
       <div class="kpi"><div class="kpi-label">Benefits Realized</div><div class="kpi-value">${fmtShort(benefit)}</div></div>
       <div class="kpi ${benefit - invested >= 0 ? "green" : "red"}"><div class="kpi-label">Net / ROI</div>
         <div class="kpi-value">${fmtShort(benefit - invested)}</div>
@@ -5087,7 +5823,7 @@ async function pageInvestments(el) {
     ${view === "pics" && rows.length ? `<div id="invChooser"></div>` : ""}
     <div class="card" ${view === "pics" && rows.length ? "hidden" : ""}><h3>Long-horizon initiatives <span class="muted">(scholarships, partnerships, R&D — investments that mature into projects)</span></h3>
       <table class="tbl"><thead><tr><th style="width:34px" title="${t("HOT investments are pinned on the CEO Dashboard")}">&#9733;</th><th style="width:52px"></th><th>Initiative</th><th>Category</th><th>Company</th><th>Linked project</th>
-        <th class="num">Committed</th><th class="num">Invested</th><th>Progress</th>
+        <th class="num">${t("Budget")}</th><th class="num">Invested</th><th>Progress</th>
         <th class="num">Benefits</th><th class="num">Payback</th><th>Status</th><th style="min-width:170px"></th></tr></thead>
       <tbody>${rows.map(r => {
         const prog = r.committed_amount ? Math.min(100, Math.round(100 * r.invested / r.committed_amount)) : 0;
@@ -5191,7 +5927,7 @@ async function investmentEditor(inv, reload) {
         `<option ${inv && inv.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></label>
       <label>Start date <input type="date" id="ivStart" value="${esc(inv ? inv.start_date || "" : "")}"></label>
       <label>Horizon (years) <input type="number" id="ivHorizon" min="1" max="30" value="${inv ? inv.horizon_years : 3}"></label>
-      <label>Committed amount (IDR) <input type="number" id="ivCommitted" step="any" value="${inv ? inv.committed_amount : ""}"></label>
+      <label>${t("Budget")} (IDR) <input type="number" id="ivCommitted" step="any" value="${inv ? inv.committed_amount : ""}"></label>
       <label class="full">Linked project <select id="ivProject"><option value="">— none —</option>
         ${projects.map(p => `<option value="${p.id}" ${inv && inv.linked_project_id === p.id ? "selected" : ""}>${esc(p.company_code)} / ${esc(p.code)} ${esc(p.name)}</option>`).join("")}</select></label>
       <label class="full">Description <textarea id="ivDesc" rows="3">${esc(inv ? inv.description : "")}</textarea></label>
@@ -5252,7 +5988,7 @@ function investmentEntryModal(iid, reload) {
 
 async function investmentDetail(iid, reload) {
   const [inv, comments, thr] = await Promise.all([
-    api("/api/investments/" + iid),
+    api("/api/investments/" + iid + "?year=" + state.year),
     api("/api/investments/" + iid + "/comments").catch(() => []),
     api("/api/settings/thresholds").catch(() => ({ thresholds: {} })),
   ]);
@@ -5262,61 +5998,34 @@ async function investmentDetail(iid, reload) {
     : payback >= 100
       ? `<b class="pos">Paid back</b> — benefits cover ${payback}% of invested capital.`
       : `Benefits cover <b>${payback}%</b> of invested capital — payback pending over the ${inv.horizon_years}-year horizon.`;
-  // Contribution margin = (PIC/salesperson cost + other investment cost) / total sales-or-benefit
-  const pic = inv.cm_pic_cost || 0, other = inv.cm_other_cost || 0, base = inv.cm_total_benefit || 0;
-  const cm = base ? (pic + other) / base : null;
-  const cmt = (thr.thresholds || {}).cm_ratio || { healthy: 0.4, watch: 0.6, dir: "low" };
-  const cmStatus = cm == null ? "n/a"
-    : cm <= cmt.healthy ? "healthy" : cm <= cmt.watch ? "watch" : "danger";
-  const cmVerdict = { healthy: ["green", "Healthy", "cost is well within the threshold — an efficient investment."],
-    watch: ["", "Watch", "approaching the cost ceiling — monitor the spend vs benefit."],
-    danger: ["red", "Over threshold", "cost per unit of benefit exceeds the limit — review this investment."],
-    "n/a": ["", "—", "enter the total sales / benefit to compute the contribution margin."] }[cmStatus];
+  const BH = inv.budget_harmony || { by_year: [], checks: [] };
+  const nLed = (inv.ledger_lines || []).length;
   openModal(`
+    <div class="seg-group iv-tabs"><button class="seg active" data-ivt="ov">${t("Overview")}</button>
+      <button class="seg" data-ivt="led">${t("Ledger details")} <span class="muted">${nLed}</span></button></div>
+    <div id="ivOv">
     <div class="muted">${INV_CATEGORIES[inv.category] || inv.category} · ${esc(inv.company_code)} ·
       started ${esc(inv.start_date ? fmtDate(inv.start_date) : "?")} · horizon ${inv.horizon_years} years
       ${inv.project_code ? "· linked to " + esc(inv.project_code) : ""}</div>
     <p>${esc(inv.description)}</p>
     <div class="grid kpis">
-      <div class="kpi"><div class="kpi-label">Committed</div><div class="kpi-value">${fmtShort(inv.committed_amount)}</div></div>
+      <div class="kpi"><div class="kpi-label">${t("Budget")}</div><div class="kpi-value">${fmtShort(inv.committed_amount)}</div></div>
       <div class="kpi"><div class="kpi-label">Invested</div><div class="kpi-value">${fmtShort(inv.invested)}</div>
         ${inv.invested_ledger ? `<div class="kpi-sub">${t("entries")} ${fmtShort(inv.invested_entered)} · ${t("ledger")} ${fmtShort(inv.invested_ledger)}</div>` : ""}</div>
       <div class="kpi"><div class="kpi-label">Benefits</div><div class="kpi-value">${fmtShort(inv.benefit)}</div></div>
       <div class="kpi ${inv.benefit - inv.invested >= 0 ? "green" : "red"}"><div class="kpi-label">Net</div>
         <div class="kpi-value">${fmtShort(inv.benefit - inv.invested)}</div></div>
     </div>
-    ${chartBars(["Invested", "Benefits"], [
-      { name: "Amount", color: C_REV, values: [inv.invested, inv.benefit] },
-    ], { height: 170 })}
+    <div class="iv-bh"><div class="iv-bh-h"><b>${t("Budget")}</b> ${fmtRp(BH.budget || 0)} · ${t("left")} <b class="${(BH.left || 0) < 0 ? "neg" : ""}">${fmtShortRp(BH.left || 0)}</b>
+        <span class="muted">· ${t("the same budget the RKAP plans")} ${BH.rkap_year || ""} ${t("from")}</span></div>
+      <div class="iv-bh-years">${BH.by_year.map(r => `<span class="${r.year === BH.rkap_year ? "rk" : ""}"><small>${r.year}${r.year === BH.rkap_year ? " · RKAP" : ""}</small><b>${fmtShortRp(r.amount)}</b></span>`).join("")
+        || `<span class="muted">${t("Nothing scheduled yet")}</span>`}</div>
+      ${BH.checks.length ? BH.checks.map(c => `<div class="warn ${c.level}"><span class="warn-ic">${c.level === "danger" ? "⚠" : "›"}</span><span>${esc(c.text)}</span></div>`).join("")
+        : `<div class="iv-bh-ok">&#10003; ${t("Budget, schedule and the RKAP agree")}</div>`}</div>
+    <h3 style="margin:14px 0 4px">${t("Invested per month")} ${inv.waterfall ? inv.waterfall.year : ""} <span class="muted" style="font-weight:500;font-size:13px">· ${t("waterfall up to the budget allocated")}</span></h3>
+    ${inv.waterfall ? chartInvWaterfall(inv.waterfall) : ""}
     <p class="mt">${analysis}</p>
     ${invProgressCard(inv)}
-    ${(inv.ledger_lines || []).length ? `<h3 style="margin-top:16px">${t("Charged in the ledger")} <span class="muted" style="font-weight:500;font-size:13px">· ${t("journal lines tagged to this investment (Account Parsing or a journal)")}</span></h3>
-      <div class="pf-scroll" style="max-height:34vh"><table class="tbl"><thead><tr><th>${t("Date")}</th><th>${t("Entry")}</th><th>Co.</th>
-        <th>${t("Account")}</th><th>${t("Description")}</th><th class="num">${t("Debit")}</th><th class="num">${t("Credit")}</th></tr></thead>
-        <tbody>${inv.ledger_lines.map(l => `<tr><td>${fmtDate(l.date)}</td><td style="font-size:12px">${esc(l.entry_no)}</td>
-          <td>${esc(l.company_code)}</td><td>${esc(l.account_code)} <span class="muted">${esc(l.account_name)}</span></td>
-          <td>${esc(l.description)}</td><td class="num">${l.debit ? fmt(l.debit) : ""}</td><td class="num">${l.credit ? fmt(l.credit) : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}
-
-    <div class="card" style="margin-top:14px;background:var(--panel)">
-      <div class="page-head"><h3 style="margin:0">${t("Contribution Margin")}</h3>
-        ${canWrite() ? `<button class="btn btn-sm btn-primary" id="cmSave">Save</button>` : ""}</div>
-      <p class="muted" style="margin-top:-6px">(PIC / salesperson cost + other investment cost) ÷ total sales or benefit.
-        Lower is better — a smaller cost per unit of benefit.</p>
-      <div class="form-grid">
-        <label>PIC / salesperson cost (Rp) <input id="cmPic" inputmode="numeric" ${canWrite() ? "" : "disabled"} value="${pic ? fmt(pic) : ""}"></label>
-        <label>Other investment cost (Rp) <input id="cmOther" inputmode="numeric" ${canWrite() ? "" : "disabled"} value="${other ? fmt(other) : ""}"></label>
-        <label>Total sales / benefit (Rp) <input id="cmBase" inputmode="numeric" ${canWrite() ? "" : "disabled"} value="${base ? fmt(base) : ""}"></label>
-      </div>
-      <div class="grid kpis" style="margin-top:10px">
-        <div class="kpi ${cmVerdict[0]}"><div class="kpi-label">${t("Contribution Margin")}</div>
-          <div class="kpi-value">${cm == null ? "—" : fmtPct(cm)}</div>
-          <div class="kpi-sub">${cm == null ? "" : "cost / benefit"}</div></div>
-        <div class="kpi"><div class="kpi-label">Total cost</div><div class="kpi-value">${fmtShortRp(pic + other)}</div></div>
-        <div class="kpi"><div class="kpi-label">Threshold</div><div class="kpi-value">${fmtPct(cmt.healthy)}<span class="muted" style="font-size:12px"> / ${fmtPct(cmt.watch)}</span></div>
-          <div class="kpi-sub">healthy / watch · Settings → Thresholds</div></div>
-      </div>
-      <p class="mt"><span class="pill ${HEALTH_PILL[cmStatus] || "inactive"}">${cmVerdict[1]}</span> ${cmVerdict[2]}</p>
-    </div>
 
     <div id="ivCommit"></div>
     <h3 style="margin-top:16px">${t("Entries")}</h3>
@@ -5337,17 +6046,27 @@ async function investmentDetail(iid, reload) {
     <div class="filters" style="margin-top:8px">
       <input id="cmNewComment" placeholder="${t("Add a comment for the team…")}" style="flex:1;min-width:200px">
       <button class="btn btn-primary" id="cmPostComment">${t("Post")}</button>
+    </div></div>
+    <div id="ivLed" hidden>
+      <div class="page-head"><h3 style="margin:0">${t("Charged in the ledger")} <span class="muted" style="font-weight:500;font-size:13px">· ${t("journal lines tagged to this investment (Account Parsing or a journal)")}</span></h3>
+        <div class="page-actions"><a class="btn btn-sm" href="/api/investments/${iid}/ledger.xlsx">&#x2913; ${t("Download Excel")}</a></div></div>
+      ${nLed ? `<div class="pf-scroll" style="max-height:60vh"><table class="tbl"><thead><tr><th>${t("Date")}</th><th>${t("Entry")}</th><th>Co.</th>
+        <th>${t("Account")}</th><th>${t("Description")}</th><th class="num">${t("Debit")}</th><th class="num">${t("Credit")}</th></tr></thead>
+        <tbody>${inv.ledger_lines.map(l => `<tr><td>${fmtDate(l.date)}</td><td style="font-size:12px">${esc(l.entry_no)}</td>
+          <td>${esc(l.company_code)}</td><td>${esc(l.account_code)} <span class="muted">${esc(l.account_name)}</span></td>
+          <td>${esc(l.description)}</td><td class="num">${l.debit ? fmt(l.debit) : ""}</td><td class="num">${l.credit ? fmt(l.credit) : ""}</td></tr>`).join("")}
+          <tr class="total"><td colspan="5">${t("TOTAL")}</td><td class="num">${fmt(inv.ledger_lines.reduce((x, l) => x + (l.debit || 0), 0))}</td>
+          <td class="num">${fmt(inv.ledger_lines.reduce((x, l) => x + (l.credit || 0), 0))}</td></tr></tbody></table></div>`
+        : `<div class="empty">${t("No journal line is charged to this investment yet.")}</div>`}
     </div>`, { title: inv.name });
+  $$("#modalRoot .iv-tabs .seg").forEach(b => b.onclick = () => {
+    $$("#modalRoot .iv-tabs .seg").forEach(x => x.classList.toggle("active", x === b));
+    $("#ivOv").hidden = b.dataset.ivt !== "ov";
+    $("#ivLed").hidden = b.dataset.ivt !== "led";
+  });
   renderInvestmentCommitments(iid, () => investmentDetail(iid, reload));
   invWireMilestones(iid, () => investmentDetail(iid, reload));
   const numv = id => parseInt(($("#" + id).value || "0").replace(/[^\d-]/g, ""), 10) || 0;
-  if ($("#cmSave")) $("#cmSave").onclick = async () => {
-    try {
-      await api("/api/investments/" + iid + "/cm", { method: "PUT", json: {
-        cm_pic_cost: numv("cmPic"), cm_other_cost: numv("cmOther"), cm_total_benefit: numv("cmBase") } });
-      toast("Contribution margin saved"); investmentDetail(iid, reload);
-    } catch (e) { toast(e.message, true); }
-  };
   const postComment = async () => {
     const bodyv = $("#cmNewComment").value.trim();
     if (!bodyv) return;
@@ -5415,6 +6134,23 @@ function weekRanges(year, month) {
   }));
 }
 
+// (v1.13) the Budget Center is where the RKAP is planned: the year after the one
+// open (or the year itself, once it is the plan year) - with its harmonization
+async function bcRkapBanner(box) {
+  const now = new Date().getFullYear(), PY = state.year > now ? state.year : state.year + 1;
+  let H;
+  try { H = await api(`/api/rkap/harmony?${scopeQS()}&plan_year=${PY}`); } catch (_) { return; }
+  if (!document.body.contains(box)) return;
+  const off = H.rows.length - (H.counts.aligned || 0);
+  box.innerHTML = `<div class="card bc-rkap"><span>&#9873; <b>RKAP ${PY}</b> ${t("is planned here - its office costs are this Budget Center's")} ${PY} ${t("budget")}.</span>
+    ${off ? `<span class="pill draft">${off} ${t("not aligned with")} ${PY - 1}</span>` : `<span class="pill posted">&#10003; ${t("aligned with")} ${PY - 1}</span>`}
+    ${H.investments.length ? `<span class="pill bad">${H.investments.length} ${t("investment(s) over budget")}</span>` : ""}
+    <button class="btn btn-sm" id="bcRkGo">${t("Open RKAP harmonization")} &rarr;</button></div>`;
+  $("#bcRkGo").onclick = () => { state.year = PY - 1; localStorage.setItem("erp.year", String(PY - 1));
+    const ys = $("#yearSelect"); if (ys) ys.value = String(PY - 1);
+    state.rkJump = "harmony"; location.hash = "#/rkap"; };
+}
+
 async function pageBudgets(el) {
   const cid = state.companyId === "all" ? firstCompanyId() : parseInt(state.companyId, 10);
   if (!state.bcView) state.bcView = "weeks";
@@ -5430,6 +6166,7 @@ async function pageBudgets(el) {
         ${canWrite() ? `<button class="btn btn-primary" id="bSave">${t("Save Budget")}</button>` : ""}
       </div></div>
 
+    <div id="bcRkap"></div>
     <div class="tabs" id="bModes">
       <button data-m="company" class="${state.bcScope === "company" ? "active" : ""}">${t("Company level")}</button>
       <button data-m="project" class="${state.bcScope === "project" ? "active" : ""}">${t("Per project")}</button>
@@ -5680,6 +6417,7 @@ async function pageBudgets(el) {
   }
 
   $("#bCompany").onchange = () => { projectId = null; load(); };
+  bcRkapBanner($("#bcRkap"));
   $$("#bModes button").forEach(b => b.onclick = () => {
     state.bcScope = b.dataset.m;
     $$("#bModes button").forEach(x => x.classList.toggle("active", x === b));
@@ -6523,7 +7261,7 @@ async function renderInvestmentCommitments(iid, reload) {
     <h3 style="margin-top:16px">${t("Commitment schedule")}
       <span class="muted" style="font-weight:500;font-size:12.5px">· ${t("when the committed money actually leaves")}</span></h3>
     <div class="grid kpis">
-      <div class="kpi"><div class="kpi-label">${t("Committed")}</div><div class="kpi-value" style="font-size:16px">${fmtRp(d.committed_amount)}</div></div>
+      <div class="kpi"><div class="kpi-label">${t("Budget")}</div><div class="kpi-value" style="font-size:16px">${fmtRp(d.committed_amount)}</div></div>
       <div class="kpi"><div class="kpi-label">${t("Scheduled")}</div><div class="kpi-value" style="font-size:16px">${fmtRp(d.scheduled)}</div></div>
       <div class="kpi"><div class="kpi-label">${t("Already paid out")}</div><div class="kpi-value" style="font-size:16px">${fmtRp(d.already_out)}</div></div>
       <div class="kpi ${d.unscheduled ? "amber" : "green"}"><div class="kpi-label">${t("Unscheduled")}</div>
@@ -8635,14 +9373,16 @@ const rkCol = i => RK_PAL[i % RK_PAL.length];
 // opened from the menu it starts on the opening picture; inside it (keep) it stays on its tab
 async function pageRkap(el, keep) {
   const PY = state.year + 1;
-  if (keep !== true || !state.rkTab) state.rkTab = "open";
+  if (state.rkJump) { state.rkTab = state.rkJump; state.rkJump = null; }
+  else if (keep !== true || !state.rkTab) state.rkTab = "open";
   const tab = state.rkTab;
   el.innerHTML = `
     <div class="page-head" ${tab === "open" ? 'style="display:none"' : ""}><h2>RKAP ${PY}</h2>
       <div class="page-actions"><div class="seg-group" id="rkTabs">
         <button class="seg" data-t="open" title="${t("Opening")}">&#8962;</button>
         <button class="seg ${tab === "rkap" ? "active" : ""}" data-t="rkap">RKAP</button>
-        <button class="seg ${tab === "input" ? "active" : ""}" data-t="input">${t("Input")}</button></div></div></div>
+        <button class="seg ${tab === "input" ? "active" : ""}" data-t="input">${t("Input")}</button>
+        <button class="seg ${tab === "harmony" ? "active" : ""}" data-t="harmony">${t("Harmonization")}</button></div></div></div>
     <div id="rkBody"><div class="card"><div class="empty">Loading…</div></div></div>`;
   const reload = () => pageRkap(el, true);
   const go = v => { state.rkTab = v; reload(); };
@@ -8650,10 +9390,51 @@ async function pageRkap(el, keep) {
   const body = $("#rkBody");
   if (tab === "open") return rkOpening(body, PY, go);
   if (tab === "input") return rkInput(body, PY, reload);
+  if (tab === "harmony") return rkHarmony(body, PY);
   let R;
   try { R = await api(`/api/rkap?${scopeQS()}`); } catch (e) { body.innerHTML = `<div class="card"><p class="neg">${esc(e.message)}</p></div>`; return; }
   $("#scopeBadge").textContent = R.scope;
   rkOverview(body, R, reload);
+}
+
+// (v1.13) Harmonization: the Budget Center's N+1 plan (what the RKAP reads)
+// against year N's budget and actual - what is not aligned
+const RKH_ST = { dropped: ["bad", "Dropped in the RKAP"], new: ["completed", "New in the RKAP"], below_run: ["draft", "Below this year's pace"],
+  above: ["draft", "Well above this year"], aligned: ["posted", "Aligned"] };
+async function rkHarmony(body, PY) {
+  let H;
+  try { H = await api(`/api/rkap/harmony?${scopeQS()}&plan_year=${PY}`); }
+  catch (e) { body.innerHTML = `<div class="card"><p class="neg">${esc(e.message)}</p></div>`; return; }
+  $("#scopeBadge").textContent = H.scope;
+  const rows = state.rkhAll ? H.rows : H.rows.filter(r => r.status !== "aligned");
+  const off = H.rows.length - (H.counts.aligned || 0);
+  body.innerHTML = `<div class="card"><div class="lv-head"><h3 style="margin:0">${t("Harmonization")} · RKAP ${PY} ${t("against")} ${H.year}</h3>
+      <span class="muted">${t("Budget Center")} ${PY} ${t("vs")} ${H.year} ${t("budget and actual")} · ${H.months} ${t("month(s) booked in")} ${H.year}, ${t("full-year pace")}</span></div>
+    <div class="arh-k">${Object.entries(RKH_ST).map(([k, [c, l]]) => `<span class="rkh-${c}"><small>${t(l)}</small><b>${H.counts[k] || 0}</b></span>`).join("")}</div>
+    <div class="filters" style="margin:10px 0"><label class="seg-check"><input type="checkbox" id="rkhAll" ${state.rkhAll ? "checked" : ""}> ${t("Show aligned accounts too")}</label>
+      <span class="muted">${off ? `${off} ${t("account(s) to look at")}` : `&#10003; ${t("Everything is aligned with")} ${H.year}`}</span>
+      <button class="btn btn-sm" id="rkhBc" style="margin-left:auto">${t("Open")} ${PY} ${t("in the Budget Center")} &rarr;</button></div>
+    <div class="rk-scroll"><table class="tbl"><thead><tr><th>Co.</th><th>${t("Account")}</th><th class="num">${t("Budget")} ${H.year}</th><th class="num">${t("Actual")} ${H.year}</th>
+      <th class="num">${t("Pace")} ${H.year}</th><th class="num">RKAP ${PY}</th><th class="num">${t("vs budget")} ${H.year}</th><th>${t("Status")}</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td>${esc(r.company_code)}</td><td><b>${esc(r.code)}</b> ${esc(r.name)}${r.type === "revenue" ? ` <span class="pill completed">${t("revenue")}</span>` : ""}</td>
+        <td class="num">${fmt(r.budget_n)}</td><td class="num">${fmt(r.actual_n)}</td><td class="num muted">${fmt(r.run_rate)}</td><td class="num"><b>${fmt(r.plan)}</b></td>
+        <td class="num ${r.vs_budget < 0 ? "neg" : ""}">${fmt(r.vs_budget)}</td><td><span class="pill ${RKH_ST[r.status][0]}">${t(RKH_ST[r.status][1])}</span></td></tr>`).join("")
+        || `<tr><td colspan="8" class="empty">${t("Nothing to show.")}</td></tr>`}</tbody></table></div>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">${t("Dropped = budgeted or spent this year, nothing in the RKAP. New = only in the RKAP. Below this year's pace = the plan is more than 20% under what this year is running at. Well above = more than 25% over this year's budget and pace.")}</p></div>
+    ${H.investments.length ? `<div class="card mt"><h3>${t("Investments whose RKAP plan does not fit the budget")}</h3>
+      <table class="tbl"><thead><tr><th>${t("Investment")}</th><th class="num">${t("Budget")}</th><th class="num">${t("Spent so far")}</th><th class="num">${t("Left")}</th><th class="num">RKAP ${PY}</th><th></th></tr></thead>
+      <tbody>${H.investments.map(i => `<tr><td><b>${esc(i.name)}</b> <span class="muted">${esc(i.company_code)}</span></td><td class="num">${fmt(i.budget)}</td><td class="num">${fmt(i.spent)}</td>
+        <td class="num ${i.budget_left < 0 ? "neg" : ""}">${fmt(i.budget_left)}</td><td class="num"><b>${fmt(i.total)}</b></td>
+        <td><span class="pill ${i.harmony === "over" ? "bad" : "draft"}">${i.harmony === "over" ? t("over budget") : t("no budget")}</span></td></tr>`).join("")}</tbody></table></div>` : ""}`;
+  $("#rkhAll").onchange = e => { state.rkhAll = e.target.checked; rkHarmony(body, PY); };
+  $("#rkhBc").onclick = () => {
+    state.year = PY;
+    localStorage.setItem("erp.year", String(PY));
+    const ys = $("#yearSelect");
+    if (ys && ![...ys.options].some(o => o.value === String(PY))) ys.add(new Option(PY, PY));
+    if (ys) ys.value = String(PY);
+    location.hash = "#/budgets";
+  };
 }
 
 // the opening: a picture (editable in the settings) with the two ways in
@@ -8670,23 +9451,25 @@ function rkOpening(body, PY, go) {
   $("#rkInp").onclick = () => go("input");
 }
 
-// The RKAP picture standard: at least 2K (2560 x 1440). Kept at full size; only a
-// picture bigger than 4K is brought down to 3840 wide (never below the minimum).
+// The RKAP picture standard (v1.13): a JPEG or PNG, 16:9, at least 480p (854 x 480).
+// Kept at full size; only a picture wider than 4K is brought down to 3840 wide.
 async function rkPicBlob(file, min) {
   const url = URL.createObjectURL(file);
   try {
     const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error(t("That file is not a picture the browser can read"))); i.src = url; });
     const w = img.naturalWidth, h = img.naturalHeight;
-    if (w < min[0] || h < min[1]) throw new Error(`${t("The RKAP picture must be at least")} ${min[0]} × ${min[1]} (2K) — ${t("this one is")} ${w} × ${h}`);
-    const k = Math.max(Math.min(1, 3840 / w), min[0] / w, min[1] / h);
-    if (k >= 1 && file.size <= 10 * 1024 * 1024 && /^image\/(png|jpeg|webp|gif)$/.test(file.type)) return file;   // sent as it is
+    if (!/^image\/(png|jpeg)$/.test(file.type)) throw new Error(t("The RKAP picture must be a JPEG or PNG file"));
+    if (w < min[0] || h < min[1]) throw new Error(`${t("The RKAP picture must be at least")} ${min[0]} × ${min[1]} (480p) — ${t("this one is")} ${w} × ${h}`);
+    if (Math.abs(w / h - 16 / 9) > 0.02 * 16 / 9) throw new Error(`${t("The RKAP picture must be 16:9 (e.g. 1280 × 720, 1920 × 1080)")} — ${t("this one is")} ${w} × ${h}`);
+    if (w <= 3840 && file.size <= 10 * 1024 * 1024) return file;   // sent as it is
+    const k = Math.min(1, Math.max(3840 / w, min[0] / w));
     const c = document.createElement("canvas");
-    c.width = Math.round(w * Math.min(1, k)); c.height = Math.round(h * Math.min(1, k));
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
     const g = c.getContext("2d");
     g.imageSmoothingQuality = "high";
     g.drawImage(img, 0, 0, c.width, c.height);
-    let blob = await new Promise(r => c.toBlob(r, "image/webp", 0.92));
-    if (!blob || blob.type !== "image/webp" || blob.size > 10 * 1024 * 1024) blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.9));
+    let blob = await new Promise(r => c.toBlob(r, file.type === "image/png" ? "image/png" : "image/jpeg", 0.92));
+    if (!blob || blob.size > 10 * 1024 * 1024) blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.85));
     return blob;
   } finally { URL.revokeObjectURL(url); }
 }
@@ -8697,12 +9480,12 @@ async function rkPictureModal(done) {
   try { o = await api("/api/rkap/picture/options"); } catch (e) { toast(e.message, true); return; }
   const root = openModal(`
     <p class="muted" style="margin-top:0">${t("The picture shown when RKAP opens. Upload one of your own, or pick a painted scene.")}</p>
-    <div class="warn watch" style="margin-bottom:10px"><span class="warn-ic">›</span><span>${t("Standard: at least")} <b>${o.min[0]} × ${o.min[1]}</b> (2K, 16:9) · ${t("up to")} 10 MB ·
+    <div class="warn watch" style="margin-bottom:10px"><span class="warn-ic">›</span><span>${t("Standard: at least")} <b>${o.min[0]} × ${o.min[1]}</b> (480p) · <b>16:9</b> · JPEG / PNG · ${t("up to")} 10 MB ·
       ${t("the picture is kept at full resolution. The painted scenes are 1200 × 800 and look softer at this size.")}</span></div>
     <div class="rk-pic-cur"><img src="/api/rkap/picture?v=${encodeURIComponent(state.rkPicV || "0")}" alt="">
       <span>${o.uploaded ? `<b>${t("Your own picture")}</b>` : `<b>${t("Painted scene")}</b> · ${esc(o.art)}`}</span></div>
     <div class="form-actions" style="justify-content:flex-start;margin:10px 0">
-      <label class="btn">&#8679; ${t("Upload a picture")}<input type="file" id="rkPicFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label>
+      <label class="btn">&#8679; ${t("Upload a picture")}<input type="file" id="rkPicFile" accept="image/png,image/jpeg" hidden></label>
       <button class="btn btn-ghost" id="rkPicReset">${t("Back to the default")}</button></div>
     <b>${t("Painted scenes")}</b>
     <div class="rk-pic-grid">${o.arts.map(a => `<button class="rk-pic ${!o.uploaded && a === o.art ? "active" : ""}" data-a="${esc(a)}" title="${esc(a)}">
@@ -8776,7 +9559,8 @@ function rkOverview(body, R, reload) {
         ${a.months.map(v => `<td class="num">${v ? fmtShort(v) : ""}</td>`).join("")}<td class="num">${fmt(a.total)}</td></tr>`).join("")}</tbody>`;
   const invRow = i => `<tr><td><b>${esc(i.name)}</b><br><span class="muted">${esc(i.company_code)} · ${esc(t(INV_CATEGORIES[i.category] || i.category))}</span></td>
       <td>${i.project_code ? `&#8627; <b>${esc(i.project_code)}</b> ${esc(i.project_name || "")}` : `<span class="muted">${t("no linked project")}</span>`}</td>
-      <td class="num">${fmt(i.committed_amount)}</td><td class="num muted">${fmt(i.spent)}</td>
+      <td class="num">${fmt(i.committed_amount)}${i.harmony === "over" ? `<br><span class="pill bad" title="${t("The plan is more than the budget left")}">${t("over budget")}</span>`
+        : i.harmony === "no_budget" ? `<br><span class="pill draft">${t("no budget")}</span>` : ""}</td><td class="num muted">${fmt(i.spent)}</td>
       <td class="num"><b>${fmt(i.total)}</b></td>
       <td><span class="rk-spark">${(() => { const mx = Math.max(1, ...i.months); return i.months.map((v, k) => `<i title="${RK_MON[k]} ${fmtRp(v)}" style="height:${Math.round(100 * v / mx)}%"></i>`).join(""); })()}</span></td></tr>`;
   const divCard = (d, i) => {
@@ -8817,8 +9601,8 @@ function rkOverview(body, R, reload) {
         <tbody><tr class="total"><td>${t("Phase 1 total")}</td>${RK_MON.map((_, k) => `<td class="num">${fmtShort(R.offices.reduce((a, o) => a + o.months[k], 0))}</td>`).join("")}<td class="num">${fmt(C.phase1)}</td></tr></tbody></table></div>
       ${S.include_depreciation ? "" : `<p class="muted" style="font-size:12px;margin:6px 0 0">${t("Depreciation (65xx) is shown but not counted: it is not money that leaves.")}</p>`}</div>
     <div class="card mt"><div class="lv-head"><h3 style="margin:0">${t("Phase 2 · Investment program")} ${PY} — ${t("the chain in the Investment Center")}</h3>
-        <span class="muted">${t("investment → linked project → committed → spent so far → planned")} ${PY}</span></div>
-      <table class="tbl"><thead><tr><th>${t("Investment")}</th><th>${t("Linked project")}</th><th class="num">${t("Committed")}</th><th class="num">${t("Spent so far")}</th>
+        <span class="muted">${t("investment → linked project → budget → spent so far → planned")} ${PY}</span></div>
+      <table class="tbl"><thead><tr><th>${t("Investment")}</th><th>${t("Linked project")}</th><th class="num">${t("Budget")}</th><th class="num">${t("Spent so far")}</th>
         <th class="num">${t("Planned")} ${PY}</th><th>${t("By month")}</th></tr></thead>
         <tbody>${R.investments.map(invRow).join("") || `<tr><td colspan="6" class="empty">${t("No investment in the scope.")}</td></tr>`}
         <tr class="total"><td colspan="4">${t("Phase 2 total")}</td><td class="num">${fmt(C.phase2)}</td><td></td></tr></tbody></table></div>
@@ -9696,6 +10480,228 @@ async function moneyTrackerEditor(m, reload, preset) {
   };
 }
 
+/* ------------------------------------------------------------------ SAK EP Harmony (v1.13) */
+// The books as the SAK Entitas Privat set (IAI, effective 1 Jan 2025): the five
+// statements per entity with comparatives, the account -> SAK EP line mapping,
+// the notes' facts, and the harmonization checklist with a progression score.
+const SK_ST = { ok: ["posted", "OK"], warn: ["draft", "Attention"], fail: ["bad", "Fails"] };
+const skFmt = v => v == null || Math.abs(v) < 0.5 ? "-" : (v < 0 ? `(${fmt(-v)})` : fmt(v));
+async function pageSakep(el) {
+  if (!state.skTab) state.skTab = "statements";
+  if (!state.skStmt) state.skStmt = "bs";
+  const cos = (state.me.companies || []);
+  if (state.skEntity == null) state.skEntity = String(firstCompanyId());
+  const tabs = [["statements", t("Financial statements")], ["harmony", t("Harmonization check")], ["mapping", t("Account mapping")], ["info", t("Notes information")]];
+  el.innerHTML = `
+    <div class="page-head"><h2>${t("SAK EP Harmony")} — ${state.year} <span class="muted" style="font-size:13px;font-weight:500">· ${t("SAK Entitas Privat (IAI, effective 1 Jan 2025) · audit-ready reporting")}</span></h2>
+      <div class="page-actions">
+        <label class="muted">${t("Entity")} <select id="skEntity">${cos.map(c => `<option value="${c.id}" ${String(c.id) === state.skEntity ? "selected" : ""}>${esc(c.code)} — ${esc(c.name)}</option>`).join("")}
+          ${cos.length > 1 ? `<option value="all" ${state.skEntity === "all" ? "selected" : ""}>${t("Group — consolidated")}</option>` : ""}</select></label>
+        <a class="btn btn-sm" id="skExp">&#x2913; ${t("Excel for the auditor")}</a></div></div>
+    <div class="tabs" id="skTabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${state.skTab === k ? "active" : ""}">${l}</button>`).join("")}</div>
+    <div id="skBody" class="mt"><div class="card"><div class="empty">${t("Reading…")}</div></div></div>`;
+  const qs = () => `company_id=${state.skEntity}&year=${state.year}`;
+  const show = async () => {
+    $("#skExp").href = `/api/sakep/export.xlsx?${qs()}`;
+    const body = $("#skBody");
+    body.innerHTML = `<div class="card"><div class="empty">${t("Reading…")}</div></div>`;
+    try { await ({ statements: skStatements, harmony: skHarmony, mapping: skMapping, info: skInfo })[state.skTab](body, qs(), show); }
+    catch (e) { body.innerHTML = `<div class="card"><p class="neg">${esc(e.message)}</p></div>`; }
+  };
+  $("#skEntity").onchange = e => { state.skEntity = e.target.value; show(); };
+  $$("#skTabs button").forEach(b => b.onclick = () => {
+    state.skTab = b.dataset.t;
+    $$("#skTabs button").forEach(x => x.classList.toggle("active", x === b));
+    show();
+  });
+  state.skGo = tab => { state.skTab = tab; $$("#skTabs button").forEach(x => x.classList.toggle("active", x.dataset.t === tab)); show(); };
+  await show();
+}
+
+async function skStatements(body, qs) {
+  const d = await api(`/api/sakep/statements?${qs}`);
+  const Y = d.year, C = d.current, P = d.prior, L = {};
+  d.lines.forEach(l => L[l.key] = l);
+  const ent = d.consolidated ? `${t("Group")} — ${t("consolidated")}` : d.scope;
+  const notes = {}; let nn = 6;
+  const noteNo = k => notes[k] || (notes[k] = nn++);
+  const head = title => `<div class="sk-hd"><b>${esc(ent)}</b><span>${title}</span>
+    <small>${t("For the years ended 31 December")} ${Y} ${t("and")} ${Y - 1} · ${t("in Rupiah")}</small></div>`;
+  const row = (label, a, b, o = {}) => `<tr class="${o.cls || ""}"><td style="padding-left:${8 + (o.ind || 0) * 18}px">${label}${o.en ? `<span class="sk-en">${esc(o.en)}</span>` : ""}</td>
+    <td class="sk-note">${o.note || ""}</td><td class="num">${skFmt(a)}</td><td class="num">${skFmt(b)}</td></tr>`;
+  const thead = `<thead><tr><th></th><th class="sk-note">${t("Note")}</th><th class="num">${Y}</th><th class="num">${Y - 1}</th></tr></thead>`;
+  const B = (x, k) => (x.bs[k] || {}).total || 0, PL = (x, k) => (x.pl[k] || {}).total || 0;
+  const bsSec = (s, title) => {
+    const ks = d.lines.filter(l => l.section === s && (B(C, l.key) || B(P, l.key)));
+    return row(`<b>${title}</b>`, null, null, { cls: "sk-sec" }) + ks.map(l => row(esc(l.id), B(C, l.key), B(P, l.key), { ind: 1, en: l.en, note: noteNo(l.key) })).join("")
+      + row(`<b>${t("Total")} ${title.toLowerCase()}</b>`, C.sections[s], P.sections[s], { cls: "sk-sub" });
+  };
+  const SEC = {}; d.sections.forEach(([k, id]) => SEC[k] = id);
+  const views = {
+    bs: () => head("LAPORAN POSISI KEUANGAN") + `<table class="tbl sk-tbl">${thead}<tbody>
+      ${row("<b>ASET</b>", null, null, { cls: "sk-grp" })}${bsSec("ca", SEC.ca)}${bsSec("nca", SEC.nca)}
+      ${row("<b>TOTAL ASET</b>", C.total_assets, P.total_assets, { cls: "total" })}
+      ${row("<b>LIABILITAS DAN EKUITAS</b>", null, null, { cls: "sk-grp" })}${bsSec("cl", SEC.cl)}${bsSec("ncl", SEC.ncl)}
+      ${row("<b>TOTAL LIABILITAS</b>", C.total_liabilities, P.total_liabilities, { cls: "sk-sub" })}${bsSec("eq", SEC.eq)}
+      ${row("<b>TOTAL LIABILITAS DAN EKUITAS</b>", C.total_liabilities + C.total_equity, P.total_liabilities + P.total_equity, { cls: "total" })}</tbody></table>
+      <p class="muted sk-foot">${t("Current / non-current split [4.4-4.8]. Saldo laba includes the profit of every year not yet closed to retained earnings.")}${d.consolidated ? " " + t("Intercompany accounts are eliminated [9.15]; anything they do not net to stays visible as its own line.") : ""}</p>`,
+    pl: () => {
+      const L2 = (k, sgn) => (PL(C, k) || PL(P, k)) ? row(esc(L[k].id), sgn * PL(C, k), sgn * PL(P, k), { ind: 1, en: L[k].en, note: noteNo(k) }) : "";
+      return head("LAPORAN LABA RUGI DAN PENGHASILAN KOMPREHENSIF LAIN") + `<table class="tbl sk-tbl">${thead}<tbody>
+        ${L2("pendapatan", 1)}${L2("bpp", -1)}${row("<b>LABA BRUTO</b>", C.gross_profit, P.gross_profit, { cls: "sk-sub" })}
+        ${L2("penghasilan_lain", 1)}${L2("beban_penjualan", -1)}${L2("beban_umum", -1)}${L2("beban_lain", -1)}${L2("biaya_keuangan", -1)}${L2("bagian_asosiasi", 1)}
+        ${row("<b>LABA SEBELUM PAJAK</b>", C.profit_before_tax, P.profit_before_tax, { cls: "sk-sub" })}${L2("pajak_penghasilan", -1)}
+        ${row("<b>LABA TAHUN BERJALAN</b>", C.profit, P.profit, { cls: "sk-sub" })}
+        ${row("PENGHASILAN KOMPREHENSIF LAIN", C.oci, P.oci, { ind: 1, en: "Other comprehensive income" })}
+        ${row("<b>TOTAL PENGHASILAN KOMPREHENSIF TAHUN BERJALAN</b>", C.profit + C.oci, P.profit + P.oci, { cls: "total" })}
+        ${row(`<b>${t("Expenses by nature")}</b> [5.11(b)]`, null, null, { cls: "sk-sec" })}
+        ${row("Beban penyusutan dan amortisasi", C.nature.depreciation, P.nature.depreciation, { ind: 1, en: "Depreciation and amortisation" })}
+        ${row("Beban imbalan kerja", C.nature.employee, P.nature.employee, { ind: 1, en: "Employee benefits expense" })}</tbody></table>
+        <p class="muted sk-foot">${t("Expenses by function [5.11(a)], with depreciation, amortisation and employee benefits disclosed by nature [5.11(b)]. No extraordinary items [5.10].")}</p>`;
+    },
+    eq: () => {
+      const E = d.equity, EP = d.equity_prior, cols = [...E.columns, "total"];
+      const lab = { modal: "Modal saham", tambahan_modal: "Tambahan modal disetor", saldo_laba: "Saldo laba", oci: "PKL", knp: "KNP", total: "Total ekuitas" };
+      const tr = r => `<tr class="${r.total ? "total" : ""}"><td>${esc(r.label)}<span class="sk-en">${esc(r.label_en)}</span></td>${cols.map(c => `<td class="num">${c in r.values ? skFmt(r.values[c]) : ""}</td>`).join("")}</tr>`;
+      return head("LAPORAN PERUBAHAN EKUITAS") + `<div style="overflow-x:auto"><table class="tbl sk-tbl"><thead><tr><th></th>${cols.map(c => `<th class="num">${lab[c]}</th>`).join("")}</tr></thead>
+        <tbody>${EP.rows.map(tr).join("")}${E.rows.map(tr).join("")}</tbody></table></div>
+        ${E.simplified_allowed ? `<div class="sk-tip">&#10003; ${t("Equity moved only by profit (and dividends / corrections): the simplified Laporan Laba Rugi dan Saldo Laba may replace statements 2 and 3 [3.18].")}
+          <table class="tbl sk-tbl" style="max-width:560px;margin-top:8px"><tbody>
+          ${row("Saldo laba awal tahun", E.retained.opening, EP.retained.opening)}${row("Laba tahun berjalan", E.retained.profit, EP.retained.profit)}
+          ${row("Dividen / penyesuaian lain", E.retained.other, EP.retained.other)}${row("<b>Saldo laba akhir tahun</b>", E.retained.closing, EP.retained.closing, { cls: "total" })}</tbody></table></div>` : ""}`;
+    },
+    cf: () => {
+      const F = d.cash_flow, FP = d.cash_flow_prior;
+      const items = (k, pre) => {
+        const keys = [...new Set([...F[k], ...FP[k]].map(i => i.key))];
+        return keys.map(key => { const x = F[k].find(i => i.key === key), y = FP[k].find(i => i.key === key);
+          return row(pre + esc((x || y).label), x ? x.amount : 0, y ? y.amount : 0, { ind: 1, en: (x || y).label_en }); }).join("");
+      };
+      return head("LAPORAN ARUS KAS") + `<table class="tbl sk-tbl">${thead.replace(`<th class="sk-note">${t("Note")}</th>`, '<th class="sk-note"></th>')}<tbody>
+        ${row("<b>ARUS KAS DARI AKTIVITAS OPERASI</b>", null, null, { cls: "sk-sec" })}
+        ${row("Laba tahun berjalan", F.profit, FP.profit, { ind: 1 })}${row("Penyesuaian: penyusutan dan amortisasi", F.depreciation, FP.depreciation, { ind: 1 })}
+        ${items("operating_items", "Perubahan ")}${row("<b>Kas neto dari aktivitas operasi</b>", F.operating, FP.operating, { cls: "sk-sub" })}
+        ${row("<b>ARUS KAS DARI AKTIVITAS INVESTASI</b>", null, null, { cls: "sk-sec" })}${items("investing_items", "")}
+        ${row("<b>Kas neto dari aktivitas investasi</b>", F.investing, FP.investing, { cls: "sk-sub" })}
+        ${row("<b>ARUS KAS DARI AKTIVITAS PENDANAAN</b>", null, null, { cls: "sk-sec" })}${items("financing_items", "")}
+        ${row("<b>Kas neto dari aktivitas pendanaan</b>", F.financing, FP.financing, { cls: "sk-sub" })}
+        ${row("<b>KENAIKAN (PENURUNAN) NETO KAS DAN SETARA KAS</b>", F.net_change, FP.net_change, { cls: "sk-sub" })}
+        ${row("Kas dan setara kas awal tahun", F.opening_cash, FP.opening_cash)}
+        ${row("<b>KAS DAN SETARA KAS AKHIR TAHUN</b>", F.closing_cash, FP.closing_cash, { cls: "total" })}</tbody></table>
+        <p class="muted sk-foot">${t("Indirect method [7.7], from the movement of every balance-sheet line.")} ${Math.abs(F.difference) < 1 ? `&#10003; ${t("Reconciles to the cash in the balance sheet [7.20].")}` : `<span class="neg">${t("Differs from the cash movement by")} ${fmtRp(F.difference)}</span>`}</p>`;
+    },
+    notes: () => {
+      views.bs(); views.pl();      // number the notes the way the statements do
+      const I = d.info || {};
+      const para = (n, title, text, warn) => `<div class="sk-n"><h4>${n}. ${title}</h4><p class="${warn ? "neg" : ""}">${text}</p></div>`;
+      const lineNote = (k, no) => {
+        const src = L[k].statement === "bs" ? "bs" : "pl", cur = (C[src][k] || {}).accounts || [], prv = (P[src][k] || {}).accounts || [];
+        const accs = {};
+        cur.forEach(x => { (accs[x.code + "|" + x.name] = accs[x.code + "|" + x.name] || [0, 0])[0] = x.amount; });
+        prv.forEach(x => { (accs[x.code + "|" + x.name] = accs[x.code + "|" + x.name] || [0, 0])[1] = x.amount; });
+        return `<div class="sk-n"><h4>${no}. ${esc(L[k].id)} <span class="sk-en">${esc(L[k].en)}</span></h4><table class="tbl sk-tbl"><tbody>
+          ${Object.entries(accs).map(([key, [x, y]]) => { const [code, name] = key.split("|"); return row(`${esc(code)} ${esc(name)}`, x, y, { ind: 1 }); }).join("")}
+          ${row("<b>Total</b>", (C[src][k] || {}).total || 0, (P[src][k] || {}).total || 0, { cls: "sk-sub" })}</tbody></table></div>`;
+      };
+      return head("CATATAN ATAS LAPORAN KEUANGAN")
+        + para(1, "Informasi umum", `${esc(ent)} · ${t("legal form")}: ${esc(I.legal_form || "—")} · ${t("domicile")}: ${esc(I.domicile || "—")} · ${t("activities")}: ${esc(I.activities || "—")}${I.parent ? ` · ${t("parent")}: ${esc(I.parent)}` : ""}. ${t("Authorised for issue by")} ${esc(I.authorised_by || "—")} ${t("on")} ${esc(I.authorised_date ? fmtDate(I.authorised_date) : "—")} [3.24, 32.9].`, !I.authorised_date)
+        + para(2, "Pernyataan kepatuhan", I.compliance ? "Laporan keuangan disusun sesuai dengan Standar Akuntansi Keuangan Entitas Privat (SAK EP) [3.3]."
+            : t("Not confirmed yet — the statement of compliance may only be made once every SAK EP requirement is met [3.3]. Confirm it in Notes information."), !I.compliance)
+        + para(3, "Dasar penyusunan", `Dasar akrual (kecuali arus kas) dan biaya historis; Rupiah sebagai mata uang fungsional dan penyajian [2.36, 30.17]. ${I.going_concern ? "Manajemen telah menilai kelangsungan usaha untuk sekurang-kurangnya 12 bulan [3.8]." : t("Going concern assessment not confirmed [3.8].")}`, !I.going_concern)
+        + para(4, "Ikhtisar kebijakan akuntansi signifikan", "Pendapatan jasa dan kontrak konstruksi: persentase penyelesaian, cost-to-cost [23.14, 23.17, 23.22] · instrumen keuangan dasar: biaya perolehan diamortisasi, penurunan nilai incurred-loss [11.14, 11.21] · aset tetap: model biaya [17.15] · pengembangan internal dan riset dibebankan [18.14] · sewa pembiayaan / operasi [20.4] · biaya pinjaman dibebankan [25.2] · imbalan kerja: projected unit credit atau penyederhanaan [28.18-28.19] · pajak kini dan tangguhan [29].")
+        + para(5, "Pertimbangan dan sumber estimasi", `${esc(I.judgements || "—")} · ${esc(I.estimates || "—")} [8.6, 8.7]`)
+        + Object.entries(notes).sort((x, y) => x[1] - y[1]).map(([k, no]) => lineNote(k, no)).join("")
+        + para(nn, "Pihak berelasi", `${t("Key management personnel compensation")}: ${esc(I.kmp_compensation || "—")} [33]. ${t("Related-party balances are in the notes to Piutang / Utang pihak berelasi.")}`)
+        + para(nn + 1, "Komitmen dan liabilitas kontinjensi", esc(I.commitments || "—") + " [21]")
+        + para(nn + 2, "Peristiwa setelah periode pelaporan", esc(I.subsequent_events || "—") + " [32]");
+    },
+  };
+  const subs = [["bs", "1 · Posisi Keuangan"], ["pl", "2 · Laba Rugi & PKL"], ["eq", "3 · Perubahan Ekuitas"], ["cf", "4 · Arus Kas"], ["notes", "5 · Catatan"]];
+  const draw = () => {
+    body.innerHTML = `<div class="seg-group sk-subs">${subs.map(([k, l]) => `<button class="seg ${state.skStmt === k ? "active" : ""}" data-s="${k}">${l}</button>`).join("")}</div>
+      <div class="card sk-card mt">${views[state.skStmt]()}</div>`;
+    $$(".sk-subs .seg", body).forEach(b => b.onclick = () => { state.skStmt = b.dataset.s; draw(); });
+  };
+  draw();
+}
+
+async function skHarmony(body, qs) {
+  const d = await api(`/api/sakep/harmony?${qs}`);
+  const ring = p => `<div class="sk-ring" style="--p:${p}"><b>${Math.round(p)}%</b><small>${t("harmonized")}</small></div>`;
+  const card = e => `<div class="card sk-ent mt"><div class="sk-ent-h">${ring(e.progress)}
+      <div><h3 style="margin:0">${esc(e.code)} <span class="muted" style="font-weight:500">${esc(e.name)}</span></h3>
+        <div class="sk-prog"><i style="width:${e.progress}%"></i></div>
+        <div class="muted" style="font-size:12.5px">${e.counts.ok} ${t("OK")} · ${e.counts.warn} ${t("need attention")} · ${e.counts.fail} ${t("fail")} · ${e.accounts_confirmed}/${e.accounts_used} ${t("accounts confirmed")}</div></div>
+      ${e.company_id !== "all" && String(e.company_id) !== state.skEntity ? `<button class="btn btn-sm" data-ent="${e.company_id}" style="margin-left:auto">${t("Open")} &rarr;</button>` : ""}</div>
+    <table class="tbl sk-chk"><tbody>${e.checks.map(c => `<tr class="sk-${c.status}"><td><span class="pill ${SK_ST[c.status][0]}">${t(SK_ST[c.status][1])}</span></td>
+      <td class="muted" style="white-space:nowrap">[${esc(c.ref)}]</td><td><b>${esc(t(c.title))}</b><br><span class="muted">${esc(c.detail)}</span></td>
+      <td>${c.status !== "ok" && (c.key === "mapping" || c.key === "type") ? `<button class="btn btn-sm" data-go="mapping" data-ent2="${e.company_id}">${t("Mapping")}</button>`
+        : c.status !== "ok" && c.key === "notes" ? `<button class="btn btn-sm" data-go="info" data-ent2="${e.company_id}">${t("Fill in")}</button>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
+  body.innerHTML = `<div class="card sk-intro"><p style="margin:0">${t("The SAK EP checklist run against the ledger, per entity. The score is the weighted share of checks that pass — confirm the account mapping, fill in the notes facts and clear the ledger findings to raise it. An auditor (KAP) gets the same list in the Excel workbook.")}</p></div>
+    ${d.entities.map(card).join("")}`;
+  $$("[data-ent]", body).forEach(b => b.onclick = () => { state.skEntity = b.dataset.ent; $("#skEntity").value = b.dataset.ent; state.skGo("harmony"); });
+  $$("[data-go]", body).forEach(b => b.onclick = () => { state.skEntity = b.dataset.ent2; $("#skEntity").value = b.dataset.ent2; state.skGo(b.dataset.go); });
+}
+
+async function skMapping(body, qs, reload) {
+  const d = await api(`/api/sakep/accounts?${qs}`);
+  const L = {}; d.lines.forEach(l => L[l.key] = l);
+  const SECN = { ca: "Aset lancar", nca: "Aset tidak lancar", cl: "Liabilitas jangka pendek", ncl: "Liabilitas jangka panjang", eq: "Ekuitas", rev: "Penghasilan", exp: "Beban" };
+  const opts = sel => Object.entries(SECN).map(([s, n]) => `<optgroup label="${n}">${d.lines.filter(l => l.section === s).map(l =>
+    `<option value="${l.key}" ${l.key === sel ? "selected" : ""}>${esc(l.id)}</option>`).join("")}</optgroup>`).join("");
+  if (state.skUsedOnly == null) state.skUsedOnly = true;
+  const rows = d.accounts.filter(x => !state.skUsedOnly || x.lines);
+  const pending = {};
+  const nUsed = d.accounts.filter(x => x.lines).length, nConf = d.accounts.filter(x => x.lines && x.confirmed).length;
+  body.innerHTML = `<div class="card"><div class="page-head"><h3 style="margin:0">${t("Account → SAK EP line")} <span class="muted" style="font-weight:500">· ${esc(d.scope)} · ${nConf}/${nUsed} ${t("accounts in use confirmed")}</span></h3>
+      <div class="page-actions"><label class="seg-check"><input type="checkbox" id="skUsed" ${state.skUsedOnly ? "checked" : ""}> ${t("Only accounts with postings")}</label>
+        ${canWrite() ? `<button class="btn btn-sm" id="skConfAll">${t("Confirm every suggestion")}</button><button class="btn btn-sm btn-primary" id="skSave" disabled>${t("Save")}</button>` : ""}</div></div>
+    <p class="muted" style="margin-top:-4px">${t("Each account is placed on one line of the SAK EP statements. The suggestion comes from its type, code and name; confirming it (or choosing another line) is the accountant's call and counts towards the harmonization score. The chart is shared by every company, so a line chosen here applies to all of them.")}</p>
+    <div class="pf-scroll" style="max-height:64vh"><table class="tbl"><thead><tr><th>${t("Code")}</th><th>${t("Account")}</th><th>${t("Type")}</th><th class="num">${t("Lines")}</th><th>${t("SAK EP line")}</th><th>${t("Status")}</th></tr></thead>
+      <tbody>${rows.map(x => `<tr data-code="${esc(x.code)}"><td><b>${esc(x.code)}</b></td><td>${esc(x.name)}${x.is_ic ? ' <span class="pill inactive">IC</span>' : ""}${x.nature ? ` <span class="muted" style="font-size:11px">· ${x.nature === "employee" ? t("employee benefit") : t("depreciation")}</span>` : ""}</td>
+        <td class="muted">${x.type}</td><td class="num">${x.lines}</td>
+        <td>${canWrite() ? `<select class="sk-sel">${opts(x.line)}</select>` : esc(L[x.line].id)}</td>
+        <td>${!x.type_ok ? `<span class="pill bad">${t("other kind")}</span>` : x.confirmed ? `<span class="pill posted">${t("confirmed")}</span>` : `<span class="pill draft">${t("suggested")}</span>`}</td></tr>`).join("")}</tbody></table></div></div>`;
+  $("#skUsed").onchange = e => { state.skUsedOnly = e.target.checked; reload(); };
+  const dirty = () => { if ($("#skSave")) $("#skSave").disabled = !Object.keys(pending).length; };
+  $$(".sk-sel", body).forEach(s => s.onchange = () => { pending[s.closest("tr").dataset.code] = s.value; dirty(); });
+  if ($("#skConfAll")) $("#skConfAll").onclick = () => {
+    rows.forEach(x => { if (x.lines && !x.confirmed) pending[x.code] = x.line; });
+    $$(".sk-sel", body).forEach(s => { const c = s.closest("tr").dataset.code; if (pending[c]) s.closest("tr").classList.add("sk-pend"); });
+    dirty();
+  };
+  if ($("#skSave")) $("#skSave").onclick = async () => {
+    try { await api("/api/sakep/mapping", { method: "PUT", json: { items: pending } }); toast(t("Saved")); reload(); }
+    catch (e) { toast(e.message, true); }
+  };
+}
+
+async function skInfo(body, qs, reload) {
+  const d = await api(`/api/sakep/statements?${qs}`);
+  const I = d.info || {}, ro = canWrite() ? "" : "disabled";
+  const f = (k, label, ref, area) => `<label class="${area ? "full" : ""}">${label} <span class="muted">[${ref}]</span>
+    ${area ? `<textarea id="ski_${k}" rows="2" ${ro}>${esc(I[k] || "")}</textarea>` : `<input id="ski_${k}" value="${esc(I[k] || "")}" ${k === "authorised_date" ? 'type="date"' : ""} ${ro}>`}</label>`;
+  body.innerHTML = `<div class="card"><h3>${t("Notes information")} — ${esc(d.consolidated ? t("Group — consolidated") : d.scope)}</h3>
+    <p class="muted" style="margin-top:-6px">${t("The facts the notes need that the ledger cannot give. Each one marked required counts towards the harmonization score.")}</p>
+    <div class="form-grid">
+      ${f("legal_form", t("Legal form") + " *", "3.24")}${f("domicile", t("Domicile") + " *", "3.24")}
+      ${f("activities", t("Principal activities") + " *", "3.24", true)}${f("parent", t("Parent / ultimate controlling party"), "33.5")}
+      ${f("authorised_date", t("Authorised for issue on") + " *", "32.9")}${f("authorised_by", t("Authorised by") + " *", "32.9")}
+      ${f("judgements", t("Significant judgements"), "8.6", true)}${f("estimates", t("Key sources of estimation uncertainty"), "8.7", true)}
+      ${f("kmp_compensation", t("Key management personnel compensation (total)"), "33.7", true)}${f("commitments", t("Commitments and contingent liabilities"), "21.15", true)}
+      ${f("subsequent_events", t("Events after the reporting period"), "32.10", true)}${f("transition_note", t("First SAK EP year / transition (Bab 35)"), "35.13", true)}
+      <label class="full sk-chk-l"><input type="checkbox" id="ski_going_concern" ${I.going_concern ? "checked" : ""} ${ro}> ${t("Management has assessed going concern for at least 12 months")} * [3.8]</label>
+      <label class="full sk-chk-l"><input type="checkbox" id="ski_compliance" ${I.compliance ? "checked" : ""} ${ro}> ${t("The statements comply with SAK EP in full — an explicit, unreserved statement")} * [3.3]</label>
+    </div>${canWrite() ? `<div class="form-actions"><button class="btn btn-primary" id="skiSave">${t("Save")}</button></div>` : ""}</div>`;
+  if ($("#skiSave")) $("#skiSave").onclick = async () => {
+    const keys = ["legal_form", "domicile", "activities", "parent", "authorised_date", "authorised_by", "judgements", "estimates", "kmp_compensation", "commitments", "subsequent_events", "transition_note"];
+    const p = {}; keys.forEach(k => p[k] = $("#ski_" + k).value);
+    p.going_concern = $("#ski_going_concern").checked; p.compliance = $("#ski_compliance").checked;
+    try { await api(`/api/sakep/info?${qs}`, { method: "PUT", json: p }); toast(t("Saved")); reload(); }
+    catch (e) { toast(e.message, true); }
+  };
+}
+
 /* ------------------------------------------------------------------ accountant section (audit) */
 async function pageAccountant(el) {
   if (!state.acctTab) state.acctTab = "tb";
@@ -9808,7 +10814,7 @@ function renderAcctLedger(body, d) {
 }
 
 async function pageSettings(el) {
-  const tabs = [["display", "Display"], ["coa", "Chart of Accounts"], ["fields", "Custom Fields"],
+  const tabs = [["display", "Display"], ["biometric", "Biometric sign-in"], ["coa", "Chart of Accounts"], ["fields", "Custom Fields"],
                 ["companies", "Companies"], ["ptypes", "Project types"]];
   if (isAdmin()) tabs.push(["users", "Users"], ["thresholds", "Thresholds"], ["cash", "Cash & Bank"],
                            ["dashboard", "Dashboard"], ["cashplan", "Budget & Oracle"]);
@@ -9828,6 +10834,7 @@ async function pageSettings(el) {
     const body = $("#sBody");
     body.innerHTML = `<div class="card"><div class="empty">Loading…</div></div>`;
     if (tab === "display") await settingsDisplay(body);
+    else if (tab === "biometric") await settingsBiometric(body);
     else if (tab === "coa") await settingsCoa(body);
     else if (tab === "fields") await settingsFields(body);
     else if (tab === "companies") await settingsCompanies(body);
@@ -9839,6 +10846,68 @@ async function pageSettings(el) {
     else if (tab === "cashplan") await settingsCashPlan(body);
   }
   await show();
+}
+
+// Biometric sign-in: each device (Windows Hello, Touch ID, Face ID, an Android
+// fingerprint) is set up once here; the sign-in page then offers it.
+const bioB64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const bioUnb64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+function bioDeviceName() {
+  const ua = navigator.userAgent;
+  return /iPhone/.test(ua) ? "iPhone - Face ID" : /iPad/.test(ua) ? "iPad" : /Macintosh/.test(ua) ? "Mac - Touch ID"
+    : /Windows/.test(ua) ? "Windows - Windows Hello" : /Android/.test(ua) ? "Android - fingerprint" : "This device";
+}
+async function settingsBiometric(body) {
+  const d = await api("/api/webauthn/credentials");
+  const supported = !!(window.PublicKeyCredential && navigator.credentials);
+  let platform = supported;
+  try { if (supported) platform = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (_) {}
+  const onIp = !d.rp_id;
+  const local = "http://localhost" + (location.port ? ":" + location.port : "") + "/";
+  body.innerHTML = `<div class="card">
+    <div class="page-head"><h3 style="margin:0">${t("Biometric sign-in")}</h3></div>
+    <p class="muted" style="margin:0 0 12px;max-width:760px">${t("Sign in with your face or fingerprint instead of the password. Your face or fingerprint never leaves the device - MORES HV keeps only a key that proves it is this device. Set up each laptop or phone once.")}</p>
+    ${onIp ? `<div style="margin-bottom:12px;padding:9px 12px;border:1px solid var(--amber, #d59b1c);border-radius:6px;font-size:13px">${t("Biometrics do not work on an IP address.")} <a href="${local}">${t("Open MORES HV at localhost")}</a></div>`
+      : !supported ? `<div style="margin-bottom:12px;padding:9px 12px;border:1px solid var(--amber, #d59b1c);border-radius:6px;font-size:13px">${t("This browser does not support biometric sign-in.")}</div>`
+      : !platform ? `<div style="margin-bottom:12px;padding:9px 12px;border:1px solid var(--amber, #d59b1c);border-radius:6px;font-size:13px">${t("No face or fingerprint reader found on this device. Turn on Windows Hello, Touch ID or Face ID first.")}</div>` : ""}
+    <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px">
+      <label>${t("Device name")} <input id="bioLabel" value="${esc(bioDeviceName())}" maxlength="60" style="min-width:240px"></label>
+      <button class="btn btn-primary" id="bioAdd" ${onIp || !supported ? "disabled" : ""}>+ ${t("Set up this device")}</button>
+    </div>
+    <div id="bioErr" style="color:var(--red);font-size:12.5px;min-height:16px"></div>
+    <table class="tbl"><thead><tr><th>${t("Device")}</th><th>${t("Address")}</th><th>${t("Set up")}</th><th>${t("Last used")}</th><th></th></tr></thead><tbody>
+    ${d.credentials.length ? d.credentials.map(c => `<tr><td><b>${esc(c.label)}</b></td><td class="muted">${esc(c.rp_id)}</td>
+      <td>${esc(fmtDate((c.created_at || "").slice(0, 10)))}</td><td>${c.last_used_at ? esc(fmtDate(c.last_used_at.slice(0, 10))) : '<span class="muted">' + t("never") + "</span>"}</td>
+      <td style="text-align:right"><button class="btn btn-sm" data-bio-del="${c.id}">${t("Remove")}</button></td></tr>`).join("")
+      : `<tr><td colspan="5" class="muted">${t("No device set up yet.")}</td></tr>`}
+    </tbody></table>
+    <p class="muted" style="margin:12px 0 0;font-size:12px">${t("A device works only at the address it was set up on")} (${esc(d.rp_id || location.hostname)}). ${t("Signed in as")} <b>${esc(d.username)}</b>.</p>
+  </div>`;
+  $("#bioAdd").onclick = async () => {
+    const err = $("#bioErr");
+    err.textContent = "";
+    $("#bioAdd").disabled = true;
+    try {
+      const o = await api("/api/webauthn/register/options", { json: {} });
+      const cred = await navigator.credentials.create({ publicKey: Object.assign({}, o, {
+        challenge: bioUnb64u(o.challenge), user: Object.assign({}, o.user, { id: bioUnb64u(o.user.id) }),
+        excludeCredentials: o.excludeCredentials.map(c => ({ type: c.type, id: bioUnb64u(c.id) })) }) });
+      const out = await api("/api/webauthn/register", { json: { id: cred.id, label: $("#bioLabel").value,
+        clientDataJSON: bioB64u(cred.response.clientDataJSON), attestationObject: bioB64u(cred.response.attestationObject) } });
+      try { localStorage.setItem("erp.bioUser", out.username); } catch (_) {}
+      toast(t("Biometric sign-in is ready on this device"));
+      return settingsBiometric(body);
+    } catch (e) {
+      err.textContent = e && e.name === "InvalidStateError" ? t("This device is already set up.")
+        : e && e.name === "NotAllowedError" ? t("Cancelled, or the face / fingerprint check did not pass.") : (e.message || String(e));
+    }
+    $("#bioAdd").disabled = false;
+  };
+  $$("[data-bio-del]").forEach(b => b.onclick = async () => {
+    if (!confirm(t("Remove this device? It will no longer sign in with biometrics."))) return;
+    try { await api("/api/webauthn/credentials/" + b.dataset.bioDel, { method: "DELETE" }); toast(t("Device removed")); settingsBiometric(body); }
+    catch (e) { toast(e.message, true); }
+  });
 }
 
 function updateDbBadge() {
@@ -10647,10 +11716,10 @@ function invProgressCard(inv) {
       ? t("Add the milestones this investment must hit — progress is measured against them, not against how much money has left.")
       : `<b>${pct}%</b> ${t("of the weighted plan is done")}`}</div>
     <div class="grid kpis mt">
-      <div class="kpi"><div class="kpi-label">${t("Committed")}</div><div class="kpi-value">${fmtShortRp(committed)}</div>
+      <div class="kpi"><div class="kpi-label">${t("Budget")}</div><div class="kpi-value">${fmtShortRp(committed)}</div>
         <div class="kpi-sub">${t("scheduled")} ${fmtShortRp(inv.commitments_total || 0)}</div></div>
       <div class="kpi"><div class="kpi-label">${t("Paid so far")}</div><div class="kpi-value">${fmtShortRp(paid)}</div>
-        <div class="kpi-sub">${committed ? Math.round(100 * paid / committed) + "% " + t("of committed") : "—"}</div></div>
+        <div class="kpi-sub">${committed ? Math.round(100 * paid / committed) + "% " + t("of budget") : "—"}</div></div>
       <div class="kpi"><div class="kpi-label">${t("Still to pay")}</div>
         <div class="kpi-value">${fmtShortRp(Math.max(0, committed - paid))}</div></div>
       <div class="kpi ${outcome >= paid && paid ? "green" : ""}"><div class="kpi-label">${t("Outcome")}</div>
@@ -10716,7 +11785,7 @@ function invOnProjectCard(inv) {
       <div class="page-actions"><button class="btn btn-sm" id="prjInvOpen" data-inv="${inv.id}">${t("Open in Investment Center")} &rarr;</button></div></div>
     <p class="muted" style="margin-top:-4px">${t("This project is funded as an investment. Its payments are planned in the Investment Center, and the Oracle already counts them as cash leaving on those weeks.")}</p>
     <div class="grid kpis">
-      <div class="kpi"><div class="kpi-label">${t("Committed")}</div><div class="kpi-value">${fmtShortRp(inv.committed_amount || 0)}</div></div>
+      <div class="kpi"><div class="kpi-label">${t("Budget")}</div><div class="kpi-value">${fmtShortRp(inv.committed_amount || 0)}</div></div>
       <div class="kpi"><div class="kpi-label">${t("Paid so far")}</div><div class="kpi-value">${fmtShortRp(inv.invested || 0)}</div></div>
       <div class="kpi"><div class="kpi-label">${t("Outcome")}</div><div class="kpi-value">${fmtShortRp(inv.benefit || 0)}</div></div>
       <div class="kpi"><div class="kpi-label">${t("Progress")}</div>

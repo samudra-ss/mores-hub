@@ -1697,6 +1697,9 @@ def migrate_database(conn):
     # investment instead of a project; the Account Parsing and journal screens
     # offer both, and a line carries one or the other, never both
     _add_column(conn, "journal_lines", "investment_id", "INTEGER REFERENCES investments(id)")
+    # (v1.13) a line on the AR / AP control account can name its invoice / bill
+    _add_column(conn, "journal_lines", "receivable_id", "INTEGER")
+    _add_column(conn, "journal_lines", "payable_id", "INTEGER")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_jl_investment ON journal_lines(investment_id)")
     _add_column(conn, "plan_weeks", "investment_id", "INTEGER REFERENCES investments(id)")
     # a starred (HOT) investment is pinned to the top of the CEO dashboard
@@ -1732,6 +1735,21 @@ def migrate_database(conn):
         "role TEXT NOT NULL DEFAULT 'team',"
         "involvement REAL NOT NULL DEFAULT 100,"
         "UNIQUE (project_id, person_id, role))")
+    # (v1.13) payouts: the base period (to 31 Dec 2026) then every 6 months;
+    # closing a period freezes each person's amount, Finance ticks it paid and
+    # links the journal line that booked the payment
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS remu_periods ("
+        "key TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'closed',"
+        "closed_at TEXT, closed_by TEXT)")
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS remu_payouts ("
+        "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+        "period TEXT NOT NULL, person_id INTEGER NOT NULL,"
+        "amount REAL NOT NULL DEFAULT 0, detail TEXT NOT NULL DEFAULT '[]',"
+        "paid INTEGER NOT NULL DEFAULT 0, paid_date TEXT, paid_amount REAL,"
+        "journal_line_id INTEGER, note TEXT NOT NULL DEFAULT '',"
+        "UNIQUE (period, person_id))")
     # the project's remuneration scheme, set in Project Details
     _add_column(conn, "projects", "remu_type", "TEXT")
     _add_column(conn, "projects", "remu_stp_pct", "REAL")
